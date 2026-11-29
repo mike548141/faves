@@ -1,6 +1,8 @@
-- [ ] 🔥 **Audit the waiting review queue: drop what never earned a Fable
+- [~] 🔥 **Audit the waiting review queue: drop what never earned a Fable
       review** `[S][review]` — owner-raised 2026-11-24 at the close of queue
       run f9ee6733.
+
+  (claimed 2026-11-29-1945, session 58f219a0, worktree faves-work-1931)
 
   **What he said, in substance:** the queue run is filing Fable reviews on
   work that should obviously never qualify, and that is why so many reviews
