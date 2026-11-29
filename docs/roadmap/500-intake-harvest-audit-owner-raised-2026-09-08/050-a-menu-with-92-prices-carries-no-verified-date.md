@@ -1,8 +1,19 @@
 - [ ] 🔎 **A complete menu carries no `verified` date, and three older menu
       photo sets have no price history** `[S][data]` — found 2026-09-08 by the
       intake audit (session faves-o1). **(a) delivered 2026-09-08; (b) KC Cafe
-      delivered 2026-09-20; R&S and Spices still owed** — see the notes at the
-      foot.
+      delivered 2026-09-20; R&S and Spices settled 2026-10-02 with nothing
+      to record** — see the notes at the foot.
+
+  📌 **Header corrected 2026-11-29 (session `58f219a0`):** it still said
+  "R&S and Spices still owed" seven weeks after the foot settled them. What is
+  actually left: a perspective-corrected re-read of KC Cafe's 2015-01-17
+  photograph, and the five `menu-complete` records still carrying
+  `verified: null` (`cook-at-home`, `hell-pizza`,
+  `khandallah-trading-company`, `mcdonalds`, `sprig-and-fern-tawa`; re-measured
+  on `main` 2026-11-29). None of the five has a dated source in its own history:
+  the git log shows a transcription and the 2026-07-06 "flag every venue for a
+  refresh", nothing that dates a reading. So each still needs a fresh reading,
+  never a back-filled date.
 
   ✅ **(b) KC CAFE DELIVERED 2026-09-20 (session `3e87e0bf`, orchestrated queue
   run).** Branch `kc-price-history`, worktree
