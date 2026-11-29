@@ -33,3 +33,21 @@
   "part-done", which the house board does not define — `[~]` means
   *claimed*, and a released claim reverts (atelier `CONCURRENCY.md`
   § Claiming work). What is done is carried in the body below.
+
+  🔎 **(c)'s source found, not readable by a session (2026-11-29, session
+  `58f219a0`, read-only research worker).** McDonald's publishes an official
+  *NZ Allergen Matrix*, Revision 2, "Information correct as at June 2026"
+  (document QAM038), linked from its NZ nutrition page:
+  `https://www.mcdonalds.com/content/dam/sites/nz/nfl/About%20us/NZ%20Allergen%20Matrix_June%202026.pdf`.
+  <!-- wrapscan:allow: a URL cannot be wrapped -->
+  `mcdonalds.com` answers automated fetches with **HTTP 403**, the PDF and
+  the product pages alike, and no archived copy exists. So **0 of 41**
+  dishes were read, and nothing was tagged or inferred from a dish's name
+  (*"not stated" ≠ free-of*). Search snippets, unverified, say it marks
+  **P** (present) and **M** (may be present).
+  🎯 **Owner ask:** save that PDF from a normal browser into
+  `intake/menus/` in the primary checkout. A session can then read each of
+  the 41 rows, tag the *present* allergens only, and cite the document and
+  its date. *May be present* stays a separate question: today's tags have
+  no "may contain" form.
+
