@@ -1,4 +1,4 @@
-- [ ] 🚩 **PART-DONE, not open — the mechanism half shipped (`ecbc82e`), the
+- [~] 🚩 **PART-DONE, not open — the mechanism half shipped (`ecbc82e`), the
       contention half is not repo work.** Marked 2026-08-17 by a board sweep;
       free to pick up, not claimed. What remains is a loaded laptop, which no
       commit fixes; what a session *could* still take is capping concurrent
