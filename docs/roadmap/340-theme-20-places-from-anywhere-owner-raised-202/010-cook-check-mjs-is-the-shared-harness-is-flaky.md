@@ -4,6 +4,10 @@
       commit fixes; what a session *could* still take is capping concurrent
       browser checks or making the harness wait for a free slot. Original
       filing follows —
+
+  (claimed 2026-11-29-1947, session 58f219a0, worktree faves-work-1931:
+  the harness waits for a free browser slot)
+
       🚩 **~~`cook_check.mjs` is~~ THE SHARED HARNESS is FLAKY under machine
       load, and flakiness is the failure mode that defeats every other guard
       rule we have** `[S][js]` — **RE-FILED 2026-08-17: this was never
