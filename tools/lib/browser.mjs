@@ -51,6 +51,7 @@ import { basename, extname, join, normalize } from "node:path";
 // The key the app itself writes, imported rather than retyped: a copy of the
 // string in a harness is a seed that silently stops working the day the key is
 // versioned, and the symptom would be the flake this helper exists to remove.
+import { SlotTimeoutError, sharedSlots } from "./slots.mjs";
 import { CONSENT_KEY as GEO_CONSENT_KEY } from "../../site/js/geo-consent.js";
 
 export const CHROME =
@@ -725,6 +726,8 @@ export async function settleUntil(fn, pred, { timeout = 3000, step = 50 } = {}) 
 
 /** Every Chrome this process launched → the profile directory we made for it. */
 const liveChromes = new Map();
+/** Chrome → the browser-slot lease it runs under (tools/lib/slots.mjs). */
+const leasedChromes = new Map();
 let reaperInstalled = false;
 
 /** Kill and delete everything still registered. Synchronous by requirement:
@@ -747,6 +750,15 @@ function reapAll() {
     }
   }
   liveChromes.clear();
+  // After the browsers are killed, so a peer waiting on this slot never starts
+  // a Chrome beside one of ours that is still dying. Also what lets
+  // retryWholeCheck's child launch without waiting on its own parent.
+  try {
+    sharedSlots().releaseAll();
+  } catch {
+    /* a lock we could not remove is reclaimed by pid check once we are gone */
+  }
+  leasedChromes.clear();
   for (const server of liveServers) {
     try {
       // closeAllConnections first: `close()` alone waits on keep-alives, and
@@ -991,6 +1003,21 @@ export async function launchChrome({ profileDir, headed, width = 390, height = 8
     throw new Error(`Google Chrome not found at ${CHROME} (set FAVES_CHROME)`);
   }
   installReaper();
+  // Wait for a free browser slot BEFORE anything else is spent on this run
+  // (slots.mjs says why). Taken once, here, and not inside launchChromeOnce: the
+  // launch retry below must not queue behind its own first attempt. The caller's
+  // profile directory already exists while we wait; the sweep's 30-minute age
+  // guard outlasts the default 15-minute wait, so it is not eaten.
+  const lease = await sharedSlots().acquire();
+  try {
+    return await launchChromeLeased({ profileDir, headed, width, height }, lease);
+  } catch (err) {
+    lease.release();
+    throw err;
+  }
+}
+
+async function launchChromeLeased({ profileDir, headed, width, height }, lease) {
   // Once per process, before the first browser exists. Note that the caller has
   // ALREADY made its profile directory by this point, so the sweep sees this
   // run's own profile and is stopped from eating it by the age guard alone —
@@ -1004,6 +1031,10 @@ export async function launchChrome({ profileDir, headed, width = 390, height = 8
   for (let attempt = 1; ; attempt++) {
     try {
       const launched = await launchChromeOnce({ profileDir, headed, width, height });
+      // The lease follows the browser that actually came up, so stopChrome
+      // gives the slot back; a failed first attempt (stopped below) never held
+      // it separately.
+      leasedChromes.set(launched.proc, lease);
       if (firstFailure) {
         const note =
           `↻ THE LAUNCH RETRY WORKED — attempt 1 failed (${firstFailure}) and attempt 2 started` +
@@ -1122,6 +1153,8 @@ export async function stopChrome(proc, { keepProfile = false } = {}) {
   const profileDir = liveChromes.get(proc);
   // Deregister first, so the reaper cannot race an orderly shutdown.
   liveChromes.delete(proc);
+  const lease = leasedChromes.get(proc);
+  leasedChromes.delete(proc);
   try {
     if (proc && proc.exitCode == null) {
       proc.kill("SIGTERM");
@@ -1134,6 +1167,9 @@ export async function stopChrome(proc, { keepProfile = false } = {}) {
   } catch {
     /* already gone, or never started — normal, and no reason to skip the rm */
   }
+  // Only once the process is dead: a slot handed on while this Chrome is still
+  // exiting would put two browsers on the one slot for a moment.
+  lease?.release();
   if (profileDir && !keepProfile) {
     await rm(profileDir, { recursive: true, force: true }).catch(() => {});
   }
@@ -1300,6 +1336,18 @@ function retryWholeCheck(why) {
  *     nothing about the site and must not be written down as if it did.
  */
 export function exitFromError(err) {
+  // A full machine, not a failed page: exit 2 and never a FAIL line. No stack —
+  // the message names the holders, which is everything there is to know.
+  if (err instanceof SlotTimeoutError) {
+    console.log(
+      `\nHARNESS ERROR — no browser slot became free; this is NOT a failed assertion` +
+        `\n   ${err.message}` +
+        `\n   nothing ran, so nothing here says anything about the site. Wait for those` +
+        `\n   checks to finish (or stop them), or raise the cap: FAVES_BROWSER_SLOTS=N,` +
+        `\n   FAVES_SLOT_WAIT_MS=<ms> to wait longer, FAVES_BROWSER_SLOTS=0 to switch it off.`
+    );
+    process.exit(2);
+  }
   if (err instanceof HarnessError) abortAsHarnessError("an unguarded step");
   // A control still moving after its whole budget is the SITE being wrong —
   // owner-ruled, `210/070` — so it names what it watched and exits 1.

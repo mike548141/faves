@@ -70,6 +70,12 @@ function run(hangFirst) {
         // HANGS never writes at all, so the wait costs only time, never a verdict.
         FAVES_LAUNCH_TIMEOUT_MS: "5000",
         FAVES_NO_SWEEP: "1",
+        // A private one-slot pool: keeps the machine's real checks out of this
+        // test, and at a cap of 1 the retry case FAILS FAST if the launch retry
+        // ever took a second slot behind its own first attempt (roadmap 340/010).
+        FAVES_SLOT_DIR: join(dir, "slots"),
+        FAVES_BROWSER_SLOTS: "1",
+        FAVES_SLOT_WAIT_MS: "3000",
         GITHUB_ACTIONS: "",
         FAKE_STATE: state,
         FAKE_PROFILE: profile,
