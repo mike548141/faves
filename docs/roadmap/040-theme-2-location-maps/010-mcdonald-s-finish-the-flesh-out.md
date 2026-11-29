@@ -48,6 +48,6 @@
   🎯 **Owner ask:** save that PDF from a normal browser into
   `intake/menus/` in the primary checkout. A session can then read each of
   the 41 rows, tag the *present* allergens only, and cite the document and
-  its date. *May be present* stays a separate question: today's tags have
-  no "may contain" form.
+  its date. *May be present* rows go in the dish's `trace` list with
+  `traceSource` naming the matrix (ADR 0136), never as a tag.
 
