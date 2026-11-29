@@ -129,3 +129,29 @@
   fine, because the fault was never in the product. This is `290`'s shape
   arriving again from the other side: there the gate was right and `main` was
   broken; here `main` was right and the gate was broken. Both are unwatched.
+
+  ✅ **Slot half done 2026-11-29 (session 58f219a0, worker)**: the harness now
+  waits for a free browser slot before it launches Chrome. `tools/lib/slots.mjs`
+  keeps a machine-wide pool of lock files (`$TMPDIR/faves-browser-slots/`,
+  exclusive-create, pid inside); `launchChrome` takes one lease before anything
+  is spent, `stopChrome` and the reaper (`reapAll`, so also
+  `retryWholeCheck`, which releases before its child starts) give it back. A
+  full pool prints `⏳ SLOT WAIT` naming the holders, and a wait past
+  `FAVES_SLOT_WAIT_MS` (15 min) is `HARNESS ERROR`, exit 2, never a `FAIL`.
+  Cap `FAVES_BROWSER_SLOTS`, default `max(2, cores / 4)`, `0` = off; CI needs no
+  setting (one check per job). One slot per process, not per Chrome, because
+  `sync_check` drives two browsers and would otherwise deadlock itself at a cap
+  of 1; the launch retry takes no second slot. A SIGKILLed run's lock is reclaimed
+  by pid check, with a rename-then-verify reclaim so two reclaimers cannot delete
+  a fresh lock. Evidence: `tests/browser-slots.test.js` 12 passed (includes a real
+  child SIGKILLed mid-hold; break-probe, stale reclaim disabled: its two stale-lock
+  cases failed, 10 still passed, then restored). `tests/launch-retry.test.js` now
+  runs on a private one-slot pool, so its retry case fails fast if the retry ever
+  took a second slot. Real runs under load average ~280: `boot_check` alone `OK — 42
+  passed, 0 failed`; two started together at `FAVES_BROWSER_SLOTS=1`: the first
+  passed at once, the second printed `⏳ SLOT WAIT the 1 browser slot is held (…:
+  boot_check.mjs)`, then `SLOT WAIT over … after 18.0s`, and passed 42/0.
+  🔎 Not measured: whether capping lowers the flake rate (no before and after
+  count); two cases in `launch-retry.test.js` (hangs-twice, control) flaked at
+  that load on `origin/main` as well as here (3 runs each), unrelated to slots.
+  What remains is the machine itself, which no commit fixes.

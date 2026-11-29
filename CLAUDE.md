@@ -1096,6 +1096,22 @@ appearing the runner or Chrome is the finding. And when a click fails
 state:` line and a screenshot path (`$FAVES_SHOT_DIR`, else the OS temp dir;
 never the repo): open the PNG before theorising.
 
+**A `⏳ SLOT WAIT` line means the check is queueing for a browser, not
+stalled** (roadmap `340/010`, `tools/lib/slots.mjs`). Before `launchChrome`
+spawns anything it takes one of N lock files in `$TMPDIR/faves-browser-slots/`,
+so at most N Chromes run at once across every session and worktree on the
+machine; the line names the holders (pid and check) and says how long it will
+wait. `FAVES_BROWSER_SLOTS` sets N (default `max(2, cores / 4)`, so 3 on this
+laptop; `0` switches it off, and CI needs nothing since it runs one check per
+job) and `FAVES_SLOT_WAIT_MS` the wait (default 15 min). `FAVES_SLOT_DIR`
+moves the directory, for a session whose `TMPDIR` is private and would
+otherwise only queue behind itself. A wait that runs out is `HARNESS ERROR —
+no browser slot became free`, exit **2**, never a `FAIL`: a full machine says
+nothing about the site. One process holds one slot however many browsers it
+drives, and the launch retry does not take a second. A `SIGKILL`ed run leaves
+its lock behind; the next acquirer finds the pid dead and reclaims it, so
+there is nothing to clean up by hand.
+
 **The harness reaps its own Chrome and profile directory** on `SIGINT`,
 `SIGTERM` and uncaught exceptions, and sweeps unheld `faves-*-check-*` profiles
 from `$TMPDIR` on first launch (`FAVES_NO_SWEEP=1` opts out). 🛑 **`SIGKILL`
