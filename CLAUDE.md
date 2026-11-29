@@ -1,7 +1,7 @@
 # Faves — instructions for AI builders
 
 <!-- stamp:begin source=docs/method/PROPAGATION.md region=floor -->
-## Doctrine — inherited from atelier (pinned `atelier@07377af`)
+## Doctrine — inherited from atelier (pinned `atelier@81437eb`)
 
 This repo works by the atelier operating model. The safety floor here is
 **inlined so it binds even if atelier is never read**; all richer doctrine lives
@@ -85,12 +85,13 @@ in atelier and is read on demand — never wholesale.
   problem by its class only: atelier is public and a push cannot be retracted,
   so a private repo never names itself or its contents (hosts, clients,
   secrets) on the branch, PR title, commit subject, PR body or item. Filing
-  without harming the parent: name the branch for the report, say it is a
-  hand-up in the first line, open the PR before you stop, and touch nothing but
-  your own item. (`PROPAGATION.md` § *Pointing up*.)
+  without harming the parent: name the branch `report-` plus a subject and
+  the time as HHMM (no repo token, never `handup-`), say it is a hand-up in the
+  first line, open the PR before you stop, and touch nothing but your own item.
+  (`PROPAGATION.md` § *Pointing up*.)
 - **Source & drift:** canonical doctrine is `../atelier/docs/method/`. At
   session start run `A="${ATELIER_TOOLS:-$(git config hooks.atelierTools)}/..";
-  git -C "$A" fetch -q && git -C "$A" log --oneline 07377af..origin/main` — the
+  git -C "$A" fetch -q && git -C "$A" log --oneline 81437eb..origin/main` — the
   parent's published mainline (its remote is assumed to be `origin`), never
   whatever branch its checkout is parked on. The path comes from the hooks'
   tools setting, never `../`, so it resolves from a worktree too. A failed
