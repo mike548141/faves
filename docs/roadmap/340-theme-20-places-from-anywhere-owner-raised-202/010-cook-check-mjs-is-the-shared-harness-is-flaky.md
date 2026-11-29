@@ -1,4 +1,4 @@
-- [~] 🚩 **PART-DONE, not open — the mechanism half shipped (`ecbc82e`), the
+- [x] 🚩 **PART-DONE, not open — the mechanism half shipped (`ecbc82e`), the
       contention half is not repo work.** Marked 2026-08-17 by a board sweep;
       free to pick up, not claimed. What remains is a loaded laptop, which no
       commit fixes; what a session *could* still take is capping concurrent
@@ -155,3 +155,9 @@
   count); two cases in `launch-retry.test.js` (hangs-twice, control) flaked at
   that load on `origin/main` as well as here (3 runs each), unrelated to slots.
   What remains is the machine itself, which no commit fixes.
+  ✅ **Closed 2026-11-29 by the orchestrator (session `58f219a0`).** This
+  item names two pieces of repo work, capping concurrent browser checks and
+  making the harness wait for a free slot. The slot wait does both, and the
+  rest is the machine. The flake-rate effect is unmeasured, as stated above.
+  A before-and-after count on a loaded day is a measurement for whoever next
+  sees a flake, not work owed here.
