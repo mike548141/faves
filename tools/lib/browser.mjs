@@ -48,10 +48,10 @@ import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises"
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, extname, join, normalize } from "node:path";
+import { SlotTimeoutError, sharedSlots } from "./slots.mjs";
 // The key the app itself writes, imported rather than retyped: a copy of the
 // string in a harness is a seed that silently stops working the day the key is
 // versioned, and the symptom would be the flake this helper exists to remove.
-import { SlotTimeoutError, sharedSlots } from "./slots.mjs";
 import { CONSENT_KEY as GEO_CONSENT_KEY } from "../../site/js/geo-consent.js";
 
 export const CHROME =
