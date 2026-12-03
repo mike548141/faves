@@ -1,0 +1,82 @@
+- [ ] **17f — substitute an ingredient, and carry the choice into the method**
+      `[L][design][schema][safety]` — owner-raised 2026-12-03 (session
+      `276ac42f`). Unclaimed. Takes over 17e's *Substitutions* bullet
+      ([`040`](040-17e-the-rest-of-what-the-research-turned-up.md)), which was
+      a one-line research note and is now pointed here.
+
+  **The ask (owner, 2026-12-03, spelling corrected, verbatim otherwise):**
+  *"In recipes we should be able to suggest substitute ingredients for a
+  recipe — for example if you don't have buttermilk for your pancakes what else
+  can you use. The UX might be some type of indicator on an ingredient where we
+  know of other ingredients they can substitute for something like cornflour,
+  and when the user taps on it Faves can suggest a substitute ingredient. If
+  the user picks one of the substitutes then that substitute ingredient should
+  be shown in the recipe's list and method steps so it's easy for the user to
+  follow and understand.*
+
+  *I've not decided yet if a substitute should be saved in the user's
+  preferences for all recipes (e.g. always replace almonds with X), for that
+  specific recipe each time they use the recipe in the future (e.g. they could
+  take a copy of the recipe as a whole and save it to their 'My Recipes'
+  space), or if it's just for that session while they make that recipe and is
+  forgotten or has to be reconfigured next time they use the recipe. Heck we
+  could even do a feature that makes suggestions on substitutions like Faves
+  being able to say 'Hey you're allergic to X so we suggest substituting X with
+  Y in this recipe' or 'Faves has noticed that you are often replacing full
+  cream milk with trim milk, do you want to do that in all your
+  cooking/recipes?'.*
+
+  *I think this could also be used in the restaurant dishes as a dish
+  configuration e.g. scrambled eggs vs poached, or brunch with or without
+  tomato, or get the combo of kebab, coke and chips. If we design and code this
+  in a certain way this could be re-usable for both configuring a dish vs
+  recipe substitutions."*
+
+  ## What already exists to build on
+
+  | Piece | Where | What it gives this item |
+  |---|---|---|
+  | An ingredient line is a part with its own tags, composed through `composeTags` as a fixed, pre-selected option | 22e ([`350/020`](../350-theme-22-the-personal-layer-holistically-owner/020-22e-tags-sorted-collapsed-and-explained.md)) | Its stated aim was *"ONE mechanism for add-ons and ingredients, so it is future-proof"* — this item is the future it was proofing for |
+  | A note on an ingredient (the lava cakes' chocolate carries an owner substitution note) | 22e | Today's only substitution content: prose, not choosable |
+  | A swap names what it replaces (`replaces`) | 14 ([`200/160`](../200-theme-14-order-it-the-way-you-eat-it-add-ons-c/160-a-swap-is-not-an-extra.md), ADR 0168) | The dish-side shape of the same idea; the owner ruled a swap may remove an allergen *"when the menu says so"* |
+  | Add-on options, required choices, combos | Theme 14 (ADR 0048, 0092; [`200/020`](../200-theme-14-order-it-the-way-you-eat-it-add-ons-c/020-14f-combos-several-dishes-ordered-as-one.md)) | Scrambled vs poached is a required choice; no tomato is a removal; kebab + coke + chips is a combo — all three of the owner's dish examples have a home or an item already |
+  | Per-step ingredients in cook mode (shipped, Theme 36); a step referencing an ingredient by id (17c [`030`](030-17c-quantities-inside-the-step.md), 36b — both still open) | Themes 17, 36 | 🚩 A substitute can show in the steps reliably only once a step names its ingredient by id; matching the word in free prose is the fragile alternative. 17c/36b is likely a prerequisite |
+  | My Recipes (copy and keep a recipe) | Theme 11 (11b) | The owner's middle persistence option depends on it |
+
+  ## What this item adds
+
+  1. **Content: a curated substitute table.** Per ingredient, or per
+     ingredient-in-this-recipe (buttermilk → milk + lemon juice is general;
+     what replaces an egg depends on what the egg is doing). Each entry carries
+     a source, like every other claim in the data. The 2026-08-09 research
+     note's *"curated only; never generated"* is a session's recommendation,
+     not an owner ruling, but the reason holds: a wrong substitute ruins a
+     dinner. The owner's suggestion features read from the curated table; they
+     do not invent substitutes.
+  2. **UX:** an indicator on an ingredient that has substitutes; tap to see
+     them; pick one and the ingredient list, the method steps, cook mode and
+     the shopping list all show the substitute, with a way back to the
+     original. 44 px targets; the indicator must not read as an allergen chip.
+  3. **Safety:** substituting changes the dish's tags. A recipe differs from a
+     venue swap in one way that matters: the reader is the cook, so the
+     original really is gone. The substitute still has to be positively
+     tagged before a diet label holds (22e: an untagged part leaves a label
+     unknown, never true), and its own allergens union in. ADR plus
+     break-probes in both directions, as 200/160 demanded for swaps.
+  4. **One mechanism with dish configuration** — the owner's last paragraph.
+     Read 22e, 200/160 and `490/050` (*one shape for a dish with choices*)
+     before designing; the shared core is probably "a part with alternatives,
+     one chosen, tags composed from the chosen set", with the recipe side
+     adding *carry the choice into the method*.
+
+  ## 🎯 Open with the owner — he has said he has not decided (not asked now)
+
+  - **How long a substitution lasts:** (a) a preference for every recipe
+    ("always replace almonds with X"); (b) kept for this recipe, possibly by
+    copying it into My Recipes (Theme 11b); (c) this cooking session only.
+    They are not exclusive.
+  - **Suggestions:** allergy-driven (*"you're allergic to X, try Y"*) — reads
+    the profile's declared allergens, so it lives in the personal layer and
+    never leaves the device; and habit-driven (*"you often swap full cream for
+    trim milk"*) — reads the reader's own history, which needs an activity
+    record of substitutions (Theme 32) before it can count anything.

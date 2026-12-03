@@ -1,0 +1,46 @@
+- [ ] **18e — every measure a recipe shows converts, not only the ingredient
+      line** `[M][design][data]` — owner-raised 2026-12-03 (session
+      `276ac42f`). Unclaimed.
+
+  **The ask (owner, 2026-12-03, spelling corrected):** *"A user's preferences
+  should change (re-calculate) the weights and measures used in a recipe (e.g.
+  how many oz/grams of butter to put in the cake, the cake tin size in inches vs
+  cm etc)."* The restaurant half of the same ask is
+  [`060`](060-18f-measures-in-a-dish-s-name-and-description.md).
+
+  **What already ships, so this item does not redo it.**
+  [`010`](010-18b-recipe-quantities.md) (18b, ADR 0170, 2026-11-23) converts the
+  **ingredient lines** for a reader whose cooking units are US customary — the
+  explicit *"US customary (miles, °F, cups)"* setting, or Local in the US. Oven
+  temperatures convert inside method steps (18c, ADR 0029). A weight given as a
+  weight already converts (`250g butter` reads in ounces). GB stays metric for
+  cooking (ADR 0087's table).
+
+  **What is left — each was recorded only inside 18b's DONE text, where the
+  index never shows it, so it is filed here as owed work:**
+
+  - **(a) Measures in the method prose, tin sizes above all.** 18b converts
+    ingredient lines, not steps: 6 of the corpus's 100 steps name a measure
+    (`20cm cake tin`, `1 cup of flour`, `4–5mm`), so a US reader can see
+    `1 cup` in a step beside `2⅜ cups` on the ingredient line it came from.
+    The 18c oven rewrite is the precedent: a render-time rewrite guarded so
+    every string that is not a measure stays byte-identical, proven against
+    the whole corpus. A tin is a **dimension**, not a quantity: it must not
+    scale with ½×/2× (a doubled cake wants a bigger tin, which is a different
+    feature), and it rounds to the tin sizes people own (20 cm → 8 inch), not
+    to the nearest decimal.
+  - **(b) Volume ↔ weight** — the owner's butter example where a recipe says
+    `2 tbsp butter` or `1 cup flour` and the reader weighs. 18b deliberately
+    never turns volume into weight: it needs a density per ingredient, which
+    is a table of claims nothing checks. Same rule as substitutions
+    ([`250/070`](../250-theme-17-cook-mode-recipes-you-can-actually-co/070-17f-substitute-an-ingredient.md)):
+    curated, sourced, never guessed. A line with no density shows as written.
+
+  **Open, for the owner when built (not asked now):** whether a NZ reader can
+  ask for grams where a recipe says cups (that is (b) without any change of
+  unit system), and whether GB should get cups.
+
+  **Surfaces:** the recipe page, cook mode (and its per-step ingredients), the
+  shopping list (ADR 0124), and 17c's quantities inside the step when that
+  lands. Gates: `recipe_check`, `cook_check`,
+  `tests/cooking-units*.test.js`.

@@ -78,6 +78,10 @@
   - **Substitutions** ("no buttermilk → milk + lemon") — high value, but it is
     content the owner has to write, and a wrong substitution ruins a dinner.
     Curated only; never generated.
+    ➡️ **Moved to its own item 2026-12-03:** the owner raised substitutions
+    in full (UX, carrying the choice into the method, persistence, suggestions,
+    reuse with dish configuration) — [`070`](070-17f-substitute-an-ingredient.md).
+    This bullet is no longer what keeps 17e open.
   - ✅ **Oven temperature conversion** (°C/°F) — **shipped 2026-08-09** as
     18c (ADR 0029), proven against all 459 strings in the recipe data. It did
     fall out of Theme 18 for free, exactly as predicted. Struck from this
