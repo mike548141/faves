@@ -22,3 +22,12 @@ be added to the board if not already there. File only; nothing built.
 
 No owner ask put: he said file it, and his persistence and suggestion forks are
 recorded as his to decide when the item is built.
+
+## Third ask, same session: one scaling control, not two
+
+Filed as `250/080` (17g) from the owner's screenshot of the lava cakes page.
+Not on the board before: ADR 0162 had *rejected* replacing the multiplier with
+the stepper, as a build session's call, not his. His words settle that both
+must not show at once; which one, or how a reader picks, is recorded as his
+open decision. Checked: 2 of 20 recipes have no whole `serves` (a servings-only
+page needs a fallback there); cook mode only reads the scale key.
