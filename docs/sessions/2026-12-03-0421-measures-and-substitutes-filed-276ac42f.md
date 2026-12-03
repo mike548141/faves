@@ -40,3 +40,11 @@ scale, which is only true at the same depth, so scaling the vessel is what
 keeps those times honest. The corpus has sized tins, vessel counts (ramekins,
 which scale by count), one recipe that authors its own doubled vessel, and
 word-only vessels.
+
+## Fifth: the owner ruled volume ↔ weight out
+
+Conversions stay within one dimension, by formula only; nothing that needs
+looked-up data (a cup is volume, not weight, without knowing its contents).
+Recorded verbatim in `260/050` (b), struck there; 18b's "grams for flour"
+follow-up in `260/010` marked declined. The ruling matches what 18b already
+ships, so no code changes.

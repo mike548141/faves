@@ -24,6 +24,9 @@
   - **Grams for flour and sugar** (the idea in the original note below) — the
     bigger win for a US baker, and it needs a density per ingredient, a table of
     claims nothing checks. Volume is never turned into weight here.
+    ⛔️ **Declined 2026-12-03 by the owner:** conversions stay within one
+    dimension, by formula only, never by looked-up data; his words are in
+    [`050`](050-18e-every-measure-a-recipe-shows-not-only-the-ingredient-line.md) (b).
   - **Method prose** is not converted: 6 of the corpus's 100 steps name a measure
     ("1 cup of flour", "20cm cake tin", "4–5mm"), so a step can say `1 cup`
     beside an ingredient line reading `2⅜ cups`.

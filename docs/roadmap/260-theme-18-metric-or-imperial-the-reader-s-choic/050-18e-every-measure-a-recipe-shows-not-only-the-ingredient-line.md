@@ -30,16 +30,24 @@
     and it rounds to the tin sizes people own (20 cm → 8 inch), not to the
     nearest decimal. Scaling the tin with the recipe is its own item, owner
     asked 2026-12-03: [`250/090`](../250-theme-17-cook-mode-recipes-you-can-actually-co/090-17h-a-scaled-recipe-needs-a-different-tin.md).
-  - **(b) Volume ↔ weight** — the owner's butter example where a recipe says
-    `2 tbsp butter` or `1 cup flour` and the reader weighs. 18b deliberately
-    never turns volume into weight: it needs a density per ingredient, which
-    is a table of claims nothing checks. Same rule as substitutions
-    ([`250/070`](../250-theme-17-cook-mode-recipes-you-can-actually-co/070-17f-substitute-an-ingredient.md)):
-    curated, sourced, never guessed. A line with no density shows as written.
+  - ~~**(b) Volume ↔ weight**~~ ⛔️ **Out of scope — owner-ruled 2026-12-03,
+    verbatim:** *"I only expect you to be able to automatically convert
+    units/measures where they are relevant to one and another and can be
+    calculated (e.g. with a formula) but something that you have to
+    record/lookup data to convert. For example a cup is a measure of volume,
+    not weight without knowing its contents. So I only expect you to be able
+    to convert a cup to another volume based measure like millilitres. Same
+    for length, volume, weight, time, temperature etc.."* (Read as *"…not
+    something that you have to record or look up data to convert"*: the
+    sentence's own example says so.) So a conversion stays **within one
+    dimension** — volume to volume, weight to weight, length to length,
+    temperature to temperature — by formula only. No density table, no
+    per-ingredient data. `2 tbsp butter` converts to millilitres or US
+    spoons, never to grams; `250g butter` converts to ounces, never to cups.
+    This matches what 18b already does ("volume never becomes weight").
 
-  **Open, for the owner when built (not asked now):** whether a NZ reader can
-  ask for grams where a recipe says cups (that is (b) without any change of
-  unit system), and whether GB should get cups.
+  **Open, for the owner when built (not asked now):** whether GB should get
+  cups (ADR 0170 kept it metric for cooking).
 
   **Surfaces:** the recipe page, cook mode (and its per-step ingredients), the
   shopping list (ADR 0124), and 17c's quantities inside the step when that
