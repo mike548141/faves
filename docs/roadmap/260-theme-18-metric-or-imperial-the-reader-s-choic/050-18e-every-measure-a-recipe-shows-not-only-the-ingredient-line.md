@@ -13,8 +13,9 @@
   **ingredient lines** for a reader whose cooking units are US customary — the
   explicit *"US customary (miles, °F, cups)"* setting, or Local in the US. Oven
   temperatures convert inside method steps (18c, ADR 0029). A weight given as a
-  weight already converts (`250g butter` reads in ounces). GB stays metric for
-  cooking (ADR 0087's table).
+  weight already converts (`250g butter` reads in ounces) — which is the
+  owner's butter example (oz ↔ grams), already met on ingredient lines. GB
+  stays metric for cooking (ADR 0087's table).
 
   **What is left — each was recorded only inside 18b's DONE text, where the
   index never shows it, so it is filed here as owed work:**
@@ -30,7 +31,12 @@
     and it rounds to the tin sizes people own (20 cm → 8 inch), not to the
     nearest decimal. Scaling the tin with the recipe is its own item, owner
     asked 2026-12-03: [`250/090`](../250-theme-17-cook-mode-recipes-you-can-actually-co/090-17h-a-scaled-recipe-needs-a-different-tin.md).
-  - ~~**(b) Volume ↔ weight**~~ ⛔️ **Out of scope — owner-ruled 2026-12-03,
+  - ~~**(b) Volume ↔ weight**~~ ⛔️ **Never asked, and out of scope.**
+    🚩 **Correction, 2026-12-03:** this bullet first called volume ↔ weight
+    *"the owner's butter example"*. It was not: his example was *"how many
+    oz/grams of butter"* — weight to weight, which is in scope and already
+    ships for ingredient lines. The volume ↔ weight reading was this
+    session's, and he corrected it the same day. **Owner-ruled 2026-12-03,
     verbatim:** *"I only expect you to be able to automatically convert
     units/measures where they are relevant to one and another and can be
     calculated (e.g. with a formula) but something that you have to

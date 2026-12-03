@@ -45,7 +45,17 @@
 
   ## What this item adds
 
-  1. **Content: a curated substitute table.** Per ingredient, or per
+  1. **Content: a curated substitute table, built by research first.** The
+     owner, 2026-12-03, verbatim: *"I do anticipate for this you will need to
+     do the research (in a future session) to find what the common
+     substitutes are that we can use generically in recipes. For example
+     common replacements for cornflour, or trim vs full cream milk."* So the
+     first piece of work is a **research pass** (no code): the common,
+     generic substitutes (cornflour, buttermilk, eggs, milks, sugars, …),
+     each with its ratio, what it changes in the result, its allergen and
+     diet effect, and at least one cited source; filed in the repo's research
+     store for the owner to see before anything renders it.
+     The table's shape: per ingredient, or per
      ingredient-in-this-recipe (buttermilk → milk + lemon juice is general;
      what replaces an egg depends on what the egg is doing). Each entry carries
      a source, like every other claim in the data. The 2026-08-09 research

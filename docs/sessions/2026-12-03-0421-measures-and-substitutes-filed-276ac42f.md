@@ -48,3 +48,17 @@ looked-up data (a cup is volume, not weight, without knowing its contents).
 Recorded verbatim in `260/050` (b), struck there; 18b's "grams for flour"
 follow-up in `260/010` marked declined. The ruling matches what 18b already
 ships, so no code changes.
+
+## Sixth: two corrections from the owner
+
+- **His butter example was oz ↔ grams (weight to weight), not cups ↔ grams.**
+  This session had written volume ↔ weight into `260/050` (b) as "the owner's
+  butter example" and repeated it to him. Corrected in the item with a dated
+  note; his example is in scope and already ships on ingredient lines.
+  Records-get-stronger-than-their-source, again: a sentence he did not say was
+  attributed to him within the hour.
+- **Substitutes need a research pass first** (his words in `250/070` §1): the
+  common generic substitutes, sourced, before any build.
+
+28ccef5a's `CI` run shows no conclusion (superseded by the next push, so not a
+result); `d6a7c7c1`, which contains it, passed all three.
