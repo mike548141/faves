@@ -25,10 +25,11 @@
     `1 cup` in a step beside `2⅜ cups` on the ingredient line it came from.
     The 18c oven rewrite is the precedent: a render-time rewrite guarded so
     every string that is not a measure stays byte-identical, proven against
-    the whole corpus. A tin is a **dimension**, not a quantity: it must not
-    scale with ½×/2× (a doubled cake wants a bigger tin, which is a different
-    feature), and it rounds to the tin sizes people own (20 cm → 8 inch), not
-    to the nearest decimal.
+    the whole corpus. A tin is a **dimension**, not a quantity: it does not
+    scale linearly with ½×/2× (a doubled cake wants about √2 the diameter),
+    and it rounds to the tin sizes people own (20 cm → 8 inch), not to the
+    nearest decimal. Scaling the tin with the recipe is its own item, owner
+    asked 2026-12-03: [`250/090`](../250-theme-17-cook-mode-recipes-you-can-actually-co/090-17h-a-scaled-recipe-needs-a-different-tin.md).
   - **(b) Volume ↔ weight** — the owner's butter example where a recipe says
     `2 tbsp butter` or `1 cup flour` and the reader weighs. 18b deliberately
     never turns volume into weight: it needs a density per ingredient, which

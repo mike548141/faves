@@ -31,3 +31,12 @@ the stepper, as a build session's call, not his. His words settle that both
 must not show at once; which one, or how a reader picks, is recorded as his
 open decision. Checked: 2 of 20 recipes have no whole `serves` (a servings-only
 page needs a fallback there); cook mode only reads the scale key.
+
+## Fourth ask: scale the tin with the recipe
+
+Filed as `250/090` (17h); 18e's tin sentence now points to it. The finding
+worth keeping: the owner's 17a ruling keeps cooking times unchanged at every
+scale, which is only true at the same depth, so scaling the vessel is what
+keeps those times honest. The corpus has sized tins, vessel counts (ramekins,
+which scale by count), one recipe that authors its own doubled vessel, and
+word-only vessels.
