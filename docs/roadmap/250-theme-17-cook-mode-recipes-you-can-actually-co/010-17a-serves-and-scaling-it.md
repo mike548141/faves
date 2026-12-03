@@ -56,6 +56,11 @@
     dinner. So: ship a *hint* ("a deeper dish will take longer — test with a
     skewer"), and let a recipe carry an explicitly authored time for a given
     scale where the owner knows it. Never a computed one.
+    🚩 **Not his ruling — corrected 2026-12-03.** "The owner already said so"
+    overstated him: he asked for timing *"where we can"*, and "never" was this
+    note's reading. He reopened it the same day: times should adjust *"if we
+    can and it's safe"*, filed as
+    [`100`](100-17i-cooking-times-follow-the-scale-where-it-is-safe.md).
 
 ## 🛑 THIS ITEM DESCRIBES ITSELF AS BLOCKED ON THE OWNER, AND IT IS NOT — 2026-09-09
 

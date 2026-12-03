@@ -62,3 +62,14 @@ ships, so no code changes.
 
 28ccef5a's `CI` run shows no conclusion (superseded by the next push, so not a
 result); `d6a7c7c1`, which contains it, passed all three.
+
+## After the close: cooking times reopened (`250/100`, 17i)
+
+I told the owner he had "ruled" cooking times are never recalculated. He had
+not: on 2026-08-09 he asked for timing *"where we can"*, and a session wrote
+"never… the owner already said so" into 17a, then ADR 0076 carried it.
+Traced through `4a7cd4d3` and that day's session log. He reopened it: times
+adjust *"if we can and it's safe"*. Filed with a case table and a safety
+floor; 17a and 17h carry dated corrections. ADR 0076 is left as accepted;
+the build supersedes its times paragraph. Second misattribution in this one
+session, so the memory note gained it too.

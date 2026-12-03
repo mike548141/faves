@@ -25,13 +25,15 @@
   - **Words only:** `a tin`, `an oven dish`, `a large baking tray`, `a wok`.
     No number to scale; at most a hint.
 
-  🔑 **Why this matters beyond convenience: it is what keeps the times honest.**
-  The owner ruled cooking times are never computed (17a, [`010`](010-17a-serves-and-scaling-it.md);
-  ADR 0076: *"a double mixture in a deeper dish takes longer"*, and an
-  under-cooked meat dish is a food-safety failure). Times are shown unchanged
-  at every scale, which is only true if the **depth** stays the same. A tin
-  scaled to keep the depth is what makes the unchanged time right; the same
-  tin at 2× makes it wrong, silently.
+  🔑 **Why this matters beyond convenience: it keeps the times honest.**
+  Cooking times are shown unchanged at every scale today (ADR 0076), which is
+  only true if the **depth** stays the same. A tin scaled to keep the depth
+  makes the unchanged time right; the same tin at 2× makes it wrong, silently.
+  🚩 **Corrected 2026-12-03:** this said *"the owner ruled cooking times are
+  never computed"*. He did not: his ask was *"where we can the timing"*, and
+  "never" was a session's reading. He has reopened scaling times, where safe,
+  as [`100`](100-17i-cooking-times-follow-the-scale-where-it-is-safe.md),
+  which depends on this item for the depth cases.
 
   **The arithmetic, for whoever builds it:** volume scales with area at the
   same depth, so 2× wants twice the area — a round tin's diameter grows by
