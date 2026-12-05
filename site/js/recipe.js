@@ -25,7 +25,7 @@ import { startPersistence } from "./storage-persist.js";
 import { heartButton, ownerLabel } from "./favourites-ui.js";
 import { settings } from "./settings.js";
 import { effectiveAvoid, declaredClaims } from "./dietary.js";
-import { convertStep } from "./step-units.js";
+import { showStep } from "./vessels.js";
 import { convertLine } from "./cooking-units.js";
 import { profiles, PROFILES_KEY, reloadProfileStores } from "./profiles.js";
 import { initReo, translate } from "./reo.js";
@@ -470,9 +470,14 @@ function render(collection, item) {
     // step text, so a US-customary reader gets °F and inches/cups as the step is
     // built (units.js ADR 0029; step-units.js ADR 0172). The stored recipe is
     // untouched; settings.subscribe below repaints on a flip.
+    // A step that names a sized tin or a count of vessels also says what to use
+    // at the chosen scale, beside the recipe's own words (vessels.js, ADR 0175);
+    // the tick below stays on the stored step.
+    const stepScale = scaleFor(scaleKey);
     const ol = el("ol", { className: "method" });
     item.steps.forEach((step, index) => {
-      const row = tickRow(rid, "s", step, convertStep(step, units), { steps: item.steps, index });
+      const shown = showStep(step, units, { vessels: item.vessels, scale: stepScale });
+      const row = tickRow(rid, "s", step, shown, { steps: item.steps, index });
       ol.append(el("li", {}, [row]));
     });
     method.push(ol);

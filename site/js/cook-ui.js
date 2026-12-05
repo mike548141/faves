@@ -34,7 +34,7 @@ import { convertLine } from "./cooking-units.js";
 import { translate } from "./reo.js";
 import { settings } from "./settings.js";
 import { convertTemperatures } from "./units.js";
-import { convertStep } from "./step-units.js";
+import { showStep } from "./vessels.js";
 import { checklist, lineId, recipeId, stepCascade } from "./checklist.js";
 import { syncTicks, tickRow } from "./checklist-ui.js";
 import {
@@ -150,6 +150,10 @@ export function openCookMode(item, { venueId, scaleKey = DEFAULT_SCALE } = {}) {
   // is scaled and the component re-prefixed for display, while the key — which
   // the tick hashes and the step matcher reads — is never touched.
   const scale = scaleFor(scaleKey);
+  // A step as this reader sees it: the vessel suggestion for the chosen scale
+  // (17h, ADR 0175), then their units. The face, what is spoken and the timer's
+  // notification all go through this one, so none of them can disagree.
+  const shown = (step, units) => showStep(step, units, { vessels: item.vessels, scale });
   const scaled = scaleKey !== DEFAULT_SCALE;
   const scaleLabel = scaled ? labelFor(scaleKey) : "";
   const lineOf = new Map(
@@ -513,7 +517,7 @@ export function openCookMode(item, { venueId, scaleKey = DEFAULT_SCALE } = {}) {
     const s = stepState(index, steps.length);
     const units = settings.get().units;
     const needed = ingredientsForStep(steps[s.index], ingredients);
-    const said = [s.label, convertStep(steps[s.index], units)];
+    const said = [s.label, shown(steps[s.index], units)];
     if (needed.length) {
       // The SAME text the panel draws, scale and all: read aloud is the one
       // path where a reader cannot glance at the screen to check, so a spoken
@@ -611,7 +615,7 @@ export function openCookMode(item, { venueId, scaleKey = DEFAULT_SCALE } = {}) {
     alarm.fire({
       title: `${over} — ${item.name}`,
       // The step in the reader's units, as the face and the voice show it (260/070).
-      body: `${s.label}. ${convertStep(steps[s.index], settings.get().units)}`,
+      body: `${s.label}. ${shown(steps[s.index], settings.get().units)}`,
       // Where notificationclick sends you: the recipe you were cooking.
       url: location.href,
       // One live notification per timer, replaced rather than stacked.
@@ -699,7 +703,7 @@ export function openCookMode(item, { venueId, scaleKey = DEFAULT_SCALE } = {}) {
     // Oven temperatures and measures live inside the step prose, so a US reader
     // gets °F and inches/cups here exactly as on the recipe page (units.js, ADR
     // 0029; step-units.js, ADR 0172).
-    stepText.textContent = convertStep(steps[s.index], settings.get().units);
+    stepText.textContent = shown(steps[s.index], settings.get().units);
     fill.style.width = `${(s.number / s.count) * 100}%`;
     // Disabling the focused element drops focus to <body> — outside the dialog,
     // where our keydown listener never sees it, so arrows/Home/End go dead

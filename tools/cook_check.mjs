@@ -1367,6 +1367,43 @@ async function run(opts) {
       report.step(`SKIPPED 12b — no recipe in ${COLLECTION} has a step with a measure`);
     }
 
+    // --- 12c. A scaled recipe suggests a tin, in cook mode too (17h, ADR 0175) --
+    // Cook mode paints its step in its own function, so the recipe page's check
+    // says nothing about it: a reader doubling the lava cakes would be told "8
+    // ramekins" at the bench under a page that said 16. The expectation is the
+    // hand-worked figure (8 x 2), not a run of the module, and 1× must read as
+    // the recipe wrote it.
+    const lavaItem = items.find((i) => i.name === "Chocolate Lava Cakes");
+    if (lavaItem?.vessels) {
+      const at = lavaItem.steps.findIndex((st) => st.includes("ovenproof ramekins"));
+      const lavaUrl = `${base}/recipe.html?id=${COLLECTION}&dish=${slug(lavaItem.name)}`;
+      const lavaStepAt = async (scaleLabel) => {
+        await goto(lavaUrl, ".cook-start");
+        if (scaleLabel) await click(".scale-btn", scaleLabel);
+        await openCook();
+        await press("Home");
+        for (let i = 0; i < at; i++) await click(".cook-next");
+        const s_ = (await snap()).step;
+        await press("Escape");
+        await closed();
+        return s_;
+      };
+      const lava1 = await lavaStepAt(null);
+      report.check(
+        "cook mode at 1× shows the ramekin step exactly as the recipe wrote it",
+        lava1 === lavaItem.steps[at],
+        `“${lava1.slice(0, 90)}…”`
+      );
+      const lava2 = await lavaStepAt(TWO.label);
+      report.check(
+        "cook mode at 2× keeps “8 ovenproof ramekins” and adds “16 ramekins” beside it",
+        lava2.includes("8 ovenproof ramekins (at 2×: 16 ramekins)"),
+        `“${lava2.slice(0, 110)}…”`
+      );
+    } else {
+      report.step("SKIPPED 12c — the lava cakes carry no `vessels`");
+    }
+
     // --- 13. A recipe with no method --------------------------------------
     if (noMethod) {
       await goto(`${base}/recipe.html?id=${COLLECTION}&dish=${slug(noMethod.name)}`, ".ingredients");

@@ -192,7 +192,7 @@ test("260/070 (3) cook mode's timer notification is built through convertStep", 
   // cook_check (12c, a US zone ring); this is the source half, so the call cannot be
   // taken out without a unit test going red on a machine with no browser.
   const src = readFileSync(new URL("../site/js/cook-ui.js", import.meta.url), "utf8");
-  assert.match(src, /body: `\$\{s\.label\}\. \$\{convertStep\(steps\[s\.index\], settings\.get\(\)\.units\)\}`/);
+  assert.match(src, /body: `\$\{s\.label\}\. \$\{shown\(steps\[s\.index\], settings\.get\(\)\.units\)\}`/);
   assert.doesNotMatch(src, /body: `\$\{s\.label\}\. \$\{steps\[s\.index\]\}`/);
 });
 
@@ -253,12 +253,19 @@ test("a non-string or an unknown units value is returned as it came", () => {
 
 // --- The surfaces cannot bypass it ------------------------------------------------------
 
-test("every surface that draws a method step goes through convertStep", () => {
+test("every surface that draws a method step goes through convertStep, directly or through showStep", () => {
   const read = (f) => readFileSync(new URL(`../site/js/${f}`, import.meta.url), "utf8");
-  for (const f of ["recipe.js", "cook-ui.js", "menu.js"]) {
+  // The collection preview has no scale control, so it needs no tin suggestion and
+  // calls convertStep itself; the recipe page and cook mode go through vessels.js's
+  // showStep (ADR 0175), which is convertStep plus the suggestion. Neither may
+  // call convertTemperatures on a step alone: that is how a surface would keep °F
+  // and lose inches.
+  const via = { "menu.js": /import \{ convertStep \} from "\.\/step-units\.js"/, "recipe.js": /import \{ showStep \} from "\.\/vessels\.js"/, "cook-ui.js": /import \{ showStep \} from "\.\/vessels\.js"/ };
+  for (const [f, importLine] of Object.entries(via)) {
     const src = read(f);
-    assert.match(src, /import \{ convertStep \} from "\.\/step-units\.js"/, f);
-    // A bare convertTemperatures(step…) is how a surface would keep °F and lose inches.
+    assert.match(src, importLine, f);
     assert.doesNotMatch(src, /convertTemperatures\((?:step|steps\[)/, `${f} still converts a step's temperature alone`);
+    if (f !== "menu.js") assert.doesNotMatch(src, /\bconvertStep\(/, `${f} bypasses showStep`);
   }
+  assert.match(read("vessels.js"), /convertStep\(stepWithVessels\(step, vessels, scale\), units\)/);
 });

@@ -140,7 +140,7 @@ const HEIGHT = 844;
 // summary line cannot be reached by a run that fell out of the middle: this
 // repo has shipped a wall of PASS lines followed by a harness error and no
 // verdict more than once (sync_check.mjs, still). Add an assertion, bump this.
-const EXPECTED_ASSERTIONS = 82;
+const EXPECTED_ASSERTIONS = 89;
 
 const HELP = `Faves recipe-page check — verify the ingredient list's layout in a real browser.
 
@@ -1843,6 +1843,64 @@ async function run(opts) {
       `step ${changedAt + 1} reads “${(await shownSteps())[changedAt]}”`
     );
     await setUnits("local");
+    await setZone("Pacific/Auckland");
+
+    // --- 9d. A scaled recipe suggests a tin beside its own words (17h, ADR 0175) --
+    // The arithmetic is unit-tested; what only a browser shows is that the PAGE
+    // calls the one function, that the recipe's own words are still there beside
+    // the suggestion, and that 1× is left alone. Expectations are the hand-worked
+    // figures (20 cm x √2 = 28.3, so 28; 8 ramekins x 2), not a run of the module.
+    const lava = items.find((i) => i.name === "Chocolate Lava Cakes");
+    const orange = items.find((i) => i.name === "Orange Yoghurt Cake");
+    if (!lava?.vessels || !orange?.vessels) throw new Error("17h needs the lava cakes and the orange cake, each with `vessels`, in " + COLLECTION);
+    const stepsAt = async (item, scaleKey) => {
+      await goto(url(item));
+      if (scaleKey) await click(`.scale-btn[data-scale="${scaleKey}"]`);
+      return shownSteps();
+    };
+    const lava1 = await stepsAt(lava);
+    report.check(
+      "at 1× the lava cakes' method is exactly the recipe's own words: no suggestion, nothing extra",
+      lava1.join("|") === lava.steps.join("|"),
+      `${lava1.length} steps, none changed`
+    );
+    const lava2 = await stepsAt(lava, "double");
+    const ramekinStep = lava2.find((t) => t.includes("ovenproof ramekins")) || "";
+    report.check(
+      "at 2× the ramekin step keeps “8 ovenproof ramekins” and adds “16 ramekins” beside it",
+      ramekinStep.includes("8 ovenproof ramekins (at 2×: 16 ramekins)"),
+      `“${ramekinStep.slice(0, 110)}…”`
+    );
+    report.check(
+      "…and that is the only step that changed: every time and cue is still the recipe's own",
+      lava2.filter((t, i) => t !== lava.steps[i]).length === 1,
+      `${lava2.filter((t, i) => t !== lava.steps[i]).length} of ${lava2.length} steps differ`
+    );
+    const orange1 = await stepsAt(orange);
+    report.check(
+      "at 1× a recipe that names a sized tin reads exactly as written",
+      orange1.join("|") === orange.steps.join("|"),
+      `“${orange1[0]}”`
+    );
+    const orange2 = await stepsAt(orange, "double");
+    report.check(
+      "at 2× the 20cm tin keeps its words and gains “a 28cm tin, or two 20cm tins”",
+      orange2[0] === "Prepare a 20cm cake tin or loaf tin (at 2×: a 28cm tin, or two 20cm tins).",
+      `“${orange2[0]}”`
+    );
+    const orangeHalf = await stepsAt(orange, "half");
+    report.check(
+      "at ½× no owned tin is within 10% of the area and the recipe names no doneness test, so it says nothing",
+      orangeHalf.join("|") === orange.steps.join("|"),
+      `“${orangeHalf[0]}”`
+    );
+    await setZone("America/Chicago");
+    const orangeUs = await stepsAt(orange, "double");
+    report.check(
+      "a reader in the US gets the same suggestion in inches, by the tin rounding of 18e",
+      orangeUs[0] === "Prepare an 8-inch cake tin or loaf tin (at 2×: an 11-inch tin, or two 8-inch tins).",
+      `“${orangeUs[0]}”`
+    );
     await setZone("Pacific/Auckland");
 
     // The summary below is only honest if the run reached the end of the list

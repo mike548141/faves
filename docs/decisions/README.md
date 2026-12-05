@@ -2021,3 +2021,14 @@ deliberation those compact docs omit.
   verb form), `7cm across` stays `2¾ inches across`; `10 inch (25cm)` and `8 oz
   (225g)` are left as written, never converted twice; the cook-mode timer
   notification now speaks the reader's units like the face and the voice do.
+- [0175](0175-a-scaled-recipe-suggests-a-tin-beside-its-own-words.md) —
+  **A scaled recipe suggests a tin beside its own words** (`250/090`, 17h). A recipe
+  that names a sized tin or a count carries `vessels` (the exact words, shape, size or
+  count, a noun), keyed by its words and not a step number. At any scale but 1× the
+  step keeps its own words and a bracket follows: `a 20cm cake tin (at 2×: a 28cm
+  tin, or two 20cm tins)`; area scales with the factor so a diameter grows by its
+  square root, rounded to an owned size within 10% of the area, else a whole number of
+  the recipe's own tins, else deeper or shallower only with the recipe's own doneness
+  test; a count scales by count. In the reader's units through `convertStep`; no
+  cooking time is shown or changed (17i). One function, `showStep`, for the page and
+  cook mode.

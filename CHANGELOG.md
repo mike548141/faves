@@ -9,6 +9,15 @@ content freshness separately from this file.
 ## [Unreleased]
 
 ### Changed
+- **Doubling a recipe now tells you what tin to use.** Choose 2× on a recipe that
+  names a tin and the step keeps the recipe's own words and adds a suggestion beside
+  them: "Prepare a 20cm cake tin or loaf tin (at 2×: a 28cm tin, or two 20cm
+  tins)". The size comes from the area (a doubled batter in a tin of the same depth
+  needs twice the base, so the width grows by about 1.4, not 2), rounded to a tin
+  people own; where none is close it says to use two of the recipe's own. A count
+  scales by count ("8 ovenproof ramekins (at 2×: 16 ramekins)"). In US units it
+  speaks inches. Cooking times are never changed, and where no honest suggestion
+  exists the step reads as written. On the recipe page and in cook mode.
 - **Odd shapes in a US reader's recipe steps are fixed.** "A 20cm cake" now reads
   "an 8-inch cake" (it used to say "an 8 inches cake"), "cut 2.5cm pieces" reads
   "cut 1-inch pieces", while "about 7cm across" still reads "2¾ inches across". A

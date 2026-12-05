@@ -442,6 +442,21 @@ takeaways. It reuses the restaurant shape with a `kind` discriminator:
     unmarked (ADR 0135); the list says "Serves ~N" (ADR 0141). The number's working
     lives in `data/estimates/recipes.json`, and `recipe_estimates.py --check`
     fails when the two disagree.
+  - `vessels`: a sized tin, or a count of vessels, that a method step names
+    (optional; ADR 0175). `[{ text, shape, size | count, noun, unit?, doneness? }]`.
+    `text` is the exact words the method uses, found in exactly one place (it is the
+    key: no step number to drift); `shape` is `round` · `square` · `rect` · `count`;
+    `size` is the figures the words state (one for round and square, two for rect),
+    in `unit` (`cm` default, or `in` where the recipe writes inches); a `count`
+    vessel carries `count` instead (8 ramekins). `noun` is the word the suggestion
+    uses ("tin", "ramekins"). `doneness` is the recipe's own words for its test
+    ("until a skewer comes out clean"), verbatim from a step and never holding a
+    figure. `validate.py` checks every claim against the words, and a word-only
+    vessel ("a large bowl", "a tin") gets no record. Rendered by the recipe page's
+    method and cook mode through `vessels.js` `showStep`: at any scale but 1× the
+    vessel's own words stay and a bracket follows them ("a 20cm cake tin (at 2×: a
+    28cm tin, or two 20cm tins)"), in the reader's units; no cooking time is
+    shown or changed.
 - `section` groups recipes (e.g. "Weeknight dinners"); `picks`, `tags`,
   `desc`, search and dietary chips all work unchanged.
 
@@ -1495,6 +1510,8 @@ bearer sync code (Theme 9 v2, below). The feature stores:
   `step-units.js` (ADR 0172) does the same for the measures inside method steps —
   tins to whole inches, thicknesses to a ruler grid, volume and weight by the
   same `spell` — for the recipe page, cook mode and the collection preview;
+  `vessels.js` (ADR 0175) puts a scaled recipe's tin suggestion beside the step's
+  own words, then `convertStep`, so the two cannot disagree about a unit;
   `menu-units.js` (ADR 0173) does the dish's own measures on a RESTAURANT menu,
   BESIDE the venue's words (`12 inch (30 cm)`; a US reader's `330ml (11 fl oz)`),
   at render on the menu screen only — the order line, share text, search index and
