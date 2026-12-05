@@ -212,6 +212,9 @@ ITEM_KEYS = {
     # Where a measure in the dish's own text is the venue's NAME for it, or a fluid
     # ounce (roadmap 260/060, ADR 0173). menu.js reads it to decide what to convert.
     "measure",
+    # A sized vessel or a count of them that a method step names, so a scaled
+    # recipe can say what tin to use instead (roadmap 250/090, ADR 0175).
+    "vessels",
 }
 # What a price is FOR - the closed vocabulary site/js/dish-rules.js UNITS reads.
 # Closed on purpose: a free-text unit is a string the page would print as the
@@ -227,6 +230,12 @@ DISH_UNITS = {"each", "per person", "per 100 g"}
 # converter - a second copy of its rules here would be the duplicated-rule bug.
 DISH_MEASURES = {"name", "fluid"}
 WEIGHED_UNITS = {"per 100 g"}
+# A vessel a method step names (roadmap 250/090, ADR 0175). `shape` says how its
+# size is read; the two units are the ones a recipe is written in and the only
+# ones the suggestion's table of owned sizes (site/js/vessels.js OWNED) covers.
+VESSEL_KEYS = {"text", "shape", "size", "count", "unit", "noun", "doneness"}
+VESSEL_SHAPES = {"round", "square", "rect", "count"}
+VESSEL_UNITS = {"cm", "in"}
 # The stats panel's difficulty scale (ADR 0125), easiest first.
 DIFFICULTY = {"very-easy", "easy", "medium", "challenging"}
 # The recipe fields that may be marked as our estimate rather than the recipe's.
@@ -913,6 +922,101 @@ def check_dish_measure(rid, item, name, is_recipes):
         err(rid, f"measure for {name!r} must be one of {sorted(DISH_MEASURES)} or absent (got {m!r})")
     elif is_recipes:
         err(rid, f"measure on {name!r}: a recipe's measures are converted by its own page, so nothing reads this")
+
+
+def _numbers_in(text):
+    """The numbers a piece of prose writes, as strings ("20", "10", "0.5")."""
+    return set(re.findall(r"(?<![\d.])\d+(?:\.\d+)?(?![\d])", text))
+
+
+def check_vessels(rid, item, name):
+    """`vessels` (roadmap 250/090, ADR 0175): optional, recipes only in effect.
+
+    A vessel is DATA: the exact words a step uses for it, what shape it is, and the
+    size or count those words state, so a scaled recipe can show a different tin
+    beside them. Every claim the record makes must be checkable against the words
+    it came from, or the suggestion would rest on a figure nobody can see:
+      - `text` is in the method exactly once, across ALL steps (it is the key, so
+        it must name one place; no step number to rot when a step is inserted);
+      - every figure in `size`/`count` is a figure `text` writes;
+      - `doneness`, where given, is the recipe's own words verbatim and holds no
+        digit (a cue with a figure is a clock, and 17i governs those).
+    """
+    if "vessels" not in item:
+        return
+    where = f"vessels for {name!r}"
+    vessels = item["vessels"]
+    steps = item.get("steps")
+    if not isinstance(vessels, list) or not vessels:
+        err(rid, f"{where} must be a non-empty list or absent")
+        return
+    if not isinstance(steps, list) or not all(isinstance(x, str) for x in steps):
+        err(rid, f"{where}: a recipe with no method has nothing for a vessel to be named in")
+        return
+    seen = set()
+    for n, v in enumerate(vessels, 1):
+        at = f"{where}, entry {n}"
+        if not isinstance(v, dict):
+            err(rid, f"{at} must be an object")
+            continue
+        extra = sorted(set(v) - VESSEL_KEYS)
+        if extra:
+            err(rid, f"{at} has unknown key(s) {extra}; allowed: {sorted(VESSEL_KEYS)}")
+        text = v.get("text")
+        if not isinstance(text, str) or not text.strip():
+            err(rid, f"{at}: text must be the exact words the method uses for the vessel")
+            continue
+        if text in seen:
+            err(rid, f"{at}: text {text!r} is listed twice")
+        seen.add(text)
+        hits = sum(step.count(text) for step in steps)
+        if hits != 1:
+            err(rid, f"{at}: text {text!r} must appear in the method exactly once (found {hits})")
+        shape = v.get("shape")
+        if shape not in VESSEL_SHAPES:
+            err(rid, f"{at}: shape must be one of {sorted(VESSEL_SHAPES)} (got {shape!r})")
+            continue
+        noun = v.get("noun")
+        if not isinstance(noun, str) or not noun.strip() or len(noun) > 30:
+            err(rid, f"{at}: noun must be a short word for the vessel, such as 'tin' or 'ramekins'")
+        written = _numbers_in(text)
+        if shape == "count":
+            count = v.get("count")
+            if isinstance(count, bool) or not isinstance(count, int) or count < 2:
+                err(rid, f"{at}: a count vessel needs a whole `count` of 2 or more")
+            elif str(count) not in written:
+                err(rid, f"{at}: count {count} is not a figure its text {text!r} writes")
+            for k in ("size", "unit", "doneness"):
+                if k in v:
+                    err(rid, f"{at}: a count vessel has no {k}")
+            continue
+        if "count" in v:
+            err(rid, f"{at}: only a count vessel carries a count")
+        unit = v.get("unit", "cm")
+        if unit not in VESSEL_UNITS:
+            err(rid, f"{at}: unit must be one of {sorted(VESSEL_UNITS)} or absent for cm (got {unit!r})")
+        size = v.get("size")
+        want = 2 if shape == "rect" else 1
+        if (
+            not isinstance(size, list) or len(size) != want
+            or not all(isinstance(x, (int, float)) and not isinstance(x, bool) and x > 0 for x in size)
+        ):
+            err(rid, f"{at}: a {shape} vessel needs `size` as {want} positive number(s)")
+        else:
+            for x in size:
+                lo, hi = (2, 40) if unit == "in" else (5, 100)
+                if not lo <= x <= hi:
+                    err(rid, f"{at}: size {x} {unit} is outside {lo}-{hi}; a typo for a tin")
+                if (str(int(x)) if x == int(x) else str(x)) not in written:
+                    err(rid, f"{at}: size {x} is not a figure its text {text!r} writes")
+        cue = v.get("doneness")
+        if cue is not None:
+            if not isinstance(cue, str) or not cue.strip():
+                err(rid, f"{at}: doneness must be the recipe's own words for its test, or absent")
+            elif re.search(r"\d", cue):
+                err(rid, f"{at}: doneness {cue!r} holds a figure; a cue is a test, never a time (17i)")
+            elif not any(cue in step for step in steps):
+                err(rid, f"{at}: doneness {cue!r} is not in the recipe's own method, word for word")
 
 
 def check_available(rid, obj, where):
@@ -3014,6 +3118,7 @@ def check_restaurant(path):
             check_needs(rid, item, f"item {name!r}")
             check_dish_rules(rid, item, name, is_recipes)
             check_dish_measure(rid, item, name, is_recipes)
+            check_vessels(rid, item, name)
             # code: optional venue order-number (a string, kept out of name).
             code = item.get("code")
             if code is not None and not (isinstance(code, str) and code.strip()):

@@ -93,6 +93,24 @@ def _without_addons(d):
             item.pop("addOns", None)
 
 
+def _vessels(d, *entries, steps=None):
+    """Give the first dish a method naming a 20cm tin, a 10-inch pan and 8
+    ramekins, plus the given `vessels` — each case below breaks one thing."""
+    item = _first_item(d)
+    item["steps"] = steps or [
+        "Line a 20cm cake tin or loaf tin.",
+        "Pour into a 10-inch cake pan and grease 8 ovenproof ramekins.",
+        "Bake until a skewer comes out clean.",
+    ]
+    item["vessels"] = list(entries)
+
+
+_TIN = {"text": "a 20cm cake tin", "shape": "round", "size": [20], "noun": "tin"}
+_PAN = {"text": "a 10-inch cake pan", "shape": "round", "size": [10], "unit": "in", "noun": "pan",
+        "doneness": "until a skewer comes out clean"}
+_RAMEKINS = {"text": "8 ovenproof ramekins", "shape": "count", "count": 8, "noun": "ramekins"}
+
+
 def _first_section(d):
     """The first menu section — where the section-level cases land. The subject's
     is "All Day Brunch", which carries a real `served` window."""
@@ -461,6 +479,42 @@ CASES = {
     "measure is a boolean": (lambda d: _first_item(d).update(measure=True), "error", r"measure for .* must be one of"),
     "measure is a list": (lambda d: _first_item(d).update(measure=["name"]), "error", r"measure for .* must be one of"),
     "measure on a recipe": (lambda d: (d.update(kind="recipes"), _first_item(d).update(measure="name")), "error", r"measure on .*: a recipe's measures are converted by its own page"),
+    # --- a vessel a step names, so a scaled recipe can suggest another (250/090, ADR 0175) ---
+    # Each case breaks exactly one thing about a record that is otherwise good, and
+    # the first three are the control: a gate that refuses everything proves nothing.
+    "vessels: a tin, a pan and a count are accepted": (lambda d: _vessels(d, _TIN, _PAN, _RAMEKINS), None, None),
+    "vessels: a rectangle with two sizes is accepted": (
+        lambda d: _vessels(d, {"text": "a 23 x 33cm tin", "shape": "rect", "size": [23, 33], "noun": "tin"},
+                           steps=["Line a 23 x 33cm tin."]), None, None),
+    "vessels: a square dish whose text writes 20 x 20 is accepted": (
+        lambda d: _vessels(d, {"text": "a square dish (about 20 x 20cm)", "shape": "square", "size": [20], "noun": "dish"},
+                           steps=["Set aside a square dish (about 20 x 20cm)."]), None, None),
+    "vessels: an empty list": (lambda d: _vessels(d), "error", r"vessels for .* must be a non-empty list"),
+    "vessels: no method to name it in": (lambda d: (_vessels(d, _TIN), _first_item(d).pop("steps")), "error", r"nothing for a vessel to be named in"),
+    "vessels: an unknown key": (lambda d: _vessels(d, {**_TIN, "depth": 5}), "error", r"unknown key\(s\) \['depth'\]"),
+    "vessels: the words are not in the method": (lambda d: _vessels(d, {**_TIN, "text": "a 22cm cake tin"}), "error", r"must appear in the method exactly once \(found 0\)"),
+    "vessels: the words are in the method twice": (
+        lambda d: _vessels(d, _TIN, steps=["Line a 20cm cake tin.", "Tip into a 20cm cake tin."]),
+        "error", r"must appear in the method exactly once \(found 2\)"),
+    "vessels: the same vessel listed twice": (lambda d: _vessels(d, _TIN, _TIN), "error", r"is listed twice"),
+    "vessels: a shape outside the vocabulary": (lambda d: _vessels(d, {**_TIN, "shape": "oval"}), "error", r"shape must be one of"),
+    "vessels: a size the words do not write": (lambda d: _vessels(d, {**_TIN, "size": [23]}), "error", r"size 23 is not a figure its text"),
+    "vessels: a size outside any tin": (lambda d: _vessels(d, {**_TIN, "size": [2]}), "error", r"is outside 5-100"),
+    "vessels: a round tin with two sizes": (lambda d: _vessels(d, {**_TIN, "size": [20, 20]}), "error", r"a round vessel needs `size` as 1"),
+    "vessels: a rectangle with one size": (lambda d: _vessels(d, {**_TIN, "shape": "rect"}), "error", r"a rect vessel needs `size` as 2"),
+    "vessels: a size that is a string": (lambda d: _vessels(d, {**_TIN, "size": ["20"]}), "error", r"needs `size` as 1 positive"),
+    "vessels: a unit outside cm and in": (lambda d: _vessels(d, {**_TIN, "unit": "mm"}), "error", r"unit must be one of"),
+    "vessels: no noun": (lambda d: _vessels(d, {k: v for k, v in _TIN.items() if k != "noun"}), "error", r"noun must be a short word"),
+    "vessels: a count of one": (lambda d: _vessels(d, {**_RAMEKINS, "text": "1 ramekin", "count": 1}, steps=["Use 1 ramekin."]), "error", r"needs a whole `count` of 2 or more"),
+    "vessels: a count the words do not write": (lambda d: _vessels(d, {**_RAMEKINS, "count": 6}), "error", r"count 6 is not a figure its text"),
+    "vessels: a count that is a boolean": (lambda d: _vessels(d, {**_RAMEKINS, "count": True}), "error", r"needs a whole `count`"),
+    "vessels: a count vessel with a size": (lambda d: _vessels(d, {**_RAMEKINS, "size": [8]}), "error", r"a count vessel has no size"),
+    "vessels: a tin that carries a count": (lambda d: _vessels(d, {**_TIN, "count": 2}), "error", r"only a count vessel carries a count"),
+    "vessels: a doneness cue that is not the recipe's words": (
+        lambda d: _vessels(d, {**_PAN, "doneness": "until golden"}), "error", r"is not in the recipe's own method, word for word"),
+    "vessels: a doneness cue with a time in it": (
+        lambda d: _vessels(d, {**_PAN, "doneness": "for 20 minutes"}, steps=["Pour into a 10-inch cake pan.", "Bake for 20 minutes."]),
+        "error", r"holds a figure; a cue is a test, never a time"),
     # --- how a dish is sold: minQty and unit (roadmap 200/170, ADR 0166) ---
     # A minimum of 1 is the default, so a stored 1 is noise; a float or a string
     # is the shape a transcriber types from "minimum order 3". Each of these is a

@@ -281,6 +281,9 @@
             "Fold a third of the egg whites into the batter to lighten it, then fold in the rest very lightly.",
             "Bake at 160°C for about 1 hour."
           ],
+          "vessels": [
+            {"text": "a 20cm cake tin or loaf tin", "shape": "round", "size": [20], "noun": "tin"}
+          ],
           "tags": [
             "v",
             "contains-gluten",
@@ -316,6 +319,9 @@
             "Cream the butter and sugar, beat in the eggs one at a time, sift in the flour and baking powder, then add the sultanas.",
             "Put the mixture into greased patty tins (makes 21).",
             "Bake for 10–12 minutes at 200°C."
+          ],
+          "vessels": [
+            {"text": "patty tins (makes 21)", "shape": "count", "count": 21, "noun": "patty tins"}
           ],
           "tags": [
             "v",
@@ -373,6 +379,9 @@
             "Alternating, add a third of the dry ingredients and a third of the milk, beating between additions, then beat for 1 minute.",
             "Pour the batter over the plum wedges and bake for about 60 minutes, until a skewer comes out clean.",
             "Cool in the pan on a wire rack for 30 minutes, then invert onto a plate to serve."
+          ],
+          "vessels": [
+            {"text": "a 10-inch cake pan", "shape": "round", "size": [10], "unit": "in", "noun": "pan", "doneness": "until a skewer comes out clean"}
           ],
           "tags": [
             "v",
@@ -656,6 +665,9 @@
             "Spread over half the mascarpone mixture, repeat with a second layer of biscuits and mascarpone, and dust with cocoa.",
             "Chill for at least 3 hours, ideally overnight. Don't let the biscuits get too soggy when dipping."
           ],
+          "vessels": [
+            {"text": "a square serving dish (about 20 x 20cm)", "shape": "square", "size": [20], "noun": "dish"}
+          ],
           "tags": [
             "v",
             "contains-dairy",
@@ -761,6 +773,9 @@
             "Set the ramekins on an oven tray and bake for 12–15 minutes, until the edges are set but the centre still jiggles a lot. The runny centre should be about the size of a $2 coin — take them out too early and they break when you turn them out.",
             "Cool on a wire rack for 10 minutes, until you can handle them. Run a knife around each edge and turn the cakes out onto plates.",
             "Serve warm, with a pinch of flaky sea salt sprinkled over the top of each cake, and fresh fruit and ice cream if you like."
+          ],
+          "vessels": [
+            {"text": "8 ovenproof ramekins", "shape": "count", "count": 8, "noun": "ramekins"}
           ],
           "tags": [
             "v",
