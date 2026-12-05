@@ -1,7 +1,9 @@
-- [ ] 🔎 **A second long timer rung in the US zone wedges a later cook_check
+- [~] 🔎 **A second long timer rung in the US zone wedges a later cook_check
       section, cause unknown** `[S][tools]` — found 2026-12-05 by work run
       `1523cc47`'s worker building `260/070` (the timer notification now
       converts its units).
+
+  (claimed 2026-12-05-1604, session 1523cc47, worktree faves-qr-1523-wedge)
 
   The new assertion (a long timer in the `America/Chicago` zone, read back
   from the notification body) passed, but placed mid-run it left state that
