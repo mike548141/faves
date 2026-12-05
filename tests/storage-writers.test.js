@@ -40,7 +40,7 @@ const WRITERS = {
   "recipes.js": "its own key: personal recipes, each person's own cookbook (510/050, per person 510/120)",
   "settings.js": "its own key: settings, including allergen flags",
   "cart.js": "its own key: the order tally (and, via createOrder, the shopping list)",
-  "saved-orders.js": "its own key: saved orders, per person (Theme 26a) — on-device, never synced",
+  "saved-orders.js": "its own key: saved orders, per person (Theme 26a; synced since 26b, ADR 0177)",
   "activity.js": "its own key: the activity log, per person (Theme 32a) — on-device, never synced",
   "checklist.js": "its own key: cook-mode ticks",
   "cook.js": "its own key: running cook-mode timers",

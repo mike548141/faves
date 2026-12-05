@@ -69,14 +69,20 @@ export const STORE_SCHEMA = Object.freeze({
   // silently skipped, a bucket's read as deleted — so it pauses instead.
   recipes: 2,
   // Saved orders (Theme 26a): a per-person list of named orders, each line a
-  // dish id + option ids + a snapshot (saved-orders.js). On-device and in the
-  // backup file only — never synced — so this number is read by `parse` on an
-  // import: a file whose saved orders are in a newer shape pauses an older build
-  // rather than being misread.
-  savedOrders: 1,
+  // dish id + option ids + a snapshot (saved-orders.js).
+  // 2 (Theme 26b, ADR 0177, owner-ruled "YES, SYNC IT"): the list now travels in
+  // each profile of the sync copy and the backup. The SHAPE of an order is
+  // unchanged. What changed is who reads it: a build at 1 neither merges nor
+  // writes the field (it would only carry the bytes), so its own usuals would stay
+  // on its device and the others' would never reach it, with nothing on screen to
+  // say why. So a build at 1 PAUSES on a snapshot or file stamped 2
+  // (`storesAhead`), "Update Faves", instead of syncing around a store it cannot
+  // see. The price the ruling accepts: every snapshot this build writes says 2, so
+  // an older build pauses on it whether or not anyone ever saved an order.
+  savedOrders: 2,
   // The activity log (Theme 32a): a per-person, append-only list of dated
   // events (activity.js). On-device and in the backup file only — never synced —
-  // so this number, like savedOrders', is read by `parse` on an import: a file
+  // so this number is read by `parse` on an import: a file
   // whose log is in a newer shape pauses an older build rather than being
   // misread (and rather than a build that cannot read a settings entry's rules
   // keeping one it should have refused).
@@ -86,13 +92,15 @@ export const STORE_SCHEMA = Object.freeze({
 /** The stores in `snapshot.stores` that this build KNOWS and that are numbered
  *  newer than this build reads. A store it does not know is never in this list
  *  — that one is carried, not refused. An absent or malformed `stores` map is a
- *  snapshot from before the numbers existed, which is version 1 of everything. */
-export function storesAhead(snapshot) {
+ *  snapshot from before the numbers existed, which is version 1 of everything.
+ *  `known` is the table the READER holds — this build's, unless a test asks what
+ *  an older build (one whose numbers were lower) would have said. */
+export function storesAhead(snapshot, known = STORE_SCHEMA) {
   const stores = snapshot?.stores;
   if (!stores || typeof stores !== "object" || Array.isArray(stores)) return [];
-  return Object.keys(STORE_SCHEMA).filter((name) => {
+  return Object.keys(known).filter((name) => {
     const n = stores[name];
-    return typeof n === "number" && Number.isFinite(n) && n > STORE_SCHEMA[name];
+    return typeof n === "number" && Number.isFinite(n) && n > known[name];
   });
 }
 

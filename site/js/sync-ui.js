@@ -600,6 +600,7 @@ export function syncControls() {
       if (p.favourites) parts.push(plural(p.favourites, "favourite", "favourites"));
       if (p.ratings) parts.push(plural(p.ratings, "rating", "ratings"));
       if (p.notes) parts.push(plural(p.notes, "note", "notes"));
+      if (p.savedOrders) parts.push(plural(p.savedOrders, "saved order", "saved orders"));
       const more = p.favourites - (p.sample?.length || 0);
       return el("div", { className: "import-q" }, [
         el("p", { className: "import-entry-head", textContent: `${p.profileName || "This profile"}: ${parts.join(", ")} only on this device` }),

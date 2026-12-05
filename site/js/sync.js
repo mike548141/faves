@@ -35,7 +35,16 @@
 // locks the phone.
 
 import { collectPersonalData, eraseEverything, storesAhead, upgradePersonalData } from "./personal-data.js";
-import { deviceStorage, PROFILES_KEY, PURGED_BASE_KEYS, SCOPED_BASE_KEYS, sanitiseRegistry, scopeKey } from "./profiles.js";
+import {
+  deviceStorage,
+  PROFILES_KEY,
+  PURGED_BASE_KEYS,
+  SAVED_ORDERS_BASE_KEY,
+  SCOPED_BASE_KEYS,
+  sanitiseRegistry,
+  scopeKey,
+} from "./profiles.js";
+import { sanitiseSavedOrders } from "./saved-orders.js";
 import {
   mergePersonal,
   needsDecision,
@@ -172,6 +181,11 @@ export function upgradeSnapshot(snap) {
  * would throw away the deletion handling that is the entire reason ADR 0060
  * exists.
  *
+ * Saved orders (Theme 26b, ADR 0177) are written like the four above — replaced
+ * with the merged list, sanitised on the way in — but ONLY when the snapshot
+ * carries a list at all: a copy with none was written by a build that cannot
+ * name the store, and "no list" is not "no orders".
+ *
  * Deliberately does not touch the order tally (not synced) or any `faves.` key
  * the merge does not know about: an unknown store is left exactly as it is,
  * because overwriting data we do not understand is worse than not syncing it.
@@ -205,6 +219,13 @@ export function writeSnapshot(storage, snapshot) {
     put("faves.ratings.v1", p.ratings && typeof p.ratings === "object" ? p.ratings : {});
     put("faves.notes.v1", p.notes && typeof p.notes === "object" ? p.notes : {});
     if (p.settings && typeof p.settings === "object") put("faves.settings.v1", p.settings);
+    if (Array.isArray(p.savedOrders)) {
+      // An empty list on a device that holds none is not written: no key is
+      // better than a "[]" beside every person on every pull.
+      const orders = sanitiseSavedOrders(p.savedOrders);
+      const key = scopeKey(id, SAVED_ORDERS_BASE_KEY);
+      if (orders.length || storage.getItem(key) != null) put(SAVED_ORDERS_BASE_KEY, orders);
+    }
   }
 
   // A profile deleted on the other device is gone from the merged snapshot, so
@@ -214,8 +235,8 @@ export function writeSnapshot(storage, snapshot) {
   for (const p of registry.profiles) {
     if (surviving.has(p.id)) continue;
     // PURGED, not just the synced stores: a person sync removed takes the
-    // on-device-only stores (saved orders, cook ticks) with them too, as deleting
-    // them here by hand does (profiles.js `remove`).
+    // on-device-only stores (cook ticks, and others) with them too, as
+    // deleting them here by hand does (profiles.js `remove`).
     for (const base of PURGED_BASE_KEYS) {
       try {
         storage.removeItem(scopeKey(p.id, base));
@@ -289,7 +310,7 @@ export function recordingStorage(storage) {
   const unchanged = (profiles) => {
     const keys = [PROFILES_KEY];
     for (const p of Array.isArray(profiles) ? profiles : []) {
-      for (const base of SCOPED_BASE_KEYS) keys.push(scopeKey(String(p?.id ?? ""), base));
+      for (const base of [...SCOPED_BASE_KEYS, SAVED_ORDERS_BASE_KEY]) keys.push(scopeKey(String(p?.id ?? ""), base));
     }
     return keys.every((k) => seen.has(k) && storage.getItem(k) === seen.get(k));
   };
@@ -332,6 +353,10 @@ export function sameSnapshot(a, b) {
             p?.settings && typeof p.settings === "object" && Object.keys(p.settings).length
               ? p.settings
               : null,
+          // Saved orders (26b). A copy with no list reads as none, the same
+          // absence the other stores have; an array is compared as it stands
+          // (the merge already puts it in a fixed order).
+          savedOrders: Array.isArray(p?.savedOrders) ? p.savedOrders : [],
         }))
       )
     );
@@ -807,8 +832,10 @@ export function createSync({
 
       // 2a. a DELETION in play (roadmap 180/010, ADR 0167). "Delete everything"
       //     cannot travel as a three-way merge — what another device added
-      //     since the last agreement reads as an addition, and four stores
-      //     never enter the snapshot at all — so it travels as an epoch. If
+      //     since the last agreement reads as an addition, and some stores
+      //     never enter the snapshot at all (saved orders did not until 26b,
+      //     ADR 0177; the shopping list and cook ticks, among others, still
+      //     do not) — so it travels as an epoch. If
       //     this device's deletion stands, what the server holds is void; if
       //     the server carries one this device has not honoured, what this
       //     device holds is void. Either way the merge below is run against

@@ -340,11 +340,15 @@ function parse(raw) {
  * `exportedAt` is injected (no clock in here) so the output is deterministic
  * and testable.
  *
- * `localOnly` adds what lives on this device and is NOT synced (saved orders,
- * Theme 26a, and the activity log, Theme 32a): true only for the file the person asks for in Settings. Sync
+ * `localOnly` adds what lives on this device and is NOT synced (the activity
+ * log, Theme 32a): true only for the file the person asks for in Settings. Sync
  * collects through this same function and must never pass it — that default, not
- * a filter further down, is what keeps a saved order off the wire, and what an
- * older build's collect-and-merge cannot be talked into carrying.
+ * a filter further down, is what keeps the log off the wire. Saved orders (Theme
+ * 26a) were in that list until 26b (ADR 0177, supersedes ADR 0154 §3): they now
+ * sync, so they are collected on EVERY call and `localOnly` no longer decides
+ * them. Their per-person field is `savedOrders`, cleaned by the store's own
+ * sanitiser, never the generic `SCOPED_BASE_KEYS` walk above (which would name
+ * the field `savedorders` and take the raw string).
  */
 export function collectPersonalData(storage, { exportedAt, localOnly = false } = {}) {
   const registry = sanitiseRegistry(parse(storage.getItem(PROFILES_KEY)));
@@ -366,12 +370,13 @@ export function collectPersonalData(storage, { exportedAt, localOnly = false } =
       // too, and sorted, so two devices holding the same ones say the same.
       if (base === RECIPES_KEY) entry[field] = sortedRecipes(sanitiseRecipes(entry[field]));
     }
-    // Saved orders (Theme 26a) are on-device only, so they are read ONLY for the
-    // backup file. The key is `known` either way, so the catch-all sweep below
-    // can never pick it up as an unnamed store and hand it to sync's `other`.
+    // Saved orders (Theme 26a, synced since 26b, ADR 0177): a named per-person
+    // field, always collected — sync reads it from here, and so does the backup.
+    // The key is `known`, so the catch-all sweep below never hands it to
+    // `other` as an unnamed store as well.
     const savedKey = scopeKey(p.id, SAVED_ORDERS_KEY);
     known.add(savedKey);
-    if (localOnly) entry.savedOrders = sanitiseSavedOrders(parse(storage.getItem(savedKey)));
+    entry.savedOrders = sanitiseSavedOrders(parse(storage.getItem(savedKey)));
     // The activity log (Theme 32a) is device-local in exactly the same way: a
     // named per-person field for the file the person asks for, never for sync.
     const activityKey = scopeKey(p.id, ACTIVITY_KEY);

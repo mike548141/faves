@@ -38,9 +38,10 @@ import { RECIPES_KEY } from "./recipe-record.js";
 
 export const PROFILES_KEY = "faves.profiles.v1";
 
-// The per-profile stores that TRAVEL: `migrate` copies these forward, the
-// backup export writes one field per key per person (personal-data.js), and
-// sync merges them. Add a store here only if it should do all three.
+// The per-profile stores that TRAVEL by the generic route: `migrate` copies
+// these forward, the backup export writes one field per key per person
+// (personal-data.js), and sync merges them. Add a store here only if it should
+// do all three. (Saved orders also travel, by a named field beside this list.)
 //
 // ⚠️ THIS IS NOT "every per-profile key", and the comment here said it was
 // until 2026-09-08 (roadmap `490/100`, defect 2). Cook-mode ticks are
@@ -68,10 +69,13 @@ export const SCOPED_BASE_KEYS = [
 export const CHECKLIST_BASE_KEY = "faves.checklist.v1";
 
 // Saved orders' key (saved-orders.js, Theme 26a), declared here for the same
-// reason and with the same standing as the checklist's: per-profile, NOT in
-// SCOPED_BASE_KEYS — that list is what makes a store sync and migrate, and a
-// saved order is on-device only until Theme 26b rules otherwise. The backup
-// carries it through its own named field (personal-data.js).
+// reason as the checklist's: it is per-profile and sits BESIDE
+// SCOPED_BASE_KEYS, not in it. Since Theme 26b (ADR 0177) it DOES sync and is in
+// the backup — but through a named per-person field (`savedOrders`, cleaned by
+// the store's own sanitiser; personal-data.js, sync.js, sync-merge.js), not by
+// the generic walk of SCOPED_BASE_KEYS, which would name the field `savedorders`
+// and carry the raw string. It is in PURGED_BASE_KEYS below, so deleting a person
+// takes their usuals with them.
 export const SAVED_ORDERS_BASE_KEY = "faves.savedorders.v1";
 
 // The activity log's key (activity.js, Theme 32a), declared here for the same

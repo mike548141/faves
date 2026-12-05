@@ -111,9 +111,11 @@ test("per-profile stores land on readable field names", () => {
     "notes",
     "ratings",
     "recipes",
+    "savedOrders",
     "settings",
   ]);
   assert.deepEqual(data.profiles[0].settings, { lang: "mi", farKm: 20 });
+  assert.deepEqual(data.profiles[0].savedOrders, [], "no saved orders is an empty list, never null (26b)");
   assert.deepEqual(data.profiles[0].recipes, {}, "no recipes is an empty cookbook, never null");
 });
 

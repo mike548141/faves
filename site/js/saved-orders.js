@@ -1,6 +1,7 @@
 // Saved orders — "my Subway" (Theme 26a, owner-raised 2026-08-16: "saving an
 // order for Subway that I use each time"). A NAMED, reusable order for ONE
-// venue, kept on this device and recalled into the tally in one tap.
+// venue, kept per person (and, since 26b, synced between that person's own
+// devices) and recalled into the tally in one tap.
 //
 // WHAT IT STORES, AND WHY IT IS NOT THE TALLY'S LINES. A saved line keeps the
 // two things a recall has to RESOLVE against today's menu — the dish's id and
@@ -25,15 +26,16 @@
 // whose allergen flags differ it is the dish rows' warnings that must speak —
 // so it follows favourites and notes through `profileScopedStorage()`.
 //
-// 🛑 DELIBERATELY NOT IN `SCOPED_BASE_KEYS` (profiles.js), the list sync merges
-// and `migrate` copies. Theme 26a's brief is "never leaves the device" (26b is
-// the item that would change that), and that list is precisely what makes a
-// store travel. So, like the cook-mode ticks (ADR 0067), it sits beside it:
-// sync's `writeSnapshot` writes four named keys and touches no others, and an
-// older build's sync cannot erase what it cannot name. The BACKUP file is the
-// user's own and does carry it, through a named per-person field rather than the
-// catch-all bag (personal-data.js says why) — and only when the caller asks
-// (`collectPersonalData(…, { localOnly: true })`), which sync never does.
+// SYNCS, BESIDE `SCOPED_BASE_KEYS` (Theme 26b, ADR 0177 — it supersedes ADR 0154
+// §3, which kept it on this device). The owner ruled "YES, SYNC IT" on
+// 2026-10-18: a usual is per person, so it reaches only that person's own devices.
+// It is deliberately NOT in `SCOPED_BASE_KEYS` (profiles.js): that list's generic
+// walk would name the field `savedorders`, skip this file's sanitiser and take the
+// raw string. It travels as a named per-person field instead — `savedOrders` in
+// the backup (personal-data.js) and in the sync snapshot (sync.js
+// `writeSnapshot`, sync-merge.js `mergeSavedOrders`, merged by order id) — and its
+// store number is 2 (user-schema.js), so a build that predates this pauses
+// rather than syncing around it.
 //
 // Pure model over an injected storage, like cart.js; the singleton is at the
 // foot. Every write goes through `safeStorage()`'s guard (store.js), so a stale

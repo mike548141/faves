@@ -22,6 +22,7 @@ import { settings } from "./settings.js";
 import { profiles, reloadProfileStores } from "./profiles.js";
 import { sync } from "./sync.js";
 import { recipes } from "./recipes.js";
+import { savedOrders } from "./saved-orders.js";
 import { reloadAllLiveStores } from "./live-stores.js";
 
 /**
@@ -37,7 +38,9 @@ export function startSync() {
     return sync.start({
       // `recipes` (roadmap 510/050; per person since 510/120): nothing edits
       // it on a screen yet, but an import does, and that change must sync too.
-      stores: [favourites, ratings, notes, settings, recipes],
+      // `savedOrders` (Theme 26b, ADR 0177): saving or deleting a usual is a
+      // change to sync, like a heart.
+      stores: [favourites, ratings, notes, settings, recipes, savedOrders],
       // The half that only exists in a browser: a pull rewrites localStorage,
       // and these singletons hold their state in memory. Without this the
       // synced data is correct on disk and every open screen keeps rendering
@@ -60,6 +63,7 @@ export function startSync() {
         if (info?.wiped) return reloadAllLiveStores();
         profiles.reload();
         recipes.reload(); // a pull can bring a recipe in (and the registry just moved)
+        savedOrders.reload(); // …and a saved order (it follows the registry too, but say so)
         reloadProfileStores({ favourites, ratings, notes, settings });
       },
     });

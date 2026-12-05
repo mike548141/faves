@@ -431,28 +431,40 @@ test("BACKUP: the file the person asks for carries saved orders, by person, not 
   assert.equal(data.profiles[0].savedOrders.length, 1);
   assert.equal(data.profiles[0].savedOrders[0].name, "My Subway");
   assert.equal(data.other, undefined, "not swept into the unnamed-store bag");
-  assert.equal(data.stores.savedOrders, 1);
+  assert.equal(data.stores.savedOrders, 2, "the store number a build at 1 pauses on (26b, ADR 0177)");
 });
 
-test("SYNC: the default collect — the one sync makes — carries no saved orders, with or without them present", () => {
+test("SYNC: the default collect — the one sync makes — carries saved orders (26b, ADR 0177), and never the on-device-only log", () => {
   const s = withSaved(device());
   const data = collectPersonalData(s, { exportedAt: "x" });
-  assert.equal("savedOrders" in data.profiles[0], false);
-  assert.equal(data.other, undefined, "and the sweep does not hand the key to sync's `other` either");
-  // The load-bearing half is the DEFAULT, because mergePersonal carries an unknown
-  // profile field through (ADR 0146 §3): a snapshot that held it would be pushed.
+  assert.equal(data.profiles[0].savedOrders.length, 1, "26b: a usual rides in the snapshot");
+  assert.equal(data.profiles[0].savedOrders[0].name, "My Subway");
+  assert.equal("activity" in data.profiles[0], false, "the log stays off the wire");
+  assert.equal(data.other, undefined, "and the sweep does not hand the key to sync's `other` as well");
+  // The merge now NAMES the field, so it is merged, not carried as an unknown one.
   const merged = mergePersonal(data, data, data).merged;
-  assert.equal("savedOrders" in merged.profiles[0], false);
-  // …and that no sync call site opts in.
+  assert.equal(merged.profiles[0].savedOrders.length, 1);
+  // sync.js still never asks for the on-device-only stores.
   const src = readFileSync(new URL("../site/js/sync.js", import.meta.url), "utf8");
   assert.equal(/localOnly/.test(src), false, "sync.js must never ask for the on-device-only stores");
 });
 
-test("SYNC: a pull leaves saved orders exactly as they are", () => {
+test("SYNC: a pull with no saved-orders list leaves them exactly as they are; one with a list replaces them", () => {
   const s = withSaved(device());
   const before = s.getItem(scopeKey("default", SAVED_ORDERS_KEY));
+  // A snapshot from a build that cannot name the store has no list: that is no opinion, not "none".
   writeSnapshot(s, { profiles: [{ id: "default", name: "Me", favourites: [], ratings: {}, notes: {}, settings: {} }] });
   assert.equal(s.getItem(scopeKey("default", SAVED_ORDERS_KEY)), before);
+  // An empty list IS an opinion: the person deleted them all elsewhere.
+  writeSnapshot(s, { profiles: [{ id: "default", name: "Me", favourites: [], ratings: {}, notes: {}, settings: {}, savedOrders: [] }] });
+  assert.deepEqual(JSON.parse(s.getItem(scopeKey("default", SAVED_ORDERS_KEY))), []);
+  // …and a list is cleaned on the way in, never trusted raw.
+  writeSnapshot(s, { profiles: [{ id: "default", name: "Me", favourites: [], ratings: {}, notes: {}, settings: {}, savedOrders: [saved(), { id: "junk" }] }] });
+  assert.equal(JSON.parse(s.getItem(scopeKey("default", SAVED_ORDERS_KEY))).length, 1);
+  // A device holding none and told "none" writes no key at all.
+  const bare = device();
+  writeSnapshot(bare, { profiles: [{ id: "default", name: "Me", favourites: [], ratings: {}, notes: {}, settings: {}, savedOrders: [] }] });
+  assert.equal(bare.getItem(scopeKey("default", SAVED_ORDERS_KEY)), null);
 });
 
 test("SYNC: a pull that removes a person takes their saved orders with them", () => {
