@@ -90,7 +90,7 @@ const HEDGE = /^(?:approx\.?|approximately|about|around)\s+/i;
 const BRACKET = /^\s*\(\s*(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\s*\)/i;
 
 /** What a measure word measures, and in what base: ml for volume, g for weight. */
-function measure(word) {
+export function measure(word) {
   const w = word.toLowerCase();
   if (w === "g") return { dim: "weight", base: 1, spelled: false };
   if (w === "kg") return { dim: "weight", base: 1000, spelled: false };
@@ -186,7 +186,7 @@ const cased = (like, word) => (like[0] === like[0].toUpperCase() && like[0] !== 
 const SAME_ENOUGH = 0.03;
 
 /** One amount, in US measures, as text — or null when it has no honest spelling. */
-function spell(r, m, word) {
+export function spell(r, m, word) {
   const value = r.n / r.d;
   if (m.dim === "weight") return spellWeight(value * m.base);
   const ml = value * m.base;

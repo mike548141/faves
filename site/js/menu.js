@@ -19,7 +19,8 @@ import {
   venueHours,
 } from "./locations.js";
 import { travelHint } from "./distance.js";
-import { formatDistance, convertTemperatures, formatDial, widenDialTo } from "./units.js";
+import { formatDistance, formatDial, widenDialTo } from "./units.js";
+import { convertStep } from "./step-units.js";
 import { convertQuantities } from "./cooking-units.js";
 import {
   openStatus,
@@ -1675,7 +1676,7 @@ function renderRecipeDetail(item) {
     // stored recipe is untouched; a settings change re-runs this whole render.
     const ol = el("ol", { className: "method" });
     for (const step of item.steps) {
-      ol.append(el("li", { textContent: convertTemperatures(step, units) }));
+      ol.append(el("li", { textContent: convertStep(step, units) }));
     }
     body.push(el("h4", { className: "recipe-head", "data-i18n": "recipe.method", textContent: "Method" }), ol);
   }

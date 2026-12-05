@@ -11,7 +11,7 @@
 //     0145 as revised by ADR 0146). There is no DATA_VERSION any more: a menu
 //     edit changes no byte of this file, and the phone learns of it from
 //     data/catalogue.json instead — see "The data store" below.
-const SHELL_VERSION = "2026-11-24.4";
+const SHELL_VERSION = "2026-12-06.1";
 
 const SHELL_CACHE = `faves-shell-${SHELL_VERSION}`;
 const DATA_STORE = "faves-data";
@@ -130,6 +130,7 @@ const SHELL = [
   "js/share-core.js",
   "js/share-ui.js",
   "js/slug.js",
+  "js/step-units.js",
   "js/storage-persist.js",
   "js/suggest.js",
   "js/suggest-ui.js",

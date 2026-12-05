@@ -25,7 +25,7 @@ import { startPersistence } from "./storage-persist.js";
 import { heartButton, ownerLabel } from "./favourites-ui.js";
 import { settings } from "./settings.js";
 import { effectiveAvoid, declaredClaims } from "./dietary.js";
-import { convertTemperatures } from "./units.js";
+import { convertStep } from "./step-units.js";
 import { convertLine } from "./cooking-units.js";
 import { profiles, PROFILES_KEY, reloadProfileStores } from "./profiles.js";
 import { initReo, translate } from "./reo.js";
@@ -466,12 +466,13 @@ function render(collection, item) {
   }
   if (item.steps?.length) {
     const method = [el("h2", { className: "recipe-head", "data-i18n": "recipe.method", textContent: "Method" })];
-    // Oven temperatures live inside the step text, so an imperial reader gets
-    // the °C swapped for °F as the step is built (units.js, ADR 0029). The
-    // stored recipe is untouched; settings.subscribe below repaints on a flip.
+    // Oven temperatures AND measures (tins, cups, thicknesses) live inside the
+    // step text, so a US-customary reader gets °F and inches/cups as the step is
+    // built (units.js ADR 0029; step-units.js ADR 0172). The stored recipe is
+    // untouched; settings.subscribe below repaints on a flip.
     const ol = el("ol", { className: "method" });
     item.steps.forEach((step, index) => {
-      const row = tickRow(rid, "s", step, convertTemperatures(step, units), { steps: item.steps, index });
+      const row = tickRow(rid, "s", step, convertStep(step, units), { steps: item.steps, index });
       ol.append(el("li", {}, [row]));
     });
     method.push(ol);

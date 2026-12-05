@@ -34,6 +34,7 @@ import { convertLine } from "./cooking-units.js";
 import { translate } from "./reo.js";
 import { settings } from "./settings.js";
 import { convertTemperatures } from "./units.js";
+import { convertStep } from "./step-units.js";
 import { checklist, lineId, recipeId, stepCascade } from "./checklist.js";
 import { syncTicks, tickRow } from "./checklist-ui.js";
 import {
@@ -512,7 +513,7 @@ export function openCookMode(item, { venueId, scaleKey = DEFAULT_SCALE } = {}) {
     const s = stepState(index, steps.length);
     const units = settings.get().units;
     const needed = ingredientsForStep(steps[s.index], ingredients);
-    const said = [s.label, convertTemperatures(steps[s.index], units)];
+    const said = [s.label, convertStep(steps[s.index], units)];
     if (needed.length) {
       // The SAME text the panel draws, scale and all: read aloud is the one
       // path where a reader cannot glance at the screen to check, so a spoken
@@ -694,9 +695,10 @@ export function openCookMode(item, { venueId, scaleKey = DEFAULT_SCALE } = {}) {
   function paint() {
     const s = stepState(index, steps.length);
     counter.textContent = s.label;
-    // Oven temperatures live inside the step prose, so an imperial reader gets
-    // °F here exactly as on the recipe page (units.js, ADR 0029).
-    stepText.textContent = convertTemperatures(steps[s.index], settings.get().units);
+    // Oven temperatures and measures live inside the step prose, so a US reader
+    // gets °F and inches/cups here exactly as on the recipe page (units.js, ADR
+    // 0029; step-units.js, ADR 0172).
+    stepText.textContent = convertStep(steps[s.index], settings.get().units);
     fill.style.width = `${(s.number / s.count) * 100}%`;
     // Disabling the focused element drops focus to <body> — outside the dialog,
     // where our keydown listener never sees it, so arrows/Home/End go dead
