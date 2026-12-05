@@ -113,6 +113,8 @@ import { recipeLines } from "../site/js/shopping.js";
 // …and the reader's measures (18b, ADR 0170), for the same reason.
 import { convertLine } from "../site/js/cooking-units.js";
 import { IMPERIAL_USAGE } from "../site/js/units.js";
+// …and the measures inside a method step (18e (a), ADR 0172), for the same reason.
+import { convertStep, convertStepMeasures } from "../site/js/step-units.js";
 import { recipeStats } from "../site/js/recipe-stats.js";
 import { ALLERGEN, TAG_LIMIT, TAG_SHOW_ALL, isChipTag, isAllergen, tagLabel, traceEntries } from "../site/js/tags.js";
 
@@ -138,7 +140,7 @@ const HEIGHT = 844;
 // summary line cannot be reached by a run that fell out of the middle: this
 // repo has shipped a wall of PASS lines followed by a harness error and no
 // verdict more than once (sync_check.mjs, still). Add an assertion, bump this.
-const EXPECTED_ASSERTIONS = 77;
+const EXPECTED_ASSERTIONS = 82;
 
 const HELP = `Faves recipe-page check — verify the ingredient list's layout in a real browser.
 
@@ -385,6 +387,15 @@ async function run(opts) {
     })
     .sort(byLines)[0];
   if (!unitsFixture) throw new Error(`no US-convertible recipe fixture in ${COLLECTION} for 18b`);
+  // 18e (a)'s fixture: a recipe whose method names a tin or a thickness, so a US
+  // reader's step READS differently. The one with the most such steps, so a
+  // step-level slip cannot hide behind the single step that happens to be fine.
+  const stepChanges = (i) => (i.steps || []).filter((st) => convertStepMeasures(st, IMPERIAL_USAGE) !== st).length;
+  // A TIN first (a step that now says "-inch"), then the most changed steps.
+  const stepScore = (i) =>
+    stepChanges(i) + ((i.steps || []).some((st) => /-inch\b/.test(convertStepMeasures(st, IMPERIAL_USAGE))) ? 1000 : 0);
+  const stepsFixture = [...items].sort((a, b) => stepScore(b) - stepScore(a))[0];
+  if (!stepsFixture || !stepChanges(stepsFixture)) throw new Error(`no recipe in ${COLLECTION} has a step with a measure for 18e (a)`);
   const unconvertedIn = (i) =>
     ingredientBlocks(i.ingredients).flatMap((b) => b.lines)
       .filter((l) => usLine(l.text).status === "unconverted").length;
@@ -1782,6 +1793,56 @@ async function run(opts) {
       gb.join("|") === rawLines.join("|"),
       `first “${gb[0]}” (the US reads “${usLines[0]}”)`
     );
+    await setZone("Pacific/Auckland");
+
+    // --- 9c. Measures inside the method (18e (a), ADR 0172) ---------------------
+    // The step's words are built in recipe.js, not in the module the unit tests
+    // cover, so a surface that kept calling the temperature rewrite alone would
+    // leave every test green and a US reader holding a 20 cm tin.
+    const rawSteps = stepsFixture.steps;
+    const usSteps = rawSteps.map((st) => convertStep(st, IMPERIAL_USAGE));
+    const changedAt = rawSteps.findIndex((st) => convertStepMeasures(st, IMPERIAL_USAGE) !== st);
+    const shownSteps = () => evalPage(`[...document.querySelectorAll(".recipe-body .method .tick-text")].map((e) => e.textContent)`);
+    const stepTicked = () =>
+      evalPage(`!!document.querySelectorAll(".recipe-body .method .tick-box")[${changedAt}]?.checked`);
+    await setZone("Pacific/Auckland");
+    await goto(url(stepsFixture));
+    report.check(
+      "a New Zealand reader sees every method step exactly as the recipe wrote it, tin and all",
+      (await shownSteps()).join("|") === rawSteps.join("|"),
+      `${rawSteps.length} steps · step ${changedAt + 1} “${rawSteps[changedAt]}”`
+    );
+    // Ticked rather than toggled, as for the ingredient line above.
+    if (!(await stepTicked())) await click(`.recipe-body .method > li:nth-child(${changedAt + 1}) .tick-box`);
+    await setZone("America/Chicago");
+    await goto(url(stepsFixture));
+    const usShown = await shownSteps();
+    report.check(
+      "a reader in the US sees each step with its measures and oven in US units, exactly as the module says",
+      usShown.join("|") === usSteps.join("|") && usShown[changedAt] !== rawSteps[changedAt],
+      `step ${changedAt + 1}: “${rawSteps[changedAt]}” → “${usShown[changedAt]}” · ` +
+        `${usShown.filter((t, i) => t !== rawSteps[i]).length} of ${rawSteps.length} steps differ`
+    );
+    report.check(
+      "a step ticked on New Zealand measures is STILL TICKED once its words are in inches",
+      (await stepTicked()) === true,
+      `step ${changedAt + 1} checked=${await stepTicked()}`
+    );
+    await setUnits("metric");
+    await settle();
+    report.check(
+      "choosing Metric repaints the open method to the recipe's own words",
+      (await shownSteps()).join("|") === rawSteps.join("|"),
+      `step ${changedAt + 1} reads “${(await shownSteps())[changedAt]}”`
+    );
+    await setUnits("imperial");
+    await settle();
+    report.check(
+      "choosing US customary repaints it in US units again",
+      (await shownSteps()).join("|") === usSteps.join("|"),
+      `step ${changedAt + 1} reads “${(await shownSteps())[changedAt]}”`
+    );
+    await setUnits("local");
     await setZone("Pacific/Auckland");
 
     // The summary below is only honest if the run reached the end of the list

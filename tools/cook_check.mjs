@@ -127,6 +127,8 @@ import { SCALES, scaleFor, scaleLineStatus } from "../site/js/quantity.js";
 // …and the reader's measures (18b, ADR 0170), computed the same way.
 import { convertLine } from "../site/js/cooking-units.js";
 import { IMPERIAL_USAGE } from "../site/js/units.js";
+// …and the measures inside a method step (18e (a), ADR 0172), for the same reason.
+import { convertStep, convertStepMeasures } from "../site/js/step-units.js";
 
 // The scale this check drives, taken from the app's own list rather than named
 // twice. `scaleFor` falls back to 1× for a key it doesn't know, silently — so a
@@ -1321,6 +1323,48 @@ async function run(opts) {
         await closed();
         await setZone("Pacific/Auckland");
       }
+    }
+
+    // --- 12b. Measures inside a step, in cook mode (18e (a), ADR 0172) --------
+    // Cook mode paints its step in its own function, not the recipe page's, so
+    // the page's check says nothing about it: a US reader would read "20cm cake
+    // tin" at the bench under a page that read "8-inch". Whichever recipe has
+    // the most steps with a measure, so one fine step cannot stand in for them.
+    const stepChanges = (i) => (i.steps || []).filter((st) => convertStepMeasures(st, IMPERIAL_USAGE) !== st).length;
+  // A TIN first (a step that now says "-inch"), then the most changed steps.
+  const stepScore = (i) =>
+    stepChanges(i) + ((i.steps || []).some((st) => /-inch\b/.test(convertStepMeasures(st, IMPERIAL_USAGE))) ? 1000 : 0);
+    const measureRecipe = [...items].sort((a, b) => stepScore(b) - stepScore(a))[0];
+    if (stepChanges(measureRecipe)) {
+      const mSteps = measureRecipe.steps;
+      const at = mSteps.findIndex((st) => convertStepMeasures(st, IMPERIAL_USAGE) !== st);
+      const mUrl = `${base}/recipe.html?id=${COLLECTION}&dish=${slug(measureRecipe.name)}`;
+      const stepAt = async () => {
+        await goto(mUrl, ".cook-start");
+        await openCook();
+        await press("Home");
+        for (let i = 0; i < at; i++) await click(".cook-next");
+        const s_ = (await snap()).step;
+        await press("Escape");
+        await closed();
+        return s_;
+      };
+      const nzStep = await stepAt();
+      report.check(
+        "cook mode shows a New Zealand reader the step exactly as the recipe wrote it",
+        nzStep === mSteps[at],
+        `“${measureRecipe.name}” step ${at + 1}: “${nzStep}”`
+      );
+      await setZone("America/Chicago");
+      const usStep = await stepAt();
+      report.check(
+        "cook mode shows a reader in the US the same step in inches and °F, as the recipe page does",
+        usStep === convertStep(mSteps[at], IMPERIAL_USAGE) && usStep !== mSteps[at],
+        `“${mSteps[at]}” → “${usStep}”`
+      );
+      await setZone("Pacific/Auckland");
+    } else {
+      report.step(`SKIPPED 12b — no recipe in ${COLLECTION} has a step with a measure`);
     }
 
     // --- 13. A recipe with no method --------------------------------------
