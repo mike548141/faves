@@ -84,3 +84,8 @@
   **Owner forks, when built (not asked now):** beside or instead; whether
   trade sizes (kind 2) convert at all; who marks a measure as a name (the
   intake session, from the menu).
+
+  ✅ **Owner's pick 2026-12-05 ~20:25 UTC** (work run `1523cc47`'s close,
+  an answer to offered options), asked whether the US bracket on 123 dishes
+  in 10 venues (96 of them ml on drinks, measured on main `69936966`) was
+  wider than meant: *"Keep as built (Recommended)"*. Nothing changes.
