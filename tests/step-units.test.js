@@ -119,7 +119,7 @@ test("a rectangular tin keeps both sides, and a range of tins stays a range", ()
 
 test("the article follows the figure: an 8-inch, a 9-inch, a 3¼-inch ring", () => {
   assert.equal(to("A 20cm tin"), "An 8-inch tin");
-  assert.equal(to("Use an 8cm ring"), "Use a 3¼ inches ring");
+  assert.equal(to("Use an 8cm ring"), "Use a 3¼-inch ring");
   assert.equal(to("Use a 23cm tin"), "Use a 9-inch tin");
   assert.equal(to("Use a 28cm tin"), "Use an 11-inch tin");
 });
@@ -138,16 +138,62 @@ test("a thickness is a ruler reading: sixteenths under an inch, and 4–5 mm is 
 test("past an inch the grid coarsens, so a figure is never far from the truth", () => {
   // 2.5 cm = 0.984 → 16/16 = 1 inch; 7 cm 2.756 → 2¾ (eighths); 12 cm 4.72 → 4¾ (quarters);
   // 20 cm 7.87 → 8 (halves); 40 cm 15.75 → 16 (whole).
-  assert.equal(to("cut 2.5cm pieces"), "cut 1 inch pieces");
+  assert.equal(to("cut 2.5cm pieces"), "cut 1-inch pieces");
   assert.equal(to("about 7cm across"), "about 2¾ inches across");
   assert.equal(to("about 12cm across"), "about 4¾ inches across");
-  assert.equal(to("a 20cm square, cut in half"), "an 8 inches square, cut in half");
+  assert.equal(to("a 20cm square, cut in half"), "an 8-inch square, cut in half");
   assert.equal(to("about 40cm long"), "about 16 inches long");
 });
 
 test("a length with no honest spelling is left as written", () => {
   assert.equal(to("a 1mm slice"), "a 1mm slice", "1 mm is 0.039 in: a sixteenth would be 59% thick");
   assert.equal(to("a 2mm slice"), "a 2mm slice");
+});
+
+// --- 260/070: the three shapes the step rewrite used to leave odd ---------------------
+
+test("260/070 (1) a length that modifies a noun is -inch, tin word or not; one that does not is plain", () => {
+  // The noun after the figure is what decides it, not whether it is a tin.
+  assert.equal(to("Bake a 20cm cake."), "Bake an 8-inch cake.");
+  assert.equal(to("Roll into a 20cm round."), "Roll into an 8-inch round.");
+  assert.equal(to("Cut into 2.5cm pieces."), "Cut into 1-inch pieces.");
+  assert.equal(to("Use a 4cm cutter."), "Use a 1⅝-inch cutter.");
+  assert.equal(to("Fill an 8cm ring."), "Fill a 3¼-inch ring.", "-ing nouns are nouns");
+  assert.equal(to("a 5–7cm cutter"), "a 2–2¾-inch cutter", "a range modifies too");
+  // …and the other side: a figure followed by a preposition, an adverb, a dimension
+  // word, a conjunction or a verb form is a measurement, not a modifier.
+  assert.equal(to("about 7cm across"), "about 2¾ inches across");
+  assert.equal(to("Roll to about 4–5mm and cut."), "Roll to about 3/16 inch and cut.");
+  assert.equal(to("Slice 5–10mm thick."), "Slice 3/16–⅜ inch thick.");
+  assert.equal(to("Roll out to 3mm using a pin."), "Roll out to ⅛ inch using a pin.", "a verb is not the noun measured");
+  assert.equal(to("Roll to 6mm."), "Roll to ¼ inch.", "nothing follows");
+  assert.equal(to("Make it 5cm, then cut"), "Make it 2 inches, then cut", "a comma ends the phrase");
+  assert.equal(to("a 7cm long strip"), "a 2¾ inches long strip");
+  assert.equal(to("Cut 2cm of the end."), "Cut 13/16 inch of the end.");
+});
+
+test("260/070 (2) a metric bracket restating an imperial figure is left as written, never converted", () => {
+  for (const s of [
+    "Line a 10 inch (25cm) cake pan.", "Line a 10-inch (25cm) cake pan.", "Line a 10 inch (about 25cm) pan.",
+    "Roll to ½ inch (1cm) thick.", "Add 8 oz (225g) butter.", "Add 2 lb (900g) of potatoes.", "Add 1 pint (500ml) of cream.",
+  ]) {
+    assert.equal(to(s), s, s);
+  }
+  // The head is still never LOST: a bracket is not read as a head, and a metric
+  // head with an imperial-looking word elsewhere still converts.
+  assert.equal(to("Use a 20cm tin (8 inch)."), "Use an 8-inch tin (8 inch).");
+  assert.equal(to("Stir in (25cm) tin"), "Stir in (10 inches) tin", "'in' without a figure is a preposition, not an inch");
+  // Nothing outside the bracket moves either: a temperature and a metric head beside it.
+  assert.equal(convertStep("Bake in a 10 inch (25cm) pan at 180°C.", US), "Bake in a 10 inch (25cm) pan at 355°F.");
+});
+
+test("260/070 (3) cook mode's timer notification is built through convertStep", () => {
+  // The notification is a system alert drawn outside the page and is observable in
+  // cook_check (12c, a US zone ring); this is the source half, so the call cannot be
+  // taken out without a unit test going red on a machine with no browser.
+  const src = readFileSync(new URL("../site/js/cook-ui.js", import.meta.url), "utf8");
+  assert.match(src, /body: `\$\{s\.label\}\. \$\{convertStep\(steps\[s\.index\], settings\.get\(\)\.units\)\}`/);
+  assert.doesNotMatch(src, /body: `\$\{s\.label\}\. \$\{steps\[s\.index\]\}`/);
 });
 
 // --- Volume and weight: the SAME answer as the ingredient line --------------------------

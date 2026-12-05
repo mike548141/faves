@@ -9,6 +9,13 @@ content freshness separately from this file.
 ## [Unreleased]
 
 ### Changed
+- **Odd shapes in a US reader's recipe steps are fixed.** "A 20cm cake" now reads
+  "an 8-inch cake" (it used to say "an 8 inches cake"), "cut 2.5cm pieces" reads
+  "cut 1-inch pieces", while "about 7cm across" still reads "2¾ inches across". A
+  step that already gives the US figure with the metric one in brackets ("10 inch
+  (25cm)") is left alone instead of reading "10 inch (10 inches)". And the
+  notification cook mode raises when a long timer finishes now shows the step in
+  your units too, as the screen does.
 - **A dish's own measures now show in your units, beside the menu's words.** A
   New Zealand reader sees a Turkish pizza as "12 inch (30 cm)" and a café's
   "8oz" cup as "8oz (240 ml)"; a US reader sees "Coke 330ml (11 fl oz)" and "150g

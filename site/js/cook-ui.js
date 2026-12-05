@@ -610,7 +610,8 @@ export function openCookMode(item, { venueId, scaleKey = DEFAULT_SCALE } = {}) {
     // synchronous, and nothing on screen waits on the notification.
     alarm.fire({
       title: `${over} — ${item.name}`,
-      body: `${s.label}. ${steps[s.index]}`,
+      // The step in the reader's units, as the face and the voice show it (260/070).
+      body: `${s.label}. ${convertStep(steps[s.index], settings.get().units)}`,
       // Where notificationclick sends you: the recipe you were cooking.
       url: location.href,
       // One live notification per timer, replaced rather than stacked.

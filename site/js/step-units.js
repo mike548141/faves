@@ -68,6 +68,40 @@ const BRACKET = /^\s*\(\s*(\d+(?:\.\d+)?)\s*(kg|g|ml|l|cm|mm)\s*\)/i;
 const TIN_NOUN = "(?:sauce)?pans?|tins?|dish(?:es)?|trays?|moulds?|molds?|springform|bundt|skillets?|casseroles?";
 const TIN_AFTER = new RegExp(`^\\s*(?:[A-Za-z-]+\\s+){0,2}?(?:${TIN_NOUN})\\b`, "i");
 const TIN_BEFORE = new RegExp(`(?:${TIN_NOUN})\\s*\\(\\s*(?:about|approx\\.?|approximately|around)?\\s*$`, "i");
+// What a length is ATTRIBUTIVE to (260/070): "a 20cm cake", "cut 2.5cm pieces" are
+// "an 8-inch cake", "1-inch pieces" — a modifier takes the hyphenated singular —
+// where "7cm across" and "4–5mm and cut" are "2¾ inches across", "3/16 inch and".
+// The test is the word that comes next. A word that can follow a length WITHOUT
+// being the thing it measures (a preposition, a conjunction, an adverb, a bare
+// dimension adjective, a verb form in -ing/-ed) leaves the length plain; any other
+// word is taken as the noun it modifies. The two errors are not equal: a missed
+// noun reads "a 3¼ inches ring" (clumsy, still true), a taken non-noun would read
+// "⅛-inch using a pin" (wrong), so the list errs towards leaving a length plain.
+const POSTPOSITIVE = new Set(
+  ("across along apart around at away by deep diameter each for from high in into is it long of on " +
+    "or and but per so then thick thin tall to up with when until while if as than wide").split(" ")
+);
+// The nouns in -ing that a length can modify ("an 8-inch ring", "a 1-inch filling");
+// every other -ing word after a length is a verb ("to 3mm using a pin").
+const ING_NOUN = /^(?:ring|icing|filling|topping|pudding|frosting|dressing|stuffing|string|spring|wing|casing)s?$/;
+const NEXT_WORD = /^\s+([A-Za-z]+)/;
+const nounFollows = (after) => {
+  const w = NEXT_WORD.exec(after)?.[1].toLowerCase();
+  return !!w && !POSTPOSITIVE.has(w) && !(/(?:ing|ed)$/.test(w) && !ING_NOUN.test(w));
+};
+
+// A figure the author already wrote in the reader's own measures, with a metric
+// restatement of it in brackets straight after: "10 inch (25cm)", "8 oz (225g)".
+// Converting the bracket would read "10 inch (10 inches)": the head already says
+// it, so the bracket is LEFT AS WRITTEN (260/070). Leaving, not dropping: nothing
+// the author wrote is deleted unless a measure replaced it, and the metric figure
+// is harmless beside a unit the reader already reads.
+const IMPERIAL_HEAD = new RegExp(
+  `(?:\\d|[${VULGAR}])\\s*-?\\s*(?:inch(?:es)?|in|"|″|fl\\.?\\s*oz|oz|ounces?|lbs?|pounds?|pints?|pt|quarts?|qt|gallons?)` +
+    `\\s*\\(\\s*(?:about|approx\\.?|approximately|around)?\\s*$`,
+  "i"
+);
+
 // A tin is only taken to a whole inch if that is within this of the truth. 20 cm
 // (7.87 in → 8) is 1.7% off; the worst a whole inch can be at a 7.6 cm (3 in)
 // tin is 17%, which is why the rule is bounded and not unconditional.
@@ -129,6 +163,8 @@ function rewrite([a, sep, b, unit], before, after) {
   const A = readQuantity(a);
   const B = b ? readQuantity(b) : null;
   if (!A || A.raw !== a || (b && (!B || B.raw !== b))) return null;
+  // A metric bracket restating an imperial head is not ours to convert (260/070).
+  if (IMPERIAL_HEAD.test(before)) return null;
   const dim = dimOf(unit);
   const isPair = sep && /[x×]/i.test(sep);
 
@@ -141,7 +177,7 @@ function rewrite([a, sep, b, unit], before, after) {
 
   if (dim === "length") {
     const tin = TIN_AFTER.test(after) || TIN_BEFORE.test(before);
-    const attributive = !isPair && TIN_AFTER.test(after) && /^\s/.test(after) && !/^\s*\(/.test(after);
+    const attributive = !isPair && /^\s/.test(after) && !/^\s*\(/.test(after) && (TIN_AFTER.test(after) || nounFollows(after));
     const sa = inchesOf(A.value, unit, tin);
     const sb = B ? inchesOf(B.value, unit, tin) : null;
     if (!sa || (B && !sb)) return null;

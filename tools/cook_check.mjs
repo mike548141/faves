@@ -1700,6 +1700,45 @@ async function run(opts) {
       await press("Escape");
       await closed();
 
+      // (b2) The notification's words are the step in the READER'S units
+      //      (260/070). It is the one surface a reader sees outside the page,
+      //      and it built its body from the raw step until this item: a US
+      //      reader at the bench was told "20cm" and "180°C" by a system alert
+      //      over a screen that said inches and °F. A New Zealand reader
+      //      (the ring above) must still get the step exactly as written.
+      const rawStep = longTimer.item.steps[longTimer.index];
+      const usStep = convertStep(rawStep, IMPERIAL_USAGE);
+      report.check(
+        "the notification gives a New Zealand reader the step exactly as the recipe wrote it",
+        String(raised?.options?.body).endsWith(`. ${rawStep}`),
+        `body “${raised?.options?.body}”`
+      );
+      if (usStep !== rawStep) {
+        await setZone("America/Chicago");
+        await goto(urlFor(longTimer.item), ".cook-start");
+        await untilStable(
+          async () => await evalPage(`navigator.serviceWorker.ready.then((r) => !!(r && r.active))`),
+          { label: "the service worker to become ACTIVE (US zone)" }
+        );
+        await openCook();
+        await press("Home");
+        for (let i = 0; i < longTimer.index; i++) await click(".cook-next");
+        await click(".cook-timer-reset");
+        await click(".cook-timer-toggle");
+        const usRung = await ringOut(longTimer.seconds);
+        const usBody = String(usRung.alarm.sw[0]?.options?.body);
+        report.check(
+          "…and a reader in the US gets it in their units, the same words the cook-mode face shows",
+          usBody.endsWith(`. ${usStep}`) && !usBody.includes(rawStep),
+          `body “${usBody}”`
+        );
+        await press("Escape");
+        await closed();
+        await setZone("Pacific/Auckland");
+      } else {
+        report.step(`SKIPPED the US notification assertion — “${longTimer.item.name}” step ${longTimer.index + 1} reads the same in US units`);
+      }
+
       // (c) Denied: the channel is gone, the other two are not, and the reader
       //     is told once — silence about a state they may not know they are in
       //     is a defect (ADR 0069, applied here by ADR 0071).

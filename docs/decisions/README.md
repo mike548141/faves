@@ -2014,3 +2014,10 @@ deliberation those compact docs omit.
   Quarter Pounder, `"fluid"` where `oz` is a cup. Render-time on the menu screen
   only; the order line, search and allergen tagger keep the raw text. The whole
   corpus is classified and asserted exactly.
+- [0174](0174-a-length-before-a-noun-is-inch-a-bracket-restating-us-units-stays.md) —
+  **A length before a noun is `-inch`; a metric bracket after a US figure stays**
+  (`260/070`). Refines 0172: `a 20cm cake` reads `an 8-inch cake` (the word after
+  the figure is a noun, not a preposition, conjunction, adverb, dimension word or
+  verb form), `7cm across` stays `2¾ inches across`; `10 inch (25cm)` and `8 oz
+  (225g)` are left as written, never converted twice; the cook-mode timer
+  notification now speaks the reader's units like the face and the voice do.
