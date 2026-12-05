@@ -336,6 +336,13 @@ excluded from both stores, always.
                                      //   beside the price. Never inferred; needs a
                                      //   price. "per 100 g" is WEIGHED: its line is
                                      //   not in the total, and carries no minQty
+          "measure": "name",         // optional: what a measure in this dish's own text
+                                     //   IS where the default reading is wrong
+                                     //   (ADR 0173): "name" = the measure is the dish's
+                                     //   name (Quarter Pounder), so its NAME is never
+                                     //   converted for a reader; "fluid" = a bare `oz`
+                                     //   here is a fluid ounce (a cup), not the weight
+                                     //   ounce. Read by menu.js at render; never on a recipe
           "prices": {                // optional: the same dish through another door
             "delivery": 24           //   (ADR 0089). Every key must be declared in the
           },                         //   venue's `priceChannels`, and `price` must exist
@@ -1488,6 +1495,10 @@ bearer sync code (Theme 9 v2, below). The feature stores:
   `step-units.js` (ADR 0172) does the same for the measures inside method steps —
   tins to whole inches, thicknesses to a ruler grid, volume and weight by the
   same `spell` — for the recipe page, cook mode and the collection preview;
+  `menu-units.js` (ADR 0173) does the dish's own measures on a RESTAURANT menu,
+  BESIDE the venue's words (`12 inch (30 cm)`; a US reader's `330ml (11 fl oz)`),
+  at render on the menu screen only — the order line, share text, search index and
+  allergen tagger keep the raw text — with `measure` on the dish as the exception;
   `settings-ui.js` is the ⚙ dialog — an index of topic rows drilling into
   single-topic panels, each row subtitled with its current value, plus the
   profile switcher (ADR 0025). A new topic is one `TOPICS` entry + its panel.

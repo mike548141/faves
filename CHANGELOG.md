@@ -9,6 +9,14 @@ content freshness separately from this file.
 ## [Unreleased]
 
 ### Changed
+- **A dish's own measures now show in your units, beside the menu's words.** A
+  New Zealand reader sees a Turkish pizza as "12 inch (30 cm)" and a café's
+  "8oz" cup as "8oz (240 ml)"; a US reader sees "Coke 330ml (11 fl oz)" and "150g
+  (5¼ oz) brisket patty". The venue's own words are never replaced, because that
+  is what you order in, and a measure already in your units gets nothing beside
+  it. Where the measure IS the name, as with McDonald's Quarter Pounder, the
+  name is left exactly as it is. Only the menu screen shows the figure: your
+  order, favourites and search still use the venue's words.
 - **A recipe's method now speaks your units, not just its ingredient list.** If
   your cooking units are US customary, a step that says "Prepare a 20cm cake tin"
   now reads "Prepare an 8-inch cake tin", "roll out to about 4–5mm" reads "3/16

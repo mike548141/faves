@@ -2005,3 +2005,12 @@ deliberation those compact docs omit.
   inch), volume and weight by 0170's own `spell`. One function (`convertStep`)
   serves the recipe page, cook mode and the collection preview; nothing is scaled;
   a measure with no honest spelling is left as written. Proven over every step.
+- [0173](0173-a-dish-s-own-measures-convert-beside-the-menu-s-words.md) —
+  **A dish's own measures convert BESIDE the menu's words, and a marker spares a
+  name** (`260/060`, 18f). `12 inch` reads `12 inch (30 cm)` and `8oz` reads `8oz
+  (240 ml)` for a NZ reader, `330ml` reads `330ml (11 fl oz)` for a US reader;
+  never instead, never a measure already in the reader's units, within one
+  dimension by formula. The exception is data: `measure: "name"` on McDonald's
+  Quarter Pounder, `"fluid"` where `oz` is a cup. Render-time on the menu screen
+  only; the order line, search and allergen tagger keep the raw text. The whole
+  corpus is classified and asserted exactly.
