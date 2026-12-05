@@ -1,8 +1,30 @@
-- [~] **17h — a scaled recipe needs a different tin, bowl or dish**
+- [x] **17h — a scaled recipe needs a different tin, bowl or dish**
       `[M][design][data][safety]` — owner-raised 2026-12-03 (session
       `276ac42f`). Unclaimed.
 
-  (claimed 2026-12-05-1459, session 1523cc47, worktree faves-qr-1523-tins)
+  ✅ **DONE 2026-12-05** (work run `1523cc47`),
+  [ADR 0175](../../decisions/0175-a-scaled-recipe-suggests-a-tin-beside-its-own-words.md);
+  shell `2026-12-06.4`.
+  - **A vessel is data:** a recipe's `vessels` records the exact words of a
+    sized tin or a count (keyed by text, not step position), and
+    `validate.py` checks each against its step. Five recipes carry one: the
+    lava cakes (8 ramekins), orange cake (20 cm tin), queen cakes (21 patty
+    tins), plum cake (10-inch pan), tiramisu (20 x 20 dish).
+  - **Beside the recipe's words, only when scaled:** `a 20cm cake tin or
+    loaf tin (at 2×: a 28cm tin, or two 20cm tins)`; a count scales by count
+    (16 ramekins); a round tin's diameter by √factor, matched to an owned
+    size within 10% of the area, else two of the recipe's own tins, else
+    "same tin, deeper/shallower" only with the recipe's own doneness cue,
+    else nothing. A US reader sees it in inches. No cooking time is shown or
+    changed (17i is the owner's).
+  - **Verified at the landing:** `node --test`, the CI Python gates
+    (`test_validate.py` 386 mutations), `boot_check`, `recipe_check`,
+    `cook_check` and `measure_check` all clean on the rebased tree; four
+    break-probes each failed as intended (one only after a test was added).
+  - ⚠️ The rectangular and inch owned-size rows are general knowledge, not
+    sourced. At 16 ramekins the next step still says "an oven tray".
+  - review: queued as [`110`](110-cold-review-owed-17h-tin-suggestions.md)
+    (the bar's three answers are there); waits on the owner's Fable approval.
 
   **The ask (owner, 2026-12-03, verbatim):** *"scaling things like the
   tin/bowl/whatever size when the recipe volumes change is a good catch to
