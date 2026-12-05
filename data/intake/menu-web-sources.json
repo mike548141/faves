@@ -285,6 +285,46 @@
         "Lunch menu: weekly special lunch set (4), chef's favourite lunches (11), share a snack (11), baos (4), a sweet finish (3)."
       ],
       "result": "Transcribed into the new venue record site/data/restaurants/hei.json."
+    },
+    "wellington-kebab-grill-easyeats-get-business": {
+      "venue": "wellington-kebab-grill",
+      "kind": "web",
+      "url": "https://easyeats-order.herokuapp.com/drivers/get-business/",
+      "publisher": "The Easy Eats ordering platform's own anonymous read call, the one the venue's ordering page (easyeats.kiwi/store/wellingtonkebabgrill, linked from the venue's own site) makes when it loads. POST body {\"id\":\"wellingtonkebabgrill\",\"time\":<now ms>}. Read-only; no login, cart or order.",
+      "fetched": "2026-12-05T16:22:20Z",
+      "http": {
+        "status": 200,
+        "bytes": 8607
+      },
+      "sha256": "f5d4c2c1c25174d05f766bc6b3a435077e1e6e83bb623b1a2c75ff3b72c6c37f",
+      "snapshot": "intake/menus/Wellington Kebab Grill/web/wellington-kebab-grill-easyeats-get-business.json (gitignored, primary checkout; raw bytes as fetched)",
+      "saw": [
+        "The venue's storefront record on the platform: Wellington Kebab Grill, pickup and delivery, slug wellingtonkebabgrill. Its internal id (used to ask for the menu) is the only thing the next row needs from it.",
+        "Rendered in a headless browser the same day, easyeats.kiwi/store/wellingtonkebabgrill shows only the venue header, 'Delivery orders are available between 5:30pm - 9:00pm' and 'Sorry we are currently closed. Please check back soon or pre-order for later!': no menu paints in the browser while the shop is closed, so the page as rendered is no source for the dishes. The menu was read from the platform's own data call instead (next row)."
+      ],
+      "result": "Supplies the id for the menu call. Says nothing about which dishes take which group."
+    },
+    "wellington-kebab-grill-easyeats-get-menu": {
+      "venue": "wellington-kebab-grill",
+      "kind": "web",
+      "url": "https://easyeats-order.herokuapp.com/drivers/get-menu/",
+      "publisher": "The Easy Eats ordering platform's own anonymous read call that fills the venue's ordering page with its menu (its 'Menu' tab). POST body {\"id\":\"<the venue's platform id>\",\"date\":<now ms>}. Read-only; no login, cart or order.",
+      "fetched": "2026-12-05T16:22:25Z",
+      "http": {
+        "status": 200,
+        "bytes": 468497
+      },
+      "sha256": "d8dc5373d35b270d9edb8c68e38a06efb45d73ba4c376103f53ab4656ff6c4b7",
+      "snapshot": "intake/menus/Wellington Kebab Grill/web/wellington-kebab-grill-easyeats-get-menu.json (gitignored, primary checkout; raw bytes as fetched)",
+      "lastModified": "2026-11-28T04:04:24Z (the payload's own updatedOn)",
+      "saw": [
+        "Ten categories, 51 dishes. Every dish carries its own option groups, so the page DOES say which dishes take which group, for the ONLINE channel.",
+        "'Choice Of Sauces' (min 1, max 3; No Sauce, BBQ, Garlic Aioli, Garlic Yogurt, Hot Chilli, Mild Chilli, Mayo, Mint, Satay, Sweet Chilli, Tomato, Yogurt; all free; no Tahini) is on every enabled dish in Shawarma Box (3), Kebabs (7), Mixed Kebabs (6), Gyrus Kebabs (2 of 3), Iskenders (5 of 7 enabled), Pita Breads (6), Salads (9, 2 disabled) and Meat On Chips (3), and on Loaded Chips; not on Fries, Garlic bread, Tiramisu, Turkish delight, Black Forest or Mixed Gyrus.",
+        "'Extras' (min 0, max 5; one of each: Extra Meat $7, Extra Cheese $1, Extra Falafel (1 pce) $2.50, Extra Muciver (1 pce) $2.50, Extra Halloumi Cheese $2.50, Add Jalapeno $1, Extra Olives $1) is on Shawarma Box (3), Kebabs (7), Mixed Kebabs (6), Gyrus Kebabs (2), Salads (all 9) and Meat On Chips (3), and on ONE Iskender only, the 'Falafe Iskender'. It is NOT on Chicken, Lamb, Mixed or Mujiver Iskender, and not on any Greek or Turkish pita.",
+        "Other groups: 'Choice Of Toppings' (kebabs/pitas, max 5; Iskenders, max 5; Salads, max 10; Loaded Chips, max 2), 'Add Salads' $3 on the Falafel Iskender only, 'Dietary Requirements' (No Cheese) on Meat On Chips.",
+        "Online prices are not the counter's: Extra Meat $7 (record $6), Extra Falafel/Muciver/Halloumi $2.50 (record $3), Extra Cheese $1 (record $1.50), Shawarma Box $23.50 (record $22.50), Chicken/Lamb Shish Iskender and Salad listed but switched off."
+      ],
+      "result": "The venue's online channel attaches sauces more widely than our record (adds shawarma box, pitas, meat on chips) and extras more narrowly (not on Iskender except one, nor on pitas). It conflicts with the counter boards, which name sauce on neither Iskender nor Salad. Channel-specific and internally uneven; NOT used to change the record. See roadmap 200/180."
     }
   }
 }

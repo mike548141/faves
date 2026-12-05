@@ -105,3 +105,59 @@
   `menu-web-sources.json`, not `menu-sources.json` (whose `--rebuild` would
   delete a web row), so `backup_intake.py` must read that file's `sha256`
   rows too before they are backed up.
+
+  📌 **Re-read 2026-12-05 (queue run worker, session 1523cc47): Wellington
+  Kebab Grill read, no site data changed; the `backup_intake.py` gap was
+  already closed.**
+
+  **How it was read.** `easyeats.kiwi/store/wellingtonkebabgrill` rendered in
+  a headless browser shows only the venue header and "Sorry we are currently
+  closed. Please check back soon or pre-order for later!": no menu paints
+  while the shop is closed. The page's own script fills its menu from two
+  anonymous read calls to the platform (`get-business`, then `get-menu`);
+  those were made directly (read only: no login, cart or order) and both
+  responses are fingerprinted in `data/intake/menu-web-sources.json`
+  (`wellington-kebab-grill-easyeats-get-business`, `…-get-menu`; fetched
+  2026-12-05T16:22Z; the menu payload's own `updatedOn` is 2026-11-28T04:04Z).
+  Raw bytes are in the primary checkout's gitignored
+  `intake/menus/Wellington Kebab Grill/web/`.
+
+  **What the online menu attaches, by category** (sauces: pick 1 to 3, free,
+  "No Sauce" is one of the options; extras: pick 0 to 5, one of each):
+
+  | Online category (dishes) | Sauces | Extras | Record today |
+  |---|---|---|---|
+  | Shawarma Box (3) | yes | yes | no group |
+  | Kebabs (7) | yes | yes | sauces, extras |
+  | Mixed Kebabs (6) | yes | yes | sauces, extras |
+  | Gyrus Kebabs (3) | 2 yes, Mixed Gyrus none | 2 yes | sauces, extras |
+  | Iskenders (7; 2 shish switched off) | 5 yes | **Falafel only** | sauces, extras |
+  | Pita Breads (6) | yes | **no** | no group |
+  | Salads (9; 2 shish switched off) | yes | yes | sauces, extras |
+  | Meat On Chips (3) | yes | yes | no group |
+  | Snacks: Loaded Chips | yes (toppings max 2) | no | no group |
+
+  Online extras are Extra Meat $7, Extra Cheese $1, Extra Falafel (1 pce)
+  $2.50, Extra Muciver (1 pce) $2.50, Extra Halloumi Cheese $2.50, Add
+  Jalapeno $1, Extra Olives $1. The record's counter prices are $6, $1.50,
+  $3, $3, $3 and has no jalapeno or olives. The online sauce list has no
+  Tahini and a "No Sauce" option; the cap of 3 matches.
+
+  | Row | Verdict | Change |
+  |---|---|---|
+  | `extras` / `sauces` too wide on Iskender and Salad | 🎯 owner. The online menu is the venue's own statement, but only for the online channel, and it conflicts with the counter boards (which name sauce on neither Iskender nor Salad; the online menu gives both sauces). It is also uneven inside itself: extras on one Iskender and not its four siblings, and Mixed Gyrus with no groups at all, which reads as setup slips rather than rules. Its extras prices differ from the counter's, so it is a different configuration, and an add-on option has no per-channel price or attachment to record it in | none |
+  | 🔎 New, not in the original list: sauces are attached on **fewer** dishes than the venue says | The counter boards name sauce on Shawarmama box, Greek pita, Turkish pita and Meat on chips, and the online menu attaches sauces to the same four (and Loaded Chips). Two independent sources agree, and the record gives those sections no `sauces` group. Not changed here: it widens the picker, and the ruling asked about narrowing | none; ready to apply on the owner's word |
+  | Extras not offered online on Iskender (except Falafel), Greek pita, Turkish pita | 🎯 owner. Evidence from one channel only; the counter card is generic | none |
+
+  ✅ **`backup_intake.py` gap: already done, nothing to fix.** Commit
+  `b5727f94` ("tools: backup reads menu-web-sources.json, and parses snapshot
+  paths with spaces", 2026-10-17, on `main`) made the backup's selection read
+  that file's `sha256` rows (`WEB_RECORD`), with a self-test case; it also
+  fixed the snapshot-path parser, which had skipped every venue folder with a
+  space in its name. The two new snapshots sit under the same `web/` folder, so
+  that rule covers them.
+
+  ⏳ **Still the owner's:** which of the rows above to apply to the counter
+  record, and whether a per-channel add-on attachment is wanted at all (the
+  data model has `priceChannels` for dish prices only). Sprig & Fern Tawa's
+  GF toast still needs a photo. This item stays open on those.
