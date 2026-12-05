@@ -8,6 +8,11 @@
       ⏳ **Waits on the owner's Fable approval** (his standing ruling: no
       Fable work, reviews included, without it). No brief yet; a brief is
       not that approval.
+      ✅ **Owner's pick 2026-12-05 ~17:00 UTC** (work run `1523cc47`'s
+      close, an answer to offered options): *"Both, next drain
+      (Recommended)"*, meaning this pass and its sibling join the next
+      weekly drain, briefed by a fresh session. It approves these two
+      passes only.
 
   - **Commitment:** a reader who scales a recipe acts on the suggested tin
     size or vessel count; the owned-size tables and the √factor rule decide
