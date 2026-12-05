@@ -4,7 +4,7 @@
       `1523cc47`; ADR 0173 lists each). Not converted today, deliberately
       left out of 060's scope:
 
-  (claimed 2026-12-05-1610, session 1523cc47, worktree faves-qr-1523-menu2)
+  (claimed 2026-12-05-1553, session 1523cc47, worktree faves-qr-1523-menu2)
 
   - **Section headings** and **notes** that carry a measure.
   - **Add-on option labels** (a size option written `16 inch`).
