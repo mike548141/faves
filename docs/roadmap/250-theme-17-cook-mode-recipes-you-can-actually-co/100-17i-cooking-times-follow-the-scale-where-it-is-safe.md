@@ -23,6 +23,10 @@
   - 🔎 **None of the 20 recipes states a core temperature**; one states a
     skewer test. Flagged for the owner, outside scaling: the lava cakes are
     meant to leave a runny centre, under USDA's 71 °C floor for egg dishes.
+    ✅ **Owner's pick 2026-12-05 ~20:45 UTC** (work run `1523cc47`'s close,
+    an answer to offered options): *"Leave as is"*. No note on the recipe;
+    the flag stays in the research store only. A scaling build must still
+    never shorten their finish time.
   - review: not warranted for the store alone; no code reads it. The build
     that reads it carries the bar.
 
