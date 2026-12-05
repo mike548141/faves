@@ -50,13 +50,16 @@ const LENGTH = {
 
 const VULGAR = "½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞";
 // quantity.js's QTY, unanchored: the same six shapes, in the same order of preference.
-const NUM = `(?:\\d+\\s*[${VULGAR}]|\\d+\\s+\\d+\\/\\d+|[${VULGAR}]|\\d+\\/\\d+|\\d+\\.\\d+|\\d+)`;
+// Exported with NOT_TAIL so menu-units.js (ADR 0173) reads a number exactly as a
+// step does: one definition of "a number that is not the tail of something else".
+export const NUM = `(?:\\d+\\s*[${VULGAR}]|\\d+\\s+\\d+\\/\\d+|[${VULGAR}]|\\d+\\/\\d+|\\d+\\.\\d+|\\d+)`;
 const UNIT_WORD = "kg|g|ml|l|litres?|liters?|cups?|tbsp|tablespoons?|tsp|teaspoons?|cm|mm|centimet(?:re|er)s?|millimet(?:re|er)s?";
 // A number must not be the tail of something else ("1.5", "3/4", "$2", "4–5" is
 // matched from the 4, never from the 5), and a unit must END there ("2 garlic" is
 // not "2 g", "3 minutes" is not "3 m").
+export const NOT_TAIL = "(?<![\\w.,/$£+–-])";
 const SPAN_SRC =
-  `(?<![\\w.,/$£+–-])(${NUM})(?:(\\s*(?:[–-]|to)\\s*|\\s*[x×]\\s*)(${NUM}))?\\s*(${UNIT_WORD})(?![A-Za-z])`;
+  `${NOT_TAIL}(${NUM})(?:(\\s*(?:[–-]|to)\\s*|\\s*[x×]\\s*)(${NUM}))?\\s*(${UNIT_WORD})(?![A-Za-z])`;
 // A metric amount in brackets straight after one ("1 cup (250 ml)").
 const BRACKET = /^\s*\(\s*(\d+(?:\.\d+)?)\s*(kg|g|ml|l|cm|mm)\s*\)/i;
 
@@ -79,7 +82,7 @@ const dimOf = (word) => {
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 
 /** `x` inches as a spelling and the value it spells, or null when it has none. */
-function spellInches(x, tin) {
+export function spellInches(x, tin) {
   if (!(x > 0)) return null;
   if (tin && x >= 3) {
     const whole = Math.round(x);

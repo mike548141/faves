@@ -21,6 +21,7 @@ import {
 import { travelHint } from "./distance.js";
 import { formatDistance, formatDial, widenDialTo } from "./units.js";
 import { convertStep } from "./step-units.js";
+import { dishText } from "./menu-units.js";
 import { convertQuantities } from "./cooking-units.js";
 import {
   openStatus,
@@ -1076,6 +1077,7 @@ function renderPicks(r) {
   // headings left in the accessibility tree.
   if (settings.get().picksClosed.includes(r.id)) return null;
   const list = el("div", { className: "picks-list" });
+  const units = settings.get().units;
   for (const ref of r.picks) {
     const found = findDish(r, ref);
     const item = found?.item ?? null;
@@ -1088,7 +1090,7 @@ function renderPicks(r) {
         // The dish's own name, so the chip cannot label itself differently from
         // the row it lands on. Identical to `ref` for every pick written as a
         // name, which today is all of them.
-        el("span", { className: "pick-name", textContent: item?.name ?? ref }),
+        el("span", { className: "pick-name", textContent: item ? dishText(item, "name", item.name, units) : ref }),
         item && item.price != null
           ? el("span", { className: "pick-price", textContent: money(item.price) })
           : null,
@@ -1334,6 +1336,13 @@ function renderDish(
   // list, and the markup is unchanged from before.
   const venueLang = venueLanguage(r);
   const lead = preferred(item, "name", venueLang) ?? { text: item.name, lang: venueLang };
+  // A restaurant dish's own measures, in the reader's units BESIDE the menu's words
+  // (ADR 0173). Drawn text only: the heart, the rating, the order line, the share
+  // text and every `item.name` below stay the venue's words. A recipe has its own
+  // page and its own conversion (ADR 0170/0172), so it is not rewritten here.
+  const units = settings.get().units;
+  const shown = (field, text) => (isRecipeKind(r) ? text : dishText(item, field, text, units));
+  const leadText = shown("name", lead.text);
   const otherNames = alternates(item, "name", venueLang);
 
   // A recipe's name links to its own full page; a restaurant dish is plain
@@ -1356,13 +1365,13 @@ function renderDish(
           el("a", {
             className: "dish-name-link",
             href: itemHref,
-            textContent: lead.text,
+            textContent: leadText,
           }),
           codeBadge,
           ownerBadge,
         ].filter(Boolean))
       : el("h3", { className: "dish-name", lang: lead.lang }, [
-          el("span", { className: "dish-name-text", textContent: lead.text }),
+          el("span", { className: "dish-name-text", textContent: leadText }),
           codeBadge,
           ownerBadge,
         ].filter(Boolean));
@@ -1417,7 +1426,7 @@ function renderDish(
   if (photo) children.unshift(photo);
   if (item.desc) {
     const d = preferred(item, "desc", venueLang) ?? { text: item.desc, lang: venueLang };
-    children.push(el("p", { className: "dish-desc", lang: d.lang, textContent: d.text }));
+    children.push(el("p", { className: "dish-desc", lang: d.lang, textContent: shown("desc", d.text) }));
   }
   // The venue's minimum order, in words, where the reader decides to add (roadmap
   // 200/170, ADR 0166): "Minimum 3" — or "Minimum 2 people" where the quantity is
