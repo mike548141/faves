@@ -1,9 +1,24 @@
-- [~] 🚩 **Write the closed list of this repo's personal-data exceptions
+- [ ] 🚩 **Write the closed list of this repo's personal-data exceptions
       (`PERSONAL-DATA.md` under `docs/`), before atelier's `pdlistscan`
       blocks on 2027-03-08** `[M][docs]` — found 2026-11-13 by an estate
       health sweep session at the pin bump to `2a6d7a4`.
 
-  (claimed 2026-11-24-0947, session f9ee6733, worktree faves-qr-f9ee-private)
+  (released 2026-12-05-1401 by work run `1523cc47`, on the owner's pick
+  below: claimed 2026-11-24-0947 by session f9ee6733, whose run closed the
+  same day; the worktree faves-qr-f9ee-private no longer exists)
+
+  💬 **2026-12-05, work run `1523cc47`, at its start:** asked which route for
+  the 12 `unlisted-marker` warnings (invented venue addresses and phones in
+  test files), the owner picked *"Release + hand up (Recommended)"* (an
+  answer to the options, not a ruling in his words): release this claim, and
+  ask atelier to exempt a child's invented test fixtures as `pdlistscan`
+  already exempts atelier's own `tools/` (checked 2026-12-05:
+  `MECHANISM_PREFIXES`, applied only where the leak scanner's own source
+  sits at the root, so no child qualifies). The hand-up is filed as atelier
+  `320/1020` (atelier PR #154); this item stays open until `pdlistscan`
+  reads clean, and the 2027-03-08 blocking date still stands. If atelier
+  declines, the routes left are rewriting the fixtures or an entry granted
+  in his own words.
 
   **What changed.** This repo now declares `"visibility": "public"` in
   `.atelier-floor.json` (it has been public since 2026-08-09; the declaration

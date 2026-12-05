@@ -1,6 +1,18 @@
-- [ ] **18f — measures in a dish's name and description, except where the
+- [~] **18f — measures in a dish's name and description, except where the
       measure IS the name** `[M][design][data][safety]` — owner-raised
       2026-12-03 (session `276ac42f`). Unclaimed.
+
+  (claimed 2026-12-05-1401, session 1523cc47, worktree faves-qr-1523-menu)
+
+  💬 **2026-12-05, work run `1523cc47`, at its start — two of the forks
+  below answered** (picks from the options offered, not rulings in his words):
+  - *"18f (measures in restaurant dish names/descriptions): converted figure
+    beside the menu's words, or instead of them?"* — he picked
+    *"Beside (Recommended)"*: `12 inch (30 cm)`, the menu's words stay.
+  - *"18f: café cup sizes like '8oz' flat white, which work as a size name.
+    Convert them?"* — he picked *"Add ml beside"*: `8oz (240 ml)`. So kind 2
+    converts too, beside, never instead. Kind 1 (a name, *Quarter Pounder*)
+    is still never converted.
 
   **The ask (owner, 2026-12-03, spelling corrected):** *"…and the same for
   restaurant dishes if a dish uses a measure to describe itself e.g. 'Waffles

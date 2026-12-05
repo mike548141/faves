@@ -1,6 +1,14 @@
-- [ ] **17i — cooking times follow the scale, where it can be done safely**
+- [~] **17i — cooking times follow the scale, where it can be done safely**
       `[L][design][data][safety]` — owner-reopened 2026-12-03 (session
       `276ac42f`). Unclaimed. Something to work on later, in his words.
+
+  (claimed 2026-12-05-1401, session 1523cc47, worktree faves-qr-1523-times:
+  the research pass only, a sourced food-safety rule per case; no code)
+
+  💬 **2026-12-05, work run `1523cc47`, at its start:** asked *"Start its
+  food-safety research pass this run, or leave it until you say?"*, the owner
+  picked *"Research pass now"* (an answer to the options, not a ruling in his
+  words). The build still waits for him.
 
   **The ask (owner, 2026-12-03, spelling corrected):** *"I think I selected an
   option you gave me, I don't think I made a ruling. Either way I am
