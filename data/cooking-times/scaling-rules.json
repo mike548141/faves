@@ -1,0 +1,555 @@
+{
+  "store": "cooking-times",
+  "item": "250/100 (17i, cooking times follow the scale where it is safe)",
+  "purpose": "What published food-safety and cooking-science sources say happens to a cooking time when a recipe is scaled, one entry per case. Research only: nothing in site/ reads this file, and no rule here is ruled or built (the owner's go is separate).",
+  "researched": "2026-12-06",
+  "schemaNote": "Each case lists its sources by id (see `sources`), with `supports` saying what that source was used for. `timeRule.formula` is a string only where a fetched source states one; otherwise it is exactly \"no formula\". Temperatures are as printed by the source; Celsius figures marked (conv.) are rounded conversions of a Fahrenheit-only source and the source's own Celsius figure is used where it prints one.",
+  "sources": {
+    "S1": {
+      "title": "How to handle raw meat safely (NZ Food Safety, MPI), last reviewed 27 May 2025",
+      "publisher": "New Zealand Ministry for Primary Industries (NZ Food Safety)",
+      "kind": "official food-safety authority, NZ",
+      "url": "https://www.mpi.govt.nz/food-safety-home/preparing-and-storing-food-safely-at-home/how-to-handle-raw-meat-safely",
+      "accessed": "2026-12-06",
+      "route": "The live site refuses automated fetches (bot wall). Read through an Internet Archive copy of the same URL: https://web.archive.org/web/2025/https://www.mpi.govt.nz/food-safety-home/preparing-and-storing-food-safely-at-home/how-to-handle-raw-meat-safely"
+    },
+    "S2": {
+      "title": "Safe food preparation, cooking, and storage at home (NZ Food Safety, MPI), last reviewed 30 May 2025",
+      "publisher": "New Zealand Ministry for Primary Industries (NZ Food Safety)",
+      "kind": "official food-safety authority, NZ",
+      "url": "https://www.mpi.govt.nz/food-safety-home/preparing-and-storing-food-safely-at-home/safe-food-preparation-cooking-and-storage-at-home",
+      "accessed": "2026-12-06",
+      "route": "Live site blocked; read through an Internet Archive copy: https://web.archive.org/web/2025/https://www.mpi.govt.nz/food-safety-home/preparing-and-storing-food-safely-at-home/safe-food-preparation-cooking-and-storage-at-home"
+    },
+    "S3": {
+      "title": "Food safety basics, last updated 8 July 2025",
+      "publisher": "Food Standards Australia New Zealand (FSANZ)",
+      "kind": "official food-safety authority, Australia and NZ",
+      "url": "https://www.foodstandards.gov.au/consumer/safety/food-safety-basics",
+      "accessed": "2026-12-06",
+      "route": "WebFetch (page text summarised by the fetch tool, quotes checked in its answer)"
+    },
+    "S4": {
+      "title": "Cooking your food (published 18 December 2017)",
+      "publisher": "UK Food Standards Agency, on GOV.UK",
+      "kind": "official food-safety authority, UK",
+      "url": "https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S5": {
+      "title": "Safe Minimum Internal Temperature Chart, last updated 14 April 2025",
+      "publisher": "USDA Food Safety and Inspection Service (FSIS)",
+      "kind": "official food-safety authority, US",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S6": {
+      "title": "Doneness Versus Safety, last updated 10 July 2024",
+      "publisher": "USDA FSIS",
+      "kind": "official food-safety authority, US",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/doneness-versus-safety",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S7": {
+      "title": "How Temperatures Affect Food, last updated 19 October 2020",
+      "publisher": "USDA FSIS",
+      "kind": "official food-safety authority, US",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/how-temperatures-affect-food",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S8": {
+      "title": "Slow Cookers and Food Safety, last updated 8 August 2013",
+      "publisher": "USDA FSIS",
+      "kind": "official food-safety authority, US",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/slow-cookers-and-food-safety",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S9": {
+      "title": "Deep Fat Frying and Food Safety, last updated 9 August 2024",
+      "publisher": "USDA FSIS",
+      "kind": "official food-safety authority, US",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/deep-fat-frying",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch; the page's collapsible sections (preparing the fryer, during frying) did not render, so only its two tables were read"
+    },
+    "S10": {
+      "title": "Lamb from Farm to Table (FSIS factsheet, revised June 2011), as reprinted by Utah State University Extension",
+      "publisher": "USDA FSIS; reprint by Utah State University Extension",
+      "kind": "official food-safety authority, US (extension reprint)",
+      "url": "https://extension.usu.edu/fscreate/files/2020-22-staff/FFU_Lamb_from_Farm_to_Table.pdf",
+      "accessed": "2026-12-06",
+      "route": "PDF downloaded and its text streams extracted; the live FSIS page timed out. The cooking-times table came out with its row labels separated from its values, so the cut-to-rate pairing could not be recovered."
+    },
+    "S11": {
+      "title": "Shell Eggs from Farm to Table, last updated 20 November 2024",
+      "publisher": "USDA FSIS",
+      "kind": "official food-safety authority, US",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/eggs/shell-eggs-farm-table",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch; the cooking-methods section did not render, so only its opening statement and storage table were read"
+    },
+    "S12": {
+      "title": "Why the size of your baking pan matters so much (18 August 2025)",
+      "publisher": "King Arthur Baking (test kitchen)",
+      "kind": "established test kitchen",
+      "url": "https://www.kingarthurbaking.com/blog/2025/08/18/baking-pan-size",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S13": {
+      "title": "How to reduce a recipe (23 November 2020)",
+      "publisher": "King Arthur Baking (test kitchen)",
+      "kind": "established test kitchen",
+      "url": "https://www.kingarthurbaking.com/blog/2020/11/23/reducing-a-recipe",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S14": {
+      "title": "Tips for Doubling Your Favorite Recipes and Dinner Staples (23 August 2019)",
+      "publisher": "America's Test Kitchen",
+      "kind": "established test kitchen",
+      "url": "https://www.americastestkitchen.com/articles/1921-tips-for-doubling-your-favorite-recipes-and-dinner-staples",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S15": {
+      "title": "No, You Can't Always Just Double a Recipe (28 February 2024)",
+      "publisher": "America's Test Kitchen",
+      "kind": "established test kitchen",
+      "url": "https://www.americastestkitchen.com/articles/8047-no-you-cant-always-just-double-a-recipe",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S16": {
+      "title": "Tips for Adjusting Recipes for Two (undated)",
+      "publisher": "America's Test Kitchen",
+      "kind": "established test kitchen",
+      "url": "https://www.americastestkitchen.com/lessons/articles/100139-tips-for-adjusting-recipes-for-two",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S17": {
+      "title": "How to Cook Pasta for a Crowd (undated)",
+      "publisher": "America's Test Kitchen (Cook's Illustrated)",
+      "kind": "established test kitchen",
+      "url": "https://www.americastestkitchen.com/cooksillustrated/how_tos/10874-how-to-cook-pasta-for-a-crowd",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S18": {
+      "title": "Deep-Dish Quiche Lorraine (recipe; page shows a publication date of 27 August 2026)",
+      "publisher": "America's Test Kitchen",
+      "kind": "established test kitchen (one tested recipe, used for its doneness cues only)",
+      "url": "https://www.americastestkitchen.com/lessons/recipes/1090-deep-dish-quiche-lorraine",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S19": {
+      "title": "Slow Cooker: 8 Steps for Success & Safety (19 October 2023)",
+      "publisher": "University of Maine Cooperative Extension",
+      "kind": "university extension service",
+      "url": "https://extension.umaine.edu/food-health/?p=14658",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S20": {
+      "title": "Convert Recipes into Multifunction Cooker Recipes (1 June 2020)",
+      "publisher": "Dinner Tonight, Texas A&M AgriLife Extension",
+      "kind": "university extension service",
+      "url": "https://dinnertonight.tamu.edu/convert-recipes-multifunction-cooker",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S21": {
+      "title": "Industrial Deep Fat Frying, fact sheet FAPC-176 (February 2012)",
+      "publisher": "Oklahoma State University Extension",
+      "kind": "university extension service (industrial scale; used only for what happens to oil temperature when product is added)",
+      "url": "https://extension.okstate.edu/fact-sheets/industrial-deep-fat-frying.html",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    },
+    "S22": {
+      "title": "Science of Cooking: Ask the Inquisitive Cooks! (the size and shape of the cooking utensil; date taken from the URL, 23 September 2002)",
+      "publisher": "Exploratorium (science museum)",
+      "kind": "science museum, general-audience; lower weight than the others",
+      "url": "https://annex.exploratorium.edu/cooking/icooks/9-23-02.html",
+      "accessed": "2026-12-06",
+      "route": "headless browser fetch, full text read"
+    }
+  },
+  "cases": [
+    {
+      "id": "batch-same-item",
+      "case": "More pieces of the same item (cookies, patty-tin cakes, ramekin puddings, hotcakes, waffles)",
+      "appliesWhen": "Scaling adds units of the same size and shape; each unit keeps its own size and depth.",
+      "timeRule": {
+        "direction": "unchanged per batch",
+        "formula": "no formula needed: the per-unit time does not change",
+        "text": "America's Test Kitchen says baked goods made as individual portions need no change to proportions or bake time, because time and temperature apply to each unit. The total elapsed time grows only when the units no longer fit in the oven or pan at once and have to be cooked in successive batches."
+      },
+      "doneness": "The recipe's own per-unit cue (golden, edges set, bubbles popping).",
+      "safetyFloor": "Unchanged per unit. Any unit with an egg-based centre carries the egg-dish floor (see egg-set-dishes).",
+      "scaleVerdict": "time can stay as written, labelled per batch",
+      "confidence": "high",
+      "sources": [
+        { "id": "S15", "supports": "individual portions: no change to bake time" },
+        { "id": "S14", "supports": "space and staggering when more than one pan is in the oven" }
+      ],
+      "notes": "Crowding changes the answer: see oven-crowding-multiple-trays."
+    },
+    {
+      "id": "tin-larger-same-depth",
+      "case": "Bigger tin or dish, batter kept at the same depth (a single-unit bake)",
+      "appliesWhen": "Scaling raises the batter volume and the pan is changed so its base area rises in proportion, which keeps the depth.",
+      "timeRule": {
+        "direction": "about the written time, start checking earlier",
+        "formula": "no formula",
+        "text": "America's Test Kitchen names depth and surface area as the main factors that set bake time and oven temperature. King Arthur gives pan-matching by baking area (volume divided in proportion to the scale) and says that where a pan is only about an inch off the one in the recipe, a bake in a larger pan finishes sooner and checking should begin 10 to 15 minutes before the written time. Neither source states that a depth-matched pan keeps the written time exactly, and King Arthur's own range for reduced batches is 5 to 50 per cent less, so the direction is stated and the size of the change is not."
+      },
+      "doneness": "Skewer or tester comes out clean; edges pull from the pan; visual cue from the recipe. America's Test Kitchen: rely on the cue, not the clock, when a recipe is changed.",
+      "safetyFloor": "No minimum core temperature applies to a cake or bar that is cooked through; the doneness test is the safeguard. A bake containing a set egg centre follows egg-set-dishes.",
+      "scaleVerdict": "show the written time marked adjusted-or-not-adjusted, with a start-checking hint and the doneness cue; never a finish time",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S14", "supports": "doubling a pan-baked recipe: 8-inch square to 13 by 9 inch; rely on temperature and tests, not time" },
+        { "id": "S15", "supports": "depth and surface area set bake time; use the visual cue when scaling" },
+        { "id": "S12", "supports": "larger pan: slimmer cake, check 10 to 15 minutes early; 8-inch square and 9-inch round hold about the same volume" },
+        { "id": "S13", "supports": "pan chosen by baking area; 5 to 50 per cent less time for reduced batches" }
+      ],
+      "notes": "The item's proposal ('about the same, plus a doneness test') is the direction the sources support. The word 'about' carries real width: King Arthur's examples differ by up to 50 per cent."
+    },
+    {
+      "id": "tin-same-tin-deeper",
+      "case": "Same tin, deeper batter (more mixture in the original tin)",
+      "appliesWhen": "The batter volume rises and the tin does not, so depth rises.",
+      "timeRule": {
+        "direction": "longer, by an amount no source gives for a general case",
+        "formula": "no formula",
+        "text": "King Arthur: more batter in a smaller pan bakes longer, with more browning and a drier crumb in butter-based cakes; its worked example for a pan one size down is 10 to 15 minutes longer, and it says to fill a pan no more than half to two-thirds. Heat takes longer to reach the centre. America's Test Kitchen: with no tested instruction, doubling is a guessing game on doneness, so rely on temperature and tests."
+      },
+      "doneness": "Skewer or tester clean in the centre; for dense butter-based loaves King Arthur recommends scaling down at least 20 per cent for a smaller pan rather than baking longer.",
+      "safetyFloor": "The centre must be cooked through, which only the doneness test shows. Where the scaled batter would exceed two-thirds of the tin, the honest output is 'does not fit', not a longer time.",
+      "scaleVerdict": "show as written, flagged, with a hint that it will take longer and the doneness test; or advise a bigger tin or two tins",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S12", "supports": "smaller pan: longer bake, fill to half or two-thirds, 10 to 15 minutes longer in the worked example" },
+        { "id": "S14", "supports": "rely on tests rather than time when doubling" },
+        { "id": "S15", "supports": "baked goods as a single unit are the hard case" }
+      ],
+      "notes": "Confirms the item's 'no honest formula'. A rule of thumb of plus or minus a quarter that appeared in a search snippet from a general recipe site was not read at source and is not used."
+    },
+    {
+      "id": "bake-halved",
+      "case": "Halving (one half) a bake",
+      "appliesWhen": "The scale is below 1 for a cake, loaf, bar, pie or casserole.",
+      "timeRule": {
+        "direction": "shorter, never a precise amount",
+        "formula": "no formula; rule of thumb: first check at about half the written time (King Arthur), then check every few minutes",
+        "text": "King Arthur: a reduced batch in a smaller vessel bakes faster, anywhere from 5 to 50 per cent less time; with no hard calculation, set the first check at about half the written time (its example is 25 minutes for a 50-minute cake), expecting it not to be done yet, and check about every 5 minutes for cakes and quick breads, every few minutes for brownies and bars, every 1 to 2 minutes for cookies. America's Test Kitchen: sheet-pan suppers and salads halve without change; frittatas and skillet casseroles are the trickiest, so trade down the pan and watch the cues, as timing is not dependable."
+      },
+      "doneness": "The recipe's visual cue (golden on top, sides pulling from the pan, skewer clean).",
+      "safetyFloor": "A shorter time is only safe to act on as a first check. Never show a shorter time as the time to take it out for meat, poultry or an egg-set dish (see those cases). For cakes and bars, baking is complete only when the doneness test says so.",
+      "scaleVerdict": "show written time plus 'start checking at about half'; never a shorter finish time",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S13", "supports": "5 to 50 per cent less time; first check at half; check intervals; yeast dough proofs sooner" },
+        { "id": "S16", "supports": "halving: sheet-pan meals unchanged; casseroles and frittatas need a smaller pan and cue-watching" }
+      ],
+      "notes": "This refines the item's floor ('never show a shorter time ... for eggs, at ½×'): the sources support a shorter first check for cake-type bakes, with the doneness test as the safeguard. For custards, quiches, pies and sauces cooked over heat the floor stands (egg-set-dishes)."
+    },
+    {
+      "id": "oven-crowding-multiple-trays",
+      "case": "Oven crowding: more trays or dishes in the oven at once",
+      "appliesWhen": "A scaled recipe is cooked in more than one tray, tin or dish at the same time, or on a shelf that is full.",
+      "timeRule": {
+        "direction": "may run longer than the written per-tray time; not predictable",
+        "formula": "no formula",
+        "text": "America's Test Kitchen: a second dish in the oven affects how both cook; leave space between pans and the oven walls, stagger them so air can circulate, and rotate and switch them halfway. The UK Food Standards Agency says that in an appliance such as an air fryer, some food (its example is chicken legs) needs space around it to cook properly."
+      },
+      "doneness": "The recipe's cue per tray; rotate halfway.",
+      "safetyFloor": "For meat and poultry on crowded trays, confirm the thickest piece reaches the required temperature (see meat-poultry-pieces); a crowded tray is a reason to check, not to trust the written time.",
+      "scaleVerdict": "show as written per tray with a note on space and rotation",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S14", "supports": "oven placement, spacing, staggering, rotating" },
+        { "id": "S4", "supports": "leave space around food in appliances so it cooks properly" }
+      ],
+      "notes": "No source gives a time penalty for crowding."
+    },
+    {
+      "id": "stovetop-heating-simmering",
+      "case": "Stovetop volume: heating, bringing to the boil, simmering (soups, braises, sauces)",
+      "appliesWhen": "A bigger quantity is heated or simmered in one pot.",
+      "timeRule": {
+        "direction": "longer to come to the boil is expected; simmer time governed by the cue",
+        "formula": "no formula",
+        "text": "America's Test Kitchen says one-pot stews and pastas can be doubled if the pot holds double, and that less food in a pan changes the cook time; its test cooks tell readers to follow the visual cue because changed quantities change the time. No fetched source gives a rate for how much longer a larger pot takes to heat."
+      },
+      "doneness": "The recipe's cue (until tender, thickened, shells open) and, for meat or poultry in the pot, the core temperature.",
+      "safetyFloor": "Meat and poultry in the pot must reach their minimum temperature (see meat-poultry-pieces); food spends longer in the 8 to 63 degree Celsius danger zone in a big pot, so heat it promptly. Cool leftovers in shallow containers within 2 hours.",
+      "scaleVerdict": "show as written with the cue; no computed time",
+      "confidence": "low",
+      "sources": [
+        { "id": "S16", "supports": "less food in the pan changes cook time; watch the cue" },
+        { "id": "S15", "supports": "one-pot meals can be doubled if capacity allows; visual cue becomes critical when scaling" },
+        { "id": "S4", "supports": "danger zone 8 to 63 degrees Celsius; cook to steaming hot throughout" },
+        { "id": "S7", "supports": "leftovers in shallow containers, refrigerated within 2 hours" }
+      ],
+      "notes": "The direction in the item's table ('longer to heat') is physically plausible but no fetched source states it; confidence is low and the rule is the cue."
+    },
+    {
+      "id": "stovetop-reducing",
+      "case": "Stovetop volume: reducing a sauce or boiling liquid away (cream, caramel, syrup, stock)",
+      "appliesWhen": "The step ends when liquid has evaporated to a thickness.",
+      "timeRule": {
+        "direction": "longer for more liquid in the same pan; shorter in a wider pan",
+        "formula": "no formula",
+        "text": "Cook's Illustrated (via America's Test Kitchen): with double the ingredients in the same pan the liquid has twice the volume but the same surface area, so allow more time for evaporation; its rice test found the evaporated quantity did not double either. The Exploratorium: a wide shallow pan exposes more surface and evaporates quickly. America's Test Kitchen on halving: less liquid reduces faster."
+      },
+      "doneness": "The recipe's cue (cream thickened, coats the spoon, caramel melted).",
+      "safetyFloor": "No temperature floor for a plain sauce. Dairy and egg-thickened sauces that touch raw meat juices follow the meat rule.",
+      "scaleVerdict": "show as written, the cue governs",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S15", "supports": "beans and rice: same surface area, so more time for evaporation" },
+        { "id": "S22", "supports": "wide shallow pan evaporates quickly" },
+        { "id": "S16", "supports": "less liquid translates to faster reduction" }
+      ],
+      "notes": "Refines the item: 'longer' holds only if the pan stays the same size; a cook who moves to a wider pan may take the same time or less. A forum thread in the search results gave contradictory multipliers and was not used."
+    },
+    {
+      "id": "stir-fry-pan-frying-quantity",
+      "case": "Stir-fry and pan-frying a larger quantity",
+      "appliesWhen": "A wok or frying pan is loaded with more food, or cooked in batches.",
+      "timeRule": {
+        "direction": "cook in batches rather than lengthening the time",
+        "formula": "no formula",
+        "text": "America's Test Kitchen: do not overcrowd the vessel; sear meat in two batches rather than add double at once, and use a bigger vessel for a bigger quantity. For a halved stir-fry, fewer vegetables in the pan cook faster."
+      },
+      "doneness": "Recipe cue (golden, set, soft). Check meat and prawns for doneness, not time.",
+      "safetyFloor": "Meat, poultry and egg in a stir-fry follow their own cases.",
+      "scaleVerdict": "per batch as written; more batches rather than a longer time",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S14", "supports": "sear in batches; do not overcrowd" },
+        { "id": "S16", "supports": "halved stir-fries cook faster" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "meat-poultry-pieces",
+      "case": "Meat and poultry pieces (thighs, chops, shanks, sausages, mince)",
+      "appliesWhen": "A recipe cooks pieces of meat or poultry, and the scale changes how many pieces, not how big each piece is.",
+      "timeRule": {
+        "direction": "unchanged per piece; governed by the thickest part",
+        "formula": "no formula for a scale change; published per-piece times are by cut and thickness, not by count",
+        "text": "FSIS's frying table gives time per piece type (chicken pieces 13 to 20 minutes at 190 degrees Celsius (conv. of 375 F), chicken fingers 6 to 8 minutes), and its lamb table gives grill and broil times of 5 to 18 minutes by cut and thickness (kabob cubes, patties, chops, leg steaks; the rows could not be paired to their times exactly from the PDF text), both unrelated to how many pieces are cooked. The NZ and UK agencies both direct the thermometer to the thickest part. America's Test Kitchen says to cook in batches or a bigger vessel rather than crowd."
+      },
+      "doneness": "Core temperature at the centre of the thickest part (see safetyFloor). Without a thermometer NZ Food Safety says to cook until any juices run clear and the meat is piping hot, and the UK agency adds steam rising from a cut and no pink flesh. Chicken may stay slightly pink near the bone in NZ's wording; the UK and US wording gives no such allowance.",
+      "safetyFloor": "NZ Food Safety (thickest part): 75 degrees Celsius for 30 seconds, or 70 degrees for 3 minutes, or 65 degrees for 15 minutes, for meat generally and poultry; poultry and pork cooked right through; mince, sausages, burgers and blade-tenderised steaks cooked right through, until juices run clear. FSANZ: at least 75 degrees Celsius in the centre for all poultry, minced or rolled meat, sausages and offal; 70 degrees for food in general. UK FSA: 70 degrees for 2 minutes in the middle, or 60/45 min, 65/10 min, 75/30 s, 80/6 s. USDA: poultry and ground poultry 165 F (73.9 C); ground beef, pork, lamb, veal 160 F (71.1 C); whole beef, pork, veal and lamb 145 F (62.8 C) with a 3 minute rest. Never show a shorter time than the recipe's for these.",
+      "scaleVerdict": "time as written per piece, with the temperature cue; a larger or thicker piece must not be given a computed time",
+      "confidence": "high",
+      "sources": [
+        { "id": "S1", "supports": "NZ time and temperature combinations; thickest part; poultry, pork and mince cooked through; whole beef, lamb and venison need only surface cooking; blade-tenderised through" },
+        { "id": "S2", "supports": "NZ: poultry and pork right through; mince; same three combinations; reheat above 75 degrees Celsius" },
+        { "id": "S3", "supports": "75 degrees Celsius poultry, minced and rolled meats; 70 degrees in general" },
+        { "id": "S4", "supports": "UK combinations; thickest part; poultry and pork through; minced meats through" },
+        { "id": "S5", "supports": "USDA minimum internal temperatures and 3-minute rest" },
+        { "id": "S9", "supports": "per-piece frying times by piece type, not count" },
+        { "id": "S10", "supports": "lamb grill and broil times set by cut and thickness; ground lamb 160 F" },
+        { "id": "S14", "supports": "batches, not crowding" }
+      ],
+      "notes": "Sources disagree on the figure: NZ and Australia print 75 degrees Celsius for poultry and mince, the UK 70 degrees for 2 minutes, the US 165 F (74 degrees) for poultry. They are time-and-temperature pairs that give the same kill, so the NZ set is the one an NZ app would state. Whole beef and lamb: NZ says surface cooking is enough and the US says 63 degrees plus a rest; for pork the US chart says 63 degrees plus a rest while an older FSIS page (S6) still says 160 F, and NZ says only 'right through'."
+    },
+    {
+      "id": "roast-whole-by-weight",
+      "case": "Whole roasts and large pieces, timed by weight",
+      "appliesWhen": "One large piece of meat is roasted, and the scale changes its weight.",
+      "timeRule": {
+        "direction": "grows with weight, by a published per-weight rate that is approximate",
+        "formula": "FSIS publishes per-pound rates for lamb roasts at 325 F (163 C conv.): 20 to 25, 15 to 20, 25 to 30 and 30 to 35 minutes per pound across four cuts and weight bands in its chart; the pairing of rate to cut could not be recovered from the PDF text, so no single rate is recorded here. FSIS describes the table as approximate times for meal planning only.",
+        "text": "The chart is for planning; appliances vary, and a thermometer decides doneness. Two braised or simmered cuts (a shank is named) are listed at 1.5 to 2 hours by piece size rather than per pound."
+      },
+      "doneness": "Core temperature in the thickest part, away from bone; rest 3 minutes (USDA).",
+      "safetyFloor": "USDA 145 F (62.8 C) and a 3-minute rest for whole lamb, beef, veal and pork roasts; ground or rolled-and-minced products to 160 F; poultry 165 F. NZ: whole beef and lamb roasts need surface cooking; poultry and pork cooked right through.",
+      "scaleVerdict": "only with a cited per-weight rate and a thermometer; no recipe in the corpus states a rate",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S10", "supports": "approximate per-pound lamb roasting rates at 325 F; braised shanks listed by piece, 1.5 to 2 hours; 145 F with rest; thermometer decides" },
+        { "id": "S5", "supports": "145 F and 3-minute rest" },
+        { "id": "S1", "supports": "NZ: whole roasts need only surface cooking; poultry and pork right through" }
+      ],
+      "notes": "A per-weight rate from a recipe's own words could be applied linearly, but the FSIS chart itself shows the rate differs by cut and size, so a straight multiplier is not safe without the cut. Only lamb was read at source; no beef, pork or poultry roasting table was fetched."
+    },
+    {
+      "id": "seafood-shellfish",
+      "case": "Seafood and shellfish (prawns, fish, mussels)",
+      "appliesWhen": "A recipe cooks fish, prawns or shellfish.",
+      "timeRule": {
+        "direction": "unchanged per piece or per pot; the cue governs",
+        "formula": "no formula",
+        "text": "FSIS frying table: fish fillets 3 to 5 minutes at 160 degrees Celsius (conv. of 320 F), shrimp 4 to 6 minutes, timed by item rather than count. The UK agency gives cues rather than times: fish turns opaque and flakes with a fork, prawns and scallops turn firm and opaque, mussels, clams and oysters open and any that do not open are discarded."
+      },
+      "doneness": "Fish opaque and flaking; prawns firm and opaque; shells open. The recipe's 'until the shells open' and 'golden brown' are cues of this kind.",
+      "safetyFloor": "USDA: fish and shellfish 145 F (62.8 C). The NZ pages read (S1, S2) name seafood as a risk when undercooked but give no separate figure for it.",
+      "scaleVerdict": "show as written with the cue; a bigger pot of mussels is governed by shells opening, not the clock",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S4", "supports": "visual cues for fish, prawns, scallops and shellfish; discard unopened shells" },
+        { "id": "S5", "supports": "145 F for fish and shellfish" },
+        { "id": "S9", "supports": "frying times by item: fish fillets, shrimp" },
+        { "id": "S2", "supports": "NZ: undercooked seafood is a food-poisoning risk" }
+      ],
+      "notes": "No fetched source states how pot loading changes mussel steaming time."
+    },
+    {
+      "id": "egg-set-dishes",
+      "case": "Egg-set dishes (custards, quiche, pumpkin pie, egg yolk and sugar mixtures whisked over heat, egg set in a pan)",
+      "appliesWhen": "The structure of the dish is set by cooking egg.",
+      "timeRule": {
+        "direction": "longer for a deeper or larger single dish; unchanged per unit",
+        "formula": "no formula",
+        "text": "No source gives a scaling formula. America's Test Kitchen's tested quiche is judged by a browned top, a toothpick coming out clean and a centre reading 170 F (76.7 C) on a thermometer, after 1 1/4 to 1 1/2 hours in a 9-inch deep pan, and it is cooled for about 2 hours."
+      },
+      "doneness": "Centre at the required temperature on a thermometer; NZ Food Safety wording for eggs on their own is white completely firm and yolk beginning to thicken. A toothpick or knife is a quality cue, not a safety test.",
+      "safetyFloor": "USDA: egg dishes to 160 F (71.1 C). Never a shorter time than the recipe's for an egg-set dish at any scale. NZ Food Safety gives no number for egg dishes, only the firm-white, thickening-yolk wording. FSIS notes shell eggs must be thoroughly cooked to be safe.",
+      "scaleVerdict": "show as written, flagged, with the 71 degree centre temperature; never shorter",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S5", "supports": "eggs and egg dishes 160 F (71.1 C)" },
+        { "id": "S6", "supports": "160 F for egg dishes; appearance is not a reliable indicator" },
+        { "id": "S2", "supports": "NZ: eggs cooked until the white is completely firm and the yolk begins to thicken" },
+        { "id": "S18", "supports": "tested quiche: 170 F centre plus toothpick and browning, time and cooling" },
+        { "id": "S11", "supports": "shell eggs must be thoroughly cooked" }
+      ],
+      "notes": "The US safe minimum (160 F) and the tested-recipe target (170 F) differ because one is a safety floor and the other a texture choice. The item's floor stands for egg-set dishes. Flag for the owner, not decided here: the corpus's lava cakes are written to leave a runny centre, which sits against this floor."
+    },
+    {
+      "id": "rice-pasta-boiling",
+      "case": "Rice and pasta (and grains cooked the same way)",
+      "appliesWhen": "A recipe cooks rice, pasta or beans and the scale changes the quantity.",
+      "timeRule": {
+        "direction": "water volume does not scale in proportion; cooking time is not stated to change",
+        "formula": "absorption-method rice (America's Test Kitchen): water = the same volume as the rice, plus the water that evaporates in one batch, where the evaporated amount = the original recipe's water minus its rice; this is a water quantity, not a time",
+        "text": "Rice absorbs water 1 to 1 whatever the volume, and in the test kitchen's trial the same amount evaporated from a double batch under the same conditions, so doubling the water makes mushy rice. For pasta, two pounds cook in the same 4 quarts of boiling water as one pound, with constant stirring. For beans, a double batch has the same surface area and needs more time for evaporation."
+      },
+      "doneness": "Taste for pasta and rice; tender for beans; recipe's cue.",
+      "safetyFloor": "Cooked rice: cool quickly and refrigerate within 2 hours; rice-based leftovers eaten within 2 days (NZ), because spores that survive cooking make a toxin that reheating does not destroy.",
+      "scaleVerdict": "ingredient water needs its own rule; the time stays as written with a taste or tender cue",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S14", "supports": "double the rice, not the water; the formula for water" },
+        { "id": "S15", "supports": "absorption versus pasta method; beans need more evaporation time" },
+        { "id": "S17", "supports": "same water for double pasta; stir constantly" },
+        { "id": "S2", "supports": "rice-based leftovers: refrigerate, eat within 2 days; shallow containers within 2 hours" }
+      ],
+      "notes": "No corpus recipe boils rice or pasta; the water formula would matter to the ingredient scaler (ADR 0076), not to times. The rice noodles in the corpus are soaked, which none of these sources covers."
+    },
+    {
+      "id": "deep-frying-batches",
+      "case": "Deep-frying a larger quantity",
+      "appliesWhen": "Food is fried in a pot of oil and the scale adds food.",
+      "timeRule": {
+        "direction": "unchanged per batch; more batches",
+        "formula": "no formula needed: FSIS gives fixed times per piece type at a set oil temperature",
+        "text": "FSIS times are per item (chicken pieces 13 to 20 minutes at 190 degrees Celsius (conv. of 375 F), fish fillets 3 to 5 minutes at 160 degrees (conv. of 320 F), shrimp 4 to 6 minutes). Oklahoma State: oil temperature falls rapidly when product is added and then recovers, so more product at once pulls the oil temperature down. America's Test Kitchen: fried food is one of the recipes not to double; oil collects residue between batches and crisp food goes soggy if held."
+      },
+      "doneness": "Internal temperature as for the food: poultry 165 F (73.9 C), fish and shellfish 145 F (62.8 C).",
+      "safetyFloor": "Poultry 165 F and fish and shellfish 145 F, measured, not judged by colour.",
+      "scaleVerdict": "per batch as written; no computed time",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S9", "supports": "times by item and oil temperature; safe temperatures" },
+        { "id": "S21", "supports": "oil temperature drops when product is added, then recovers" },
+        { "id": "S15", "supports": "fried food: batches, oil residue, holding" }
+      ],
+      "notes": "S21 is about industrial fryers; it is used only for the direction of the oil-temperature effect. No corpus recipe deep-fries."
+    },
+    {
+      "id": "resting-standing",
+      "case": "Resting and standing times",
+      "appliesWhen": "A step is 'rest', 'stand' or 'leave to cool' after heat.",
+      "timeRule": {
+        "direction": "fixed minimum; not shown to scale",
+        "formula": "no formula",
+        "text": "USDA ties a minimum 3-minute rest to the 145 F target for whole beef, pork, veal and lamb, as part of the safe minimum, and states it as a fixed time. The oven-bake sources give cooling times as part of the recipe (America's Test Kitchen's quiche stands about 2 hours); none says they scale. Deep-frying fact sheet: food stays hot and keeps cooking after it leaves the fryer."
+      },
+      "doneness": "Recipe wording.",
+      "safetyFloor": "Do not shorten the 3-minute rest for whole meat roasts, chops and steaks (USDA).",
+      "scaleVerdict": "show as written, never multiplied or divided",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S5", "supports": "145 F plus at least 3 minutes of rest" },
+        { "id": "S7", "supports": "allow meat to rest at least three minutes before carving or eating" },
+        { "id": "S18", "supports": "tested quiche cools until cool to touch, about 2 hours" },
+        { "id": "S21", "supports": "product continues to cook after leaving the fryer" }
+      ],
+      "notes": "A larger roast loses heat slower and carries over more, but no fetched source quantifies that."
+    },
+    {
+      "id": "slow-cooker-volume",
+      "case": "Slow cooker, larger quantity",
+      "appliesWhen": "A slow-cooker recipe is scaled.",
+      "timeRule": {
+        "direction": "capacity-limited; no scaling rule",
+        "formula": "no formula",
+        "text": "Extension advice is to fill the cooker at least half and no more than two-thirds full, because a cooker that is too full may not heat food quickly enough, which is a food-safety concern. USDA: meat and poultry should be thawed first, the cooker's booklet gives size guidance, and starting on high for the first hour is suggested where possible. USDA says foods cook faster on high than on low."
+      },
+      "doneness": "Recipe cue (until tender) plus a thermometer in meat and poultry; USDA keeps the lid on and lifts it only to stir or check.",
+      "safetyFloor": "Poultry 165 F (73.9 C); casseroles and leftovers 165 F; do not reheat leftovers in the cooker. Fill no more than two-thirds (University of Maine Extension).",
+      "scaleVerdict": "show as written; refuse or warn when the scaled volume would exceed two-thirds of the cooker, whose size the app does not know",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S19", "supports": "half to two-thirds full; first hour on high; thermometer; leftovers" },
+        { "id": "S8", "supports": "thaw first; check the cooker's size guidance; high faster than low; keep the lid on" },
+        { "id": "S5", "supports": "poultry, casseroles, leftovers 165 F" }
+      ],
+      "notes": "No fetched source gives a time for a bigger load."
+    },
+    {
+      "id": "pressure-cooker-volume",
+      "case": "Pressure or multi-cooker, larger quantity",
+      "appliesWhen": "A pressure-cooker recipe is scaled to a larger cooker.",
+      "timeRule": {
+        "direction": "unchanged",
+        "formula": "no formula needed: America's Test Kitchen says the cooking time remains the same when doubling needs a larger cooker (a 4-quart recipe in an 8-quart cooker, or increased by half in a 6-quart)",
+        "text": "Texas A&M Extension adds: keep at least one cup of liquid so steam forms; fill to no more than two-thirds, or half for grains, pasta and legumes, and never past the maximum line."
+      },
+      "doneness": "Recipe cue; temperature for meat and poultry.",
+      "safetyFloor": "Same as the food (poultry 165 F and so on). Liquid minimum and fill line are equipment limits, not recipe quantities.",
+      "scaleVerdict": "time as written; warn on fill line and liquid minimum",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S14", "supports": "doubling in a bigger pressure cooker leaves the time unchanged" },
+        { "id": "S20", "supports": "one cup of liquid minimum; fill two-thirds, half for grains and legumes" }
+      ],
+      "notes": "No corpus recipe uses a pressure cooker."
+    },
+    {
+      "id": "proofing-and-passive-waits",
+      "case": "Rising, proofing, chilling and marinating (waits with no heat)",
+      "appliesWhen": "A step waits for dough to rise, a mixture to set cold, or meat to marinate.",
+      "timeRule": {
+        "direction": "smaller yeast dough proofs sooner; other waits unchanged",
+        "formula": "no formula",
+        "text": "King Arthur: a smaller quantity of dough will likely take less time to rise, so use the visual clue (doubled in bulk, puffy) rather than the written time. For setting or cooling in the fridge, FSIS and NZ Food Safety say to divide hot food into shallow containers so it cools quickly and refrigerate within 2 hours; a deeper dish cools slower."
+      },
+      "doneness": "Dough doubled in bulk; mixture firm; recipe wording.",
+      "safetyFloor": "Marinate raw meat in the fridge in a sealed container (NZ). Cool cooked food and refrigerate within 2 hours; a big deep pot is the case the shallow-container advice is for.",
+      "scaleVerdict": "show as written; never computed",
+      "confidence": "medium",
+      "sources": [
+        { "id": "S13", "supports": "smaller yeast doughs rise sooner; use visual cues" },
+        { "id": "S7", "supports": "shallow containers; refrigerate within 2 hours" },
+        { "id": "S2", "supports": "divide hot food into smaller containers or a shallow tray; refrigerate within 2 hours" },
+        { "id": "S1", "supports": "marinate in the fridge in a sealed container" }
+      ],
+      "notes": "King Arthur says a smaller dough rises sooner; no source says a larger one rises later."
+    }
+  ]
+}

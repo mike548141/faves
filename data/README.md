@@ -44,6 +44,7 @@ cold review, 2026-09-07).
 | `history/prices/<venue>.json` | superseded price entries, appended forever | `tools/split_data.py` | `split_data.py --check` |
 | `history/dishes/<venue>.json` | dishes confirmed off the menu, kept whole | `tools/split_data.py` | `split_data.py --check` |
 | `estimates/recipes.json` | estimated times and serving sizes, with their workings | by hand | `tools/recipe_estimates.py --check` |
+| `cooking-times/scaling-rules.json` | sourced research: what happens to a cooking time when a recipe is scaled, per case, with food-safety floors (roadmap 250/100; nothing renders it, nothing built on it) | by hand | a JSON parse only; no tool yet |
 | `images/<venue>.json` | provenance and rights for every photograph the app ships | by hand | `tools/check_records.py` |
 | `withdrawn/<venue>.json` | rows pulled from the payload **by policy**, not by the shop | by hand | `tools/check_records.py` |
 | `products/<id>.json` | packaged products off the owner's own pantry photographs (ADR 0090) | `tools/products.py` | `tools/products.py` |
