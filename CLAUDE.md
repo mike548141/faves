@@ -670,6 +670,17 @@ node tools/midnight_check.mjs # a venue that trades PAST MIDNIGHT, on a FROZEN
                               # minute 10080 and the week boundary is a second,
                               # independent way to get this wrong (it is the exact
                               # edge ADR 0006 cited when it REJECTED the wrap)
+node tools/measure_check.mjs  # a dish's own measures BESIDE the menu's words, for a NZ
+                              # and a US reader on the real screen, switching Settings
+                              # units live (roadmap 260/060, ADR 0173). 12 inch reads
+                              # "12 inch (30 cm)" and the venue's words are still there
+                              # when the figures are taken out; a cup's 8oz reads ml (the
+                              # dish is marked fluid); Quarter Pounder, a marked name,
+                              # stays exactly that; a measure already in the reader's
+                              # units gets nothing beside it; no accessible name carries
+                              # a converted figure. The corpus-wide proof is
+                              # tests/menu-units.test.js (every dish, both readers, the
+                              # exact lists); this is only the wiring
 node tools/geo_check.mjs      # the location ask (ADR 0083). The tickbox on the
                               # dialog makes a PROMISE — "don't ask me about this
                               # again" — and a promise breaks in the WIRING, not in
@@ -1127,7 +1138,7 @@ and `node tools/boot_check.mjs` (the owner's ruling; job name `every screen
 boots`, 8–12 s on the runner's preinstalled Chrome, burnt in 7/7 green). It does
 **not** run `activity_check` · `sync_check` · `cook_check` · `device_check` · `addon_check` ·
 `branch_check` · `to_top_check` · `filter_row_check` · `recipe_check` ·
-`note_check` · `served_check` · `geo_check` · `picks_check` · `focus_check` ·
+`note_check` · `served_check` · `measure_check` · `geo_check` · `picks_check` · `focus_check` ·
 `distance_check` · `midnight_check` · `precache_check` · `rename_check` ·
 `fixture_check` · `fetch_check` · `chatty_check` — **every other** guard,
 every one written
