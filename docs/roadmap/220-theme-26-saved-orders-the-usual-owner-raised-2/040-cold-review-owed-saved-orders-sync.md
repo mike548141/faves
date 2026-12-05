@@ -1,0 +1,30 @@
+- [ ] ⏳ **Cold review owed: saved orders sync (26b, ADR 0177)**
+      `[M][review]` — filed 2026-12-05 by work run `1523cc47`, which built
+      the subject (so it may neither brief nor run the pass). Subject: the
+      commits that close [`020`](020-26b-carry-it-across-devices.md),
+      paths `site/js/sync-merge.js` (`mergeSavedOrders`), `site/js/sync.js`,
+      `site/js/user-schema.js`, `site/js/personal-data.js`,
+      `site/js/profiles.js`, `site/js/sync-start.js`, the 5c2 section of
+      `tools/sync_check.mjs`, and ADR 0177.
+      ⏳ **Waits on the owner's Fable approval** (his standing ruling: no
+      Fable work, reviews included, without it). No brief yet; a brief is
+      not that approval.
+
+  - **Commitment:** every person's saved usuals on every device they sync,
+    and the pause that stops an older build syncing around the store;
+    Delete everything's promise that nothing comes back now covers it too.
+  - **Worst failure:** a silent loss: an older build's silence read as "no
+    orders" and erasing them on the server, or a merge that swaps two edits
+    back and forth and never settles, or a delete that comes back.
+  - **Why the floor misses it:** it needs two devices on different builds,
+    or an edit and a delete racing across a sync round trip; no
+    single-device test, scanner or ordinary use reaches that, and the
+    two-device tests were written by the same run as the code.
+
+  What a reviewer should attack: the "no list is no opinion" rule against a
+  base written by a pre-26b build (a delete there resurrects, by design:
+  is that the right side to err on?); the deterministic tie-break when both
+  sides edit one order; the 60-order cap cutting the same orders on both
+  ends; the schema bump's cost (a pre-26b build pauses on every snapshot
+  this build writes and refuses its backup file); and whether `heartChange`
+  and the sync panel's wording should name saved orders.
