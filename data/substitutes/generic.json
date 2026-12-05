@@ -1,0 +1,3554 @@
+{
+  "schema": 1,
+  "about": "Curated generic ingredient substitutes for roadmap 250/070 (17f) section 1. Research record only: nothing under site/ reads this file. See README.md.",
+  "compiled": "2026-12-05",
+  "units": {
+    "cup": "parts of a cup; ratios are proportional (a US source's 1 cup is read as the NZ 250 mL cup)",
+    "tbsp": "15 mL",
+    "tsp": "5 mL",
+    "egg": "one large egg",
+    "clove": "one small clove",
+    "slice": "one slice",
+    "piece": "one cube or sachet",
+    "inch": "inches of vanilla bean",
+    "g": "grams"
+  },
+  "sources": {
+    "illinois-recipe-subs": {
+      "url": "https://extension.illinois.edu/food/recipe-substitutions",
+      "title": "Recipe Substitutions",
+      "publisher": "University of Illinois Extension",
+      "kind": "extension",
+      "dated": null,
+      "accessed": "2026-12-05",
+      "note": "Page carries no date."
+    },
+    "colostate-ingredient-subs": {
+      "url": "https://extension.colostate.edu/resource/ingredient-substitutions",
+      "title": "Ingredient Substitutions",
+      "publisher": "Colorado State University Extension",
+      "kind": "extension",
+      "dated": "2025-08",
+      "accessed": "2026-12-05",
+      "author": "P. Kendall",
+      "note": "First published September 1998; reviewed August 2025 (the date given is the review)."
+    },
+    "unl-basic-subs": {
+      "url": "https://food.unl.edu/ingredient-substitutions",
+      "title": "Basic Ingredient Substitutions",
+      "publisher": "Nebraska Extension (University of Nebraska-Lincoln)",
+      "kind": "extension",
+      "dated": "2026",
+      "accessed": "2026-12-05",
+      "author": "Alice Henneman",
+      "note": "Page says updated and reviewed in 2026; no day given."
+    },
+    "ndsu-fn198": {
+      "url": "https://www.ndsu.edu/agriculture/extension/publications/ingredient-substitutions",
+      "title": "Ingredient Substitutions (FN198)",
+      "publisher": "NDSU Extension (North Dakota State University)",
+      "kind": "extension",
+      "dated": "2023-01",
+      "accessed": "2026-12-05",
+      "author": "Julie Garden-Robinson (lead)",
+      "note": "Source has a few visible typos (a 14 tablespoon cup, a misplaced yeast row); only unambiguous rows are used."
+    },
+    "usu-subs": {
+      "url": "https://extension.usu.edu/archive/list-of-ingredient-substitutions-for-cooking-and-baking",
+      "title": "List of Ingredient Substitutions for Cooking and Baking",
+      "publisher": "Utah State University Extension",
+      "kind": "extension",
+      "dated": null,
+      "accessed": "2026-12-05",
+      "note": "Archived page; carries no date."
+    },
+    "nmsu-e131": {
+      "url": "https://pubs.nmsu.edu/_e/E131/",
+      "title": "In a Pinch Ingredient Substitution (Guide E-131)",
+      "publisher": "New Mexico State University Cooperative Extension Service",
+      "kind": "extension",
+      "dated": "2016-05",
+      "accessed": "2026-12-05",
+      "note": "Revised May 2016. Lists a possible error (bread crumbs for flour) that is not used here."
+    },
+    "montana-subs": {
+      "url": "https://montana.edu/extension/buyeatlivebetter/other_nep_resources/fact_sheets/substitutionsandmeasurements",
+      "title": "Substitutions and Measurements",
+      "publisher": "Montana State University Extension, Nutrition Education Program",
+      "kind": "extension",
+      "dated": null,
+      "accessed": "2026-12-05",
+      "note": "Short table; carries no date."
+    },
+    "ncsu-brunswick-eggs": {
+      "url": "https://brunswick.ces.ncsu.edu/news/baking-with-egg-substitutes",
+      "title": "Baking With Egg Substitutes",
+      "publisher": "N.C. Cooperative Extension, Brunswick County Center",
+      "kind": "extension",
+      "dated": "2025-12-03",
+      "accessed": "2026-12-05",
+      "author": "Cheryle Syracuse",
+      "note": "Includes a small-batch cookie test by volunteers."
+    },
+    "kal-egg-guide": {
+      "url": "https://www.kingarthurbaking.com/blog/2021/01/21/guide-for-substituting-eggs-best-egg-replacers",
+      "title": "No eggs? Here's your guide for substituting",
+      "publisher": "King Arthur Baking Company",
+      "kind": "test-kitchen",
+      "dated": "2021-01-21",
+      "accessed": "2026-12-05",
+      "author": "Rossi Anastopoulo"
+    },
+    "kal-nondairy-milk": {
+      "url": "https://www.kingarthurbaking.com/blog/2024/08/12/best-non-dairy-milk-for-baking",
+      "title": "Non-dairy milk for baking: What's the best choice?",
+      "publisher": "King Arthur Baking Company",
+      "kind": "test-kitchen",
+      "dated": "2024-08-12",
+      "accessed": "2026-12-05",
+      "author": "PJ Hamel",
+      "note": "Tested soy, pea protein, almond, oat, coconut and cashew milks."
+    },
+    "kal-gf-guide": {
+      "url": "https://www.kingarthurbaking.com/blog/2024/06/19/gluten-free-baking-guide",
+      "title": "Gluten-free baking: a beginner's guide",
+      "publisher": "King Arthur Baking Company",
+      "kind": "test-kitchen",
+      "dated": "2024-06-19",
+      "accessed": "2026-12-05",
+      "author": "Rossi Anastopoulo",
+      "note": "Brand-specific: names the company's own flour products."
+    },
+    "umaine-4375": {
+      "url": "https://extension.umaine.edu/publications/4375e/",
+      "title": "Gluten-Free Baking (Bulletin #4375)",
+      "publisher": "University of Maine Cooperative Extension",
+      "kind": "extension",
+      "dated": "2013",
+      "accessed": "2026-12-05",
+      "note": "Adapted with permission from Colorado State University Extension (original 4/09). US labelling context."
+    },
+    "bobs-almond-meal": {
+      "url": "https://www.bobsredmill.com/articles/what-is-the-best-almond-meal-substitute",
+      "title": "What Is the Best Almond Meal Substitute?",
+      "publisher": "Bob's Red Mill Natural Foods",
+      "kind": "manufacturer",
+      "dated": "2021-11-06",
+      "accessed": "2026-12-05",
+      "note": "A manufacturer's article; gives no ratios for the seed options."
+    },
+    "powerhungry-sunflower-flour": {
+      "url": "https://www.powerhungry.com/2020/10/diysunflower-seed-flour-easy-versatile/",
+      "title": "DIY sunflower seed flour",
+      "publisher": "Power Hungry (recipe site)",
+      "kind": "recipe-site",
+      "dated": "2020-10-15",
+      "accessed": "2026-12-05",
+      "author": "Camilla",
+      "note": "A single cook's tests, not an institutional source; used for the weight-matching advice and the green-colour cause."
+    },
+    "godairyfree-sunbutter": {
+      "url": "https://www.godairyfree.org/?p=162177",
+      "title": "Sunbutter Sunflower Seed Butter Review & Recipes",
+      "publisher": "Go Dairy Free",
+      "kind": "food-allergy-site",
+      "dated": "2020-07-09",
+      "accessed": "2026-12-05",
+      "author": "Alisa Fleming",
+      "note": "Updated 2025. A product review; gives no ratio."
+    },
+    "kidshealth-nz-infant-botulism": {
+      "url": "https://kidshealth.org.nz/infant-botulism",
+      "title": "Infant Botulism",
+      "publisher": "KidsHealth New Zealand (Paediatric Society of New Zealand)",
+      "kind": "health-authority",
+      "dated": "2025-09-30",
+      "accessed": "2026-12-05",
+      "note": "Date is the last-reviewed date."
+    },
+    "plunket-food-allergies": {
+      "url": "https://www.plunket.org.nz/allergies/food-allergies",
+      "title": "Food allergies",
+      "publisher": "Plunket (Royal New Zealand Plunket Trust)",
+      "kind": "health-authority",
+      "dated": "2026-09-25",
+      "accessed": "2026-12-05",
+      "note": "Date is the last-reviewed date."
+    },
+    "betterhealth-gluten-free": {
+      "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/gluten-free-diet",
+      "title": "Gluten-free diet",
+      "publisher": "Better Health Channel (Victorian Department of Health)",
+      "kind": "health-authority",
+      "dated": "2021-11-22",
+      "accessed": "2026-12-05",
+      "note": "Date is the last-reviewed date. Australian, but wheaten cornflour is sold in both countries."
+    },
+    "edmonds-fielders-cornflour": {
+      "url": "https://edmondscooking.co.nz/products/baking-ingredients/fielder-s-cornflour-300g/",
+      "title": "Fielder's Cornflour (300g)",
+      "publisher": "Edmonds (edmondscooking.co.nz)",
+      "kind": "manufacturer",
+      "dated": null,
+      "accessed": "2026-12-05",
+      "note": "Product page: ingredient is maize cornflour; marketed as gluten free."
+    },
+    "somethingfromhome-cornflour": {
+      "url": "https://www.somethingfromhome.co.nz/blogs/living-in-new-zealand/corn-flour-nz",
+      "title": "Corn Flour NZ: A Complete Guide for 2026",
+      "publisher": "Something From Home (a retailer's blog)",
+      "kind": "retailer-blog",
+      "dated": "2026-06-22",
+      "accessed": "2026-12-05",
+      "note": "Lower-grade source; used only for the NZ naming (cornflour is the refined starch) and the 1:1 starch swaps. The page contradicts itself on American usage."
+    },
+    "anchor-trim-milk": {
+      "url": "https://www.anchordairy.com/nz/en/products/fresh-milk/anchor-trim-milk-2l.html",
+      "title": "Anchor Trim Milk",
+      "publisher": "Anchor Dairy New Zealand (Lactalis Group)",
+      "kind": "manufacturer",
+      "dated": null,
+      "accessed": "2026-12-05",
+      "note": "Product page: 0.1 g fat per 100 mL, against 3.4 g for the same brand's blue milk. One brand's figures."
+    },
+    "nigella-golden-syrup": {
+      "url": "https://www.nigella.com/ask/golden-syrup",
+      "title": "Ask Nigella: Golden Syrup",
+      "publisher": "Nigella.com",
+      "kind": "cook-publisher",
+      "dated": "2012-06-16",
+      "accessed": "2026-12-05",
+      "note": "Unsigned reader Q&A; gives no ratio."
+    },
+    "nigella-self-raising": {
+      "url": "https://www.nigella.com/ask/self-rising-flour-substitution/",
+      "title": "Ask Nigella: Self-rising flour substitution",
+      "publisher": "Nigella.com",
+      "kind": "cook-publisher",
+      "dated": "2011-10-13",
+      "accessed": "2026-12-05",
+      "note": "Unsigned reader Q&A; UK-style self-raising flour (no salt)."
+    },
+    "nigella-caster-sugar": {
+      "url": "https://www.nigella.com/ask/caster-sugar-substitute",
+      "title": "Ask Nigella: Caster sugar substitute",
+      "publisher": "Nigella.com",
+      "kind": "cook-publisher",
+      "dated": "2012-04-19",
+      "accessed": "2026-12-05",
+      "note": "Unsigned reader Q&A; gives no ratio. The page says UK granulated is coarse and US granulated finer; it says nothing about NZ."
+    }
+  },
+  "entries": [
+    {
+      "id": "cornflour-to-plain-flour",
+      "ingredient": "cornflour",
+      "substitute": "plain flour, used as a thickener (about twice the amount)",
+      "ratio": {
+        "for": {
+          "of": "cornflour",
+          "qty": 1,
+          "unit": "tbsp"
+        },
+        "use": [
+          {
+            "item": "plain flour",
+            "qty": 2,
+            "unit": "tbsp"
+          }
+        ],
+        "text": "2 tbsp plain flour for each 1 tbsp cornflour",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "thickener"
+      ],
+      "worksFor": [
+        "sauces, gravies, fruit fillings (as a thickener)"
+      ],
+      "failsFor": [
+        "clear glossy sauces (not described by the sources; do not assume)",
+        "gluten-free dishes"
+      ],
+      "changes": "Needs about double the volume. The sources describe no texture or clarity difference, so none is claimed.",
+      "allergenEffect": {
+        "adds": [
+          "contains-gluten"
+        ],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "breaks",
+        "df": "holds"
+      },
+      "safety": "Plain flour is wheat: a coeliac or wheat-allergic cook must not be offered this. If the original cornflour was wheaten (see the README), the original already carried gluten.",
+      "sources": [
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "2 Tbsp all-purpose flour per 1 Tbsp cornstarch (thickening)."
+        },
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Cornstarch 1 Tbsp = 2 Tbsp all-purpose flour."
+        },
+        {
+          "ref": "unl-basic-subs",
+          "says": "Cornstarch (for thickening) 1 Tbsp = 2 Tbsp flour."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Cornstarch (thickening) 1 Tbsp = 2 Tbsp all-purpose flour."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "1 Tbsp cornstarch for thickening = 2 Tbsp all-purpose flour."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Cornstarch thickening 1 Tbsp = 2 Tbsp all-purpose flour."
+        },
+        {
+          "ref": "montana-subs",
+          "says": "Cornstarch 1 Tablespoon = 2 Tablespoons flour."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Seven sources agree on the ratio. Cornflour in NZ usually means the refined starch the US calls cornstarch (Edmonds' Fielder's is maize; one retail blog says the same)."
+    },
+    {
+      "id": "cornflour-to-arrowroot",
+      "ingredient": "cornflour",
+      "substitute": "arrowroot, used as a thickener (equal amount)",
+      "ratio": {
+        "for": {
+          "of": "cornflour",
+          "qty": 1,
+          "unit": "tbsp"
+        },
+        "use": [
+          {
+            "item": "arrowroot",
+            "qty": 1,
+            "unit": "tbsp"
+          }
+        ],
+        "text": "1 tbsp arrowroot for each 1 tbsp cornflour",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "thickener"
+      ],
+      "worksFor": [
+        "sauces, gravies, fruit fillings (as a thickener)",
+        "gluten-free cooking"
+      ],
+      "failsFor": [
+        "not assessed by the sources"
+      ],
+      "changes": "Equal amount. The sources describe no texture or flavour difference.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Arrowroot is gluten-free as an ingredient; a coeliac cook still needs a packet labelled gluten free (cross-contact).",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Cornstarch 1 Tbsp = 1 Tbsp arrowroot (also listed in reverse)."
+        },
+        {
+          "ref": "umaine-4375",
+          "says": "Names arrowroot as a thickener used like cornstarch in gluten-free baking."
+        },
+        {
+          "ref": "somethingfromhome-cornflour",
+          "says": "Arrowroot 1:1 for cornflour (retail blog, corroborating only)."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Two sources give the ratio and agree."
+    },
+    {
+      "id": "plain-flour-thickener-to-cornflour",
+      "ingredient": "plain flour (as a thickener)",
+      "substitute": "cornflour (half the amount)",
+      "ratio": {
+        "for": {
+          "of": "plain flour",
+          "qty": 1,
+          "unit": "tbsp"
+        },
+        "use": [
+          {
+            "item": "cornflour",
+            "qty": 0.5,
+            "unit": "tbsp"
+          }
+        ],
+        "text": "1/2 tbsp cornflour for each 1 tbsp plain flour (thickening only)",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "thickener"
+      ],
+      "worksFor": [
+        "sauces, gravies (thickening only)"
+      ],
+      "failsFor": [
+        "flour used for structure in baking: this is for thickening only"
+      ],
+      "changes": "Half the amount thickens as much; the sources describe no other change.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-gluten"
+        ],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "check-label",
+        "df": "holds"
+      },
+      "safety": "Removes gluten only if the cornflour is maize: wheaten cornflour is wheat starch (README). Check the pack says maize or gluten free.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Flour (white all-purpose, for thickening) 1 Tbsp = 1/2 Tbsp cornstarch, potato starch, rice starch or arrowroot."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Flour, all-purpose (thickening) 1 Tbsp = 1/2 Tbsp cornstarch, potato starch, rice starch or arrowroot."
+        },
+        {
+          "ref": "edmonds-fielders-cornflour",
+          "says": "Fielder's cornflour is maize cornflour, marketed as gluten free."
+        },
+        {
+          "ref": "betterhealth-gluten-free",
+          "says": "Lists wheaten cornflour as containing gluten and warns some cornflours are not made from corn: check the label."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Two extension sources agree; the gluten caveat is from the Victorian health page and the Edmonds product page."
+    },
+    {
+      "id": "buttermilk-to-milk-and-acid",
+      "ingredient": "buttermilk",
+      "substitute": "milk soured with lemon juice or white vinegar",
+      "ratio": {
+        "for": {
+          "of": "buttermilk",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "lemon juice or white vinegar",
+            "qty": 1,
+            "unit": "tbsp"
+          },
+          {
+            "item": "milk",
+            "qty": 1,
+            "unit": "cup",
+            "topUp": true
+          }
+        ],
+        "text": "1 tbsp lemon juice or vinegar, then milk up to 1 cup; stand before using (5 minutes in most sources)",
+        "status": "sources-disagree"
+      },
+      "alternativeRatios": [
+        {
+          "text": "1 cup milk plus 1 3/4 tsp cream of tartar (no liquid acid)",
+          "sources": [
+            "colostate-ingredient-subs",
+            "ndsu-fn198",
+            "usu-subs",
+            "nmsu-e131"
+          ]
+        }
+      ],
+      "role": [
+        "acid",
+        "tenderiser",
+        "moisture"
+      ],
+      "worksFor": [
+        "pancakes, scones, muffins and other baking that uses the acid to activate baking soda"
+      ],
+      "failsFor": [
+        "not assessed by the sources"
+      ],
+      "changes": "The sources describe the result as an acceptable stand-in and give no flavour or thickness comparison.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "breaks",
+        "gf": "holds",
+        "df": "breaks"
+      },
+      "safety": "Still contains milk: not a dairy-free swap.",
+      "sources": [
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "1 Tbsp lemon juice or vinegar plus regular milk to make 1 cup, rest 5 minutes."
+        },
+        {
+          "ref": "unl-basic-subs",
+          "says": "1 Tbsp lemon juice or vinegar plus regular milk to make 1 cup, stand 5 minutes."
+        },
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "1 cup minus 1 Tbsp sweet milk plus 1 Tbsp vinegar or lemon juice, stand 5 minutes; or 1 cup milk plus 1 1/4 to 1 3/4 tsp cream of tartar."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "1 cup minus 1 Tbsp sweet milk plus 1 Tbsp lemon juice or vinegar, stand 5-10 minutes; or 1 cup milk plus 1 3/4 tsp cream of tartar."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Same, stand 5-10 minutes."
+        },
+        {
+          "ref": "montana-subs",
+          "says": "1 Tablespoon vinegar or lemon juice plus milk to make 1 cup, stand 10-15 minutes."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Quantity agrees everywhere. The standing time disagrees: 5 minutes (Illinois, Nebraska, Colorado), 5-10 (NDSU, NMSU), 10-15 (Montana)."
+    },
+    {
+      "id": "buttermilk-to-plain-yoghurt",
+      "ingredient": "buttermilk",
+      "substitute": "plain unsweetened yoghurt (equal amount)",
+      "ratio": {
+        "for": {
+          "of": "buttermilk",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "plain yoghurt",
+            "qty": 1,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 cup plain yoghurt for each 1 cup buttermilk",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "acid",
+        "tenderiser",
+        "moisture"
+      ],
+      "worksFor": [
+        "baking that uses the acid to activate baking soda"
+      ],
+      "failsFor": [
+        "not assessed by the sources"
+      ],
+      "changes": "Equal amount; the sources describe no difference in result.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "breaks",
+        "gf": "holds",
+        "df": "breaks"
+      },
+      "safety": "Contains milk. Use unflavoured yoghurt.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Buttermilk or sour milk 1 cup = 1 cup plain yogurt."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Buttermilk 1 cup = 1 cup plain yogurt."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "Buttermilk or sour milk 1 cup = 1 cup plain yogurt."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Buttermilk 1 cup = 1 cup plain yogurt."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Four sources agree."
+    },
+    {
+      "id": "buttermilk-to-soured-plant-milk",
+      "ingredient": "buttermilk",
+      "substitute": "unsweetened soy milk (or other plant milk) soured with lemon juice or white vinegar",
+      "ratio": {
+        "for": {
+          "of": "buttermilk",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "soy milk",
+            "qty": 1,
+            "unit": "cup"
+          },
+          {
+            "item": "lemon juice or white vinegar",
+            "qty": 1,
+            "unit": "tbsp"
+          }
+        ],
+        "text": "1 cup plant milk plus 1 tbsp lemon juice or vinegar; rest about 15 minutes",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "acid",
+        "tenderiser",
+        "moisture"
+      ],
+      "worksFor": [
+        "baking where buttermilk is the acid"
+      ],
+      "failsFor": [
+        "recipes that rely on the thickness of real buttermilk (not assessed)"
+      ],
+      "changes": "Soured plant milk does not thicken as much as soured dairy milk, but the test kitchen reports the baking result is the same.",
+      "allergenEffect": {
+        "adds": [
+          "contains-soy"
+        ],
+        "addsByVariant": {
+          "almond or cashew milk": [
+            "contains-nuts"
+          ],
+          "pea milk": [],
+          "oat milk": []
+        },
+        "removes": [
+          "contains-dairy"
+        ],
+        "checkLabel": [
+          "oat milk: contains-gluten unless the pack says gluten free"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Allergen depends on the milk: soy adds contains-soy; almond or cashew milk is a tree nut (Plunket lists almonds and cashews as tree nuts); oat milk needs a label check for gluten.",
+      "sources": [
+        {
+          "ref": "kal-nondairy-milk",
+          "says": "Soured plant milk: 1 tbsp lemon juice or white vinegar per 1 cup non-dairy milk, rest about 15 minutes; thickens less but bakes the same."
+        },
+        {
+          "ref": "plunket-food-allergies",
+          "says": "Lists tree nuts (such as almonds and cashews) and soy among the common food allergies, and says NZ labels must declare them."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "One test kitchen. Soy was its best performer; the ratio is the same 1 tbsp per cup as dairy buttermilk."
+    },
+    {
+      "id": "egg-to-flax",
+      "ingredient": "egg (1 large)",
+      "substitute": "ground flaxseed mixed with water",
+      "ratio": {
+        "for": {
+          "of": "egg",
+          "qty": 1,
+          "unit": "egg"
+        },
+        "use": [
+          {
+            "item": "ground flaxseed",
+            "qty": 1,
+            "unit": "tbsp"
+          },
+          {
+            "item": "water",
+            "qty": 3,
+            "unit": "tbsp"
+          }
+        ],
+        "text": "1 tbsp ground flaxseed plus 3 tbsp water, rest 5-10 minutes, per egg",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "binder",
+        "leavener (weak)",
+        "moisture"
+      ],
+      "worksFor": [
+        "cookies",
+        "quick breads",
+        "brownies and bars",
+        "muffins",
+        "pancakes"
+      ],
+      "failsFor": [
+        "light fluffy cakes",
+        "enriched doughs such as brioche",
+        "sponge, chiffon and angel food cakes",
+        "egg-heavy dishes (custards, quiches, souffles)",
+        "recipes calling for more than 3 eggs"
+      ],
+      "changes": "Denser result (NC State). Adds body and binding but no aeration (King Arthur).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-egg"
+        ],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Not suitable where the egg is cooked only lightly or eaten raw (mousse, uncooked batter): the sources test baking only.",
+      "sources": [
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "1 Tbsp flax or chia seed plus 3 Tbsp water, rest 5 minutes: binding and leavening."
+        },
+        {
+          "ref": "ncsu-brunswick-eggs",
+          "says": "1 Tbsp flaxseed plus 3 Tbsp hot water, set 5 minutes: binder and leavening; denser; flaxseed and applesauce gave the best cookies in the tests; substitutes generally fail above 3 eggs."
+        },
+        {
+          "ref": "kal-egg-guide",
+          "says": "1 tbsp flax meal plus 3 tbsp water, rest 5-10 minutes: body and binding, no aeration; good for cookies, quick breads, brownies, muffins; poor for light cakes and brioche."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Which egg substitute is right depends on what the egg is doing: the sources say to choose by role. The sources disagree on whether flax leavens: Illinois and NC State say it does; King Arthur says it adds no aeration."
+    },
+    {
+      "id": "egg-to-chia",
+      "ingredient": "egg (1 large)",
+      "substitute": "chia seeds mixed with water",
+      "ratio": {
+        "for": {
+          "of": "egg",
+          "qty": 1,
+          "unit": "egg"
+        },
+        "use": [
+          {
+            "item": "chia seeds",
+            "qty": 1,
+            "unit": "tbsp"
+          },
+          {
+            "item": "water",
+            "qty": 3,
+            "unit": "tbsp"
+          }
+        ],
+        "text": "1 tbsp chia seeds plus 3 tbsp water, rest until thick, per egg",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "binder",
+        "leavener (weak)",
+        "moisture"
+      ],
+      "worksFor": [
+        "cookies",
+        "quick breads",
+        "brownies and bars",
+        "muffins",
+        "pancakes"
+      ],
+      "failsFor": [
+        "light fluffy cakes",
+        "egg-heavy dishes",
+        "recipes calling for more than 3 eggs"
+      ],
+      "changes": "Adds texture and a slight crunch; denser result (NC State).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-egg"
+        ],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Baking use only, as for flax.",
+      "sources": [
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "1 Tbsp flax or chia seed plus 3 Tbsp water, rest 5 minutes."
+        },
+        {
+          "ref": "ncsu-brunswick-eggs",
+          "says": "1 Tbsp chia plus 3 Tbsp hot water, set until thick: adds texture and slight crunch; denser."
+        },
+        {
+          "ref": "kal-egg-guide",
+          "says": "Flax or chia egg: 1 tbsp flax meal or whole chia plus 3 tbsp water, rest 5-10 minutes."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Which egg substitute is right depends on what the egg is doing: the sources say to choose by role."
+    },
+    {
+      "id": "egg-to-aquafaba",
+      "ingredient": "egg (1 large)",
+      "substitute": "aquafaba (the liquid from canned or cooked chickpeas)",
+      "ratio": {
+        "for": {
+          "of": "egg",
+          "qty": 1,
+          "unit": "egg"
+        },
+        "use": [
+          {
+            "item": "aquafaba",
+            "qty": 3,
+            "unit": "tbsp"
+          }
+        ],
+        "text": "3 tbsp aquafaba per egg, whipped to a foam first (NC State); King Arthur gives 1/4 cup",
+        "status": "sources-disagree"
+      },
+      "alternativeRatios": [
+        {
+          "text": "1/4 cup (57 g) aquafaba per egg",
+          "sources": [
+            "kal-egg-guide"
+          ]
+        }
+      ],
+      "role": [
+        "aeration",
+        "binder (weak)"
+      ],
+      "worksFor": [
+        "meringue",
+        "brioche and breads",
+        "brownies",
+        "single-layer or snacking cakes"
+      ],
+      "failsFor": [
+        "recipes needing structure from the egg",
+        "egg-heavy dishes"
+      ],
+      "changes": "Whips like egg white and adds no flavour or colour, but little structure. In cookies it spread more and was crunchier (NC State).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-egg"
+        ],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Chickpea is a legume (not a repo allergen tag); a person allergic to chickpeas must avoid it. A note for a future build: say so.",
+      "sources": [
+        {
+          "ref": "ncsu-brunswick-eggs",
+          "says": "3 Tbsp aquafaba per egg, whipped to a foam; in cookies it spread more and was crunchier."
+        },
+        {
+          "ref": "kal-egg-guide",
+          "says": "1/4 cup (57 g) aquafaba per egg: whips like egg whites, little structure, batter may smell beany but it fades in baking."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The amount disagrees: 3 tbsp (NC State) against 1/4 cup, about 4 tbsp (King Arthur). Both are recorded."
+    },
+    {
+      "id": "egg-to-banana",
+      "ingredient": "egg (1 large)",
+      "substitute": "mashed ripe banana",
+      "ratio": {
+        "for": {
+          "of": "egg",
+          "qty": 1,
+          "unit": "egg"
+        },
+        "use": [
+          {
+            "item": "mashed ripe banana",
+            "qty": 0.25,
+            "unit": "cup"
+          }
+        ],
+        "text": "1/4 cup mashed ripe banana per egg",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "moisture",
+        "binder (weak)"
+      ],
+      "worksFor": [
+        "quick breads",
+        "hearty muffins",
+        "snacking cakes",
+        "pancakes"
+      ],
+      "failsFor": [
+        "light cakes",
+        "cookies (they go cakey)",
+        "any dish where banana flavour would clash"
+      ],
+      "changes": "Adds a clear banana flavour; denser, can turn gummy in large amounts.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-egg"
+        ],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Baking use only.",
+      "sources": [
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "1/4 cup mashed banana per egg for moisture."
+        },
+        {
+          "ref": "ncsu-brunswick-eggs",
+          "says": "1/4 cup mashed ripe banana per egg: binder and moisture; clear banana flavour."
+        },
+        {
+          "ref": "kal-egg-guide",
+          "says": "1/4 cup (57 g) banana or pumpkin: moisture and some binding; cookies go cakey, cakes and muffins denser; large amounts gummy."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Which egg substitute is right depends on what the egg is doing: the sources say to choose by role."
+    },
+    {
+      "id": "egg-to-applesauce",
+      "ingredient": "egg (1 large)",
+      "substitute": "unsweetened applesauce (or other fruit puree)",
+      "ratio": {
+        "for": {
+          "of": "egg",
+          "qty": 1,
+          "unit": "egg"
+        },
+        "use": [
+          {
+            "item": "unsweetened applesauce",
+            "qty": 0.25,
+            "unit": "cup"
+          }
+        ],
+        "text": "1/4 cup unsweetened applesauce per egg",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "moisture",
+        "binder (weak)"
+      ],
+      "worksFor": [
+        "quick breads",
+        "hearty muffins",
+        "snacking cakes",
+        "cookies (tested)"
+      ],
+      "failsFor": [
+        "light cakes",
+        "egg-heavy dishes"
+      ],
+      "changes": "Sweeter, chewier, denser result with a slight fruit flavour (NC State).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-egg"
+        ],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Baking use only.",
+      "sources": [
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "1/4 cup applesauce per egg for moisture."
+        },
+        {
+          "ref": "ncsu-brunswick-eggs",
+          "says": "1/4 cup unsweetened applesauce or fruit puree per egg: binder and moisture; sweeter, chewier, denser; gave the best cookies with flax."
+        },
+        {
+          "ref": "kal-egg-guide",
+          "says": "64 g applesauce per egg: moisture and some binding; denser."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Which egg substitute is right depends on what the egg is doing: the sources say to choose by role."
+    },
+    {
+      "id": "egg-to-yoghurt",
+      "ingredient": "egg (1 large)",
+      "substitute": "plain yoghurt",
+      "ratio": {
+        "for": {
+          "of": "egg",
+          "qty": 1,
+          "unit": "egg"
+        },
+        "use": [
+          {
+            "item": "plain yoghurt",
+            "qty": 0.25,
+            "unit": "cup"
+          }
+        ],
+        "text": "1/4 cup plain yoghurt per egg (NC State allows 1/4 to 1/2 cup)",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "moisture",
+        "tenderiser"
+      ],
+      "worksFor": [
+        "quick breads",
+        "hearty muffins",
+        "snacking cakes",
+        "pancakes"
+      ],
+      "failsFor": [
+        "light cakes",
+        "egg-heavy dishes"
+      ],
+      "changes": "Adds moisture and tenderness; large amounts weigh the bake down and make it gummy.",
+      "allergenEffect": {
+        "adds": [
+          "contains-dairy"
+        ],
+        "addsByVariant": {},
+        "removes": [
+          "contains-egg"
+        ],
+        "checkLabel": [
+          "a plant yoghurt would be dairy-free; check its own label"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "breaks",
+        "gf": "holds",
+        "df": "breaks"
+      },
+      "safety": "Adds milk: trading an egg allergy for a dairy one.",
+      "sources": [
+        {
+          "ref": "ncsu-brunswick-eggs",
+          "says": "1/4 to 1/2 cup plain or Greek dairy or non-dairy yoghurt per egg: binder and moisture."
+        },
+        {
+          "ref": "kal-egg-guide",
+          "says": "1/4 cup (57 g) plain Greek yoghurt: moisture and tenderness; not vegan."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "NC State gives a range (1/4 to 1/2 cup); King Arthur gives 1/4 cup."
+    },
+    {
+      "id": "egg-to-silken-tofu",
+      "ingredient": "egg (1 large)",
+      "substitute": "silken tofu, blended smooth",
+      "ratio": {
+        "for": {
+          "of": "egg",
+          "qty": 1,
+          "unit": "egg"
+        },
+        "use": [
+          {
+            "item": "silken tofu, blended smooth",
+            "qty": 0.25,
+            "unit": "cup"
+          }
+        ],
+        "text": "1/4 cup blended silken tofu per egg",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "moisture"
+      ],
+      "worksFor": [
+        "quick breads",
+        "hearty muffins",
+        "snacking cakes",
+        "pound cakes"
+      ],
+      "failsFor": [
+        "light cakes",
+        "recipes that need lift"
+      ],
+      "changes": "Adds moisture only (no leavening); can make baked goods dense. Needs a blender.",
+      "allergenEffect": {
+        "adds": [
+          "contains-soy"
+        ],
+        "addsByVariant": {},
+        "removes": [
+          "contains-egg"
+        ],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Adds soy.",
+      "sources": [
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "1/4 cup silken tofu per egg for moisture."
+        },
+        {
+          "ref": "kal-egg-guide",
+          "says": "1/4 cup (57 g) silken tofu blended until smooth: moisture; can make bakes dense; use shelf-stable silken tofu."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Which egg substitute is right depends on what the egg is doing: the sources say to choose by role."
+    },
+    {
+      "id": "egg-to-baking-powder-oil-water",
+      "ingredient": "egg (1 large)",
+      "substitute": "baking powder, oil and water (leavening only)",
+      "ratio": {
+        "for": {
+          "of": "egg",
+          "qty": 1,
+          "unit": "egg"
+        },
+        "use": [
+          {
+            "item": "vegetable oil",
+            "qty": 1.5,
+            "unit": "tbsp"
+          },
+          {
+            "item": "water",
+            "qty": 1.5,
+            "unit": "tbsp"
+          },
+          {
+            "item": "baking powder",
+            "qty": 1,
+            "unit": "tsp"
+          }
+        ],
+        "text": "1 1/2 tbsp oil, 1 1/2 tbsp water and 1 tsp baking powder per egg",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "leavener"
+      ],
+      "worksFor": [
+        "pancakes",
+        "quick breads",
+        "cakes where the egg only lifts"
+      ],
+      "failsFor": [
+        "any recipe where the egg binds (this does not bind)"
+      ],
+      "changes": "Lifts but does not bind (NC State).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-egg"
+        ],
+        "checkLabel": [
+          "peanut or sesame oil would add contains-peanuts or contains-sesame"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Baking use only.",
+      "sources": [
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "1 1/2 Tbsp water plus 1 1/2 Tbsp oil plus 1 tsp baking powder, for leavening."
+        },
+        {
+          "ref": "ncsu-brunswick-eggs",
+          "says": "1 1/2 Tbsp vegetable oil, 1 1/2 Tbsp water, 1 tsp baking powder: leavening only, does not bind."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Which egg substitute is right depends on what the egg is doing: the sources say to choose by role."
+    },
+    {
+      "id": "egg-to-baking-powder-vinegar",
+      "ingredient": "egg (1 large)",
+      "substitute": "baking powder, vinegar and a little liquid (baking only)",
+      "ratio": {
+        "for": {
+          "of": "egg",
+          "qty": 1,
+          "unit": "egg"
+        },
+        "use": [
+          {
+            "item": "baking powder",
+            "qty": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "item": "vinegar",
+            "qty": 1,
+            "unit": "tbsp"
+          },
+          {
+            "item": "liquid called for in the recipe",
+            "qty": 1,
+            "unit": "tbsp"
+          }
+        ],
+        "text": "1/2 tsp baking powder, 1 tbsp vinegar and 1 tbsp liquid per egg",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "leavener"
+      ],
+      "worksFor": [
+        "baking where the egg only lifts"
+      ],
+      "failsFor": [
+        "any recipe where the egg binds; non-baking uses"
+      ],
+      "changes": "The sources say for baking use only and describe nothing else.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-egg"
+        ],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Baking use only.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Egg: 1/2 tsp baking powder plus 1 Tbsp vinegar plus 1 Tbsp liquid (in baking)."
+        },
+        {
+          "ref": "unl-basic-subs",
+          "says": "Egg: 1/2 tsp baking powder plus 1 Tbsp vinegar plus 1 Tbsp liquid (for baking use only)."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Two extension sources; no test-kitchen evidence."
+    },
+    {
+      "id": "egg-to-nut-butter",
+      "ingredient": "egg (1 large)",
+      "substitute": "peanut or other nut butter (binding in baking)",
+      "ratio": {
+        "for": {
+          "of": "egg",
+          "qty": 1,
+          "unit": "egg"
+        },
+        "use": [
+          {
+            "item": "nut butter",
+            "qty": 3,
+            "unit": "tbsp"
+          }
+        ],
+        "text": "3 tbsp nut butter per egg",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "binder",
+        "moisture"
+      ],
+      "worksFor": [
+        "cakes",
+        "cupcakes",
+        "muffins",
+        "brownies"
+      ],
+      "failsFor": [
+        "nut-allergy households",
+        "dishes where a nut flavour would clash"
+      ],
+      "changes": "Slight nut flavour.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {
+          "peanut butter": [
+            "contains-peanuts"
+          ],
+          "almond, cashew or other tree-nut butter": [
+            "contains-nuts"
+          ]
+        },
+        "removes": [
+          "contains-egg"
+        ],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Allergy risk, as this trades an egg allergy for a peanut or tree-nut one. NC State flags the allergy concern. Never offer to a profile that avoids nuts or peanuts.",
+      "sources": [
+        {
+          "ref": "ncsu-brunswick-eggs",
+          "says": "3 tablespoons peanut or other nut butter per egg: binder and moisture; slight nut flavour; the page flags allergy concerns."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Single source; included because a build must be able to refuse it for nut profiles."
+    },
+    {
+      "id": "milk-full-cream-to-trim",
+      "ingredient": "full cream milk",
+      "substitute": "trim milk (equal amount)",
+      "ratio": {
+        "for": {
+          "of": "full cream milk",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "trim (skim) milk",
+            "qty": 1,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 cup trim milk per 1 cup full cream milk",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "liquid",
+        "fat",
+        "richness"
+      ],
+      "worksFor": [
+        "baking",
+        "batters",
+        "sauces"
+      ],
+      "failsFor": [
+        "custards and cream-based dishes (less rich; not assessed)"
+      ],
+      "changes": "Much less fat: one NZ brand lists 0.1 g fat per 100 mL for trim against 3.4 g for its blue (standard) milk, so the result is less rich. The extension sources list skim or 2% milk as an equal-amount swap for whole milk and describe no other change.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "breaks",
+        "gf": "holds",
+        "df": "breaks"
+      },
+      "safety": "Still milk. The reverse (trim to full cream) is the same equal-amount swap, inferred and not stated by the sources.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Milk, whole 1 cup = 1 cup skim, 2%, or reconstituted dry milk."
+        },
+        {
+          "ref": "anchor-trim-milk",
+          "says": "Anchor Trim: 0.1 g fat per 100 mL; the same brand's blue milk is 3.4 g per 100 mL."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The user's own example. Only one source states the equal swap; NZ cap-colour fat levels vary by brand, so the fat figure is one brand's."
+    },
+    {
+      "id": "milk-to-evaporated-and-water",
+      "ingredient": "milk (1 cup)",
+      "substitute": "evaporated milk diluted with water",
+      "ratio": {
+        "for": {
+          "of": "milk",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "evaporated milk",
+            "qty": 0.5,
+            "unit": "cup"
+          },
+          {
+            "item": "water",
+            "qty": 0.5,
+            "unit": "cup"
+          }
+        ],
+        "text": "1/2 cup evaporated milk plus 1/2 cup water per 1 cup milk",
+        "status": "sources-disagree"
+      },
+      "alternativeRatios": [
+        {
+          "text": "3/4 cup evaporated milk plus 3/4 cup water (NMSU; yields more than 1 cup)",
+          "sources": [
+            "nmsu-e131"
+          ]
+        }
+      ],
+      "role": [
+        "liquid",
+        "fat"
+      ],
+      "worksFor": [
+        "baking",
+        "sauces"
+      ],
+      "failsFor": [
+        "not assessed"
+      ],
+      "changes": "No difference described.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "breaks",
+        "gf": "holds",
+        "df": "breaks"
+      },
+      "safety": "Still milk.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Milk, whole 1 cup = 1/2 cup evaporated milk plus 1/2 cup water."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Whole milk 1 cup = 1/2 cup evaporated milk plus 1/2 cup water."
+        },
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "Milk 1 cup = 1/2 cup water plus 1/2 cup evaporated milk."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Whole milk 1 cup = 3/4 cup evaporated milk plus 3/4 cup water."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "NMSU gives 3/4 cup plus 3/4 cup (which makes 1 1/2 cups); the others give 1/2 plus 1/2. NMSU's figure is likely for a different yield and is not used as the primary."
+    },
+    {
+      "id": "milk-to-plant-milk",
+      "ingredient": "cow's milk",
+      "substitute": "unsweetened plant milk (soy is the closest match)",
+      "ratio": {
+        "for": {
+          "of": "cow's milk",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "unsweetened soy milk",
+            "qty": 1,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 cup plant milk per 1 cup cow's milk in most baking",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "liquid",
+        "fat",
+        "protein"
+      ],
+      "worksFor": [
+        "muffins",
+        "popovers",
+        "cakes",
+        "cookies",
+        "yeast breads"
+      ],
+      "failsFor": [
+        "egg- or starch-thickened custards and cream fillings (only soy or oat set; others need extra flour or starch or longer cooking)"
+      ],
+      "changes": "King Arthur's tests: no meaningful difference in muffins, popovers, cakes or cookies. Soy was closest in bread and custard; oat held shape; almond never thickened in custard; coconut set then collapsed.",
+      "allergenEffect": {
+        "adds": [
+          "contains-soy"
+        ],
+        "addsByVariant": {
+          "almond or cashew milk": [
+            "contains-nuts"
+          ],
+          "oat milk": [],
+          "rice milk": [],
+          "coconut milk": []
+        },
+        "removes": [
+          "contains-dairy"
+        ],
+        "checkLabel": [
+          "oat milk: contains-gluten unless the pack says gluten free",
+          "coconut milk: not in the repo's allergen vocabulary"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Allergen depends on the milk: soy adds contains-soy, almond and cashew are tree nuts, oat needs a gluten check. Choose unsweetened for savoury dishes (sweetness was not assessed by the source).",
+      "sources": [
+        {
+          "ref": "kal-nondairy-milk",
+          "says": "Substitute plant milk 1:1 in most baking; results by milk type; custards need soy or oat, or doubled flour or cornflour."
+        },
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Milk, whole 1 cup = 1 cup soy or almond milk."
+        },
+        {
+          "ref": "plunket-food-allergies",
+          "says": "Lists tree nuts (such as almonds and cashews) and soy among the common allergens."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Test-kitchen evidence for the ratio. Per-milk results in 'changes' are King Arthur's, one kitchen."
+    },
+    {
+      "id": "cream-to-milk-and-butter",
+      "ingredient": "cream (heavy or pouring)",
+      "substitute": "milk and melted butter (cooking and baking only; will not whip)",
+      "ratio": {
+        "for": {
+          "of": "cream",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "milk",
+            "qty": 0.75,
+            "unit": "cup"
+          },
+          {
+            "item": "butter",
+            "qty": 0.333,
+            "unit": "cup"
+          }
+        ],
+        "text": "3/4 cup milk plus 1/3 cup butter per 1 cup cream",
+        "status": "stated",
+        "approx": true
+      },
+      "alternativeRatios": [],
+      "role": [
+        "fat",
+        "richness",
+        "liquid"
+      ],
+      "worksFor": [
+        "baking",
+        "cooked sauces"
+      ],
+      "failsFor": [
+        "whipped cream",
+        "dishes served cold or uncooked"
+      ],
+      "changes": "Will not whip (Colorado, Illinois).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "breaks",
+        "gf": "holds",
+        "df": "breaks"
+      },
+      "safety": "Still dairy. 1/3 cup is a standard fraction, recorded as 0.333.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Cream, heavy: 1/3 cup butter plus 3/4 cup milk (baking only; will not whip)."
+        },
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "Heavy whipping cream: 1/3 cup butter plus 3/4 cup milk for baking only; will not whip."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Heavy cream: 3/4 cup milk plus 1/3 cup butter (cooking and baking)."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Heavy cream: 3/4 cup milk plus 1/3 cup butter or margarine (cooking and baking)."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "Heavy cream: 3/4 cup milk and 1/3 cup butter or margarine."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Five sources agree. They describe US heavy cream (36-40% fat); NZ cream grades were not checked."
+    },
+    {
+      "id": "cream-to-coconut-cream",
+      "ingredient": "cream (heavy)",
+      "substitute": "full-fat canned coconut milk or unsweetened coconut cream",
+      "ratio": {
+        "for": {
+          "of": "cream",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "full-fat coconut milk or unsweetened coconut cream",
+            "qty": 1,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 cup per 1 cup cream",
+        "status": "stated",
+        "approx": true
+      },
+      "alternativeRatios": [],
+      "role": [
+        "fat",
+        "richness",
+        "liquid"
+      ],
+      "worksFor": [
+        "dairy-free sauces and desserts"
+      ],
+      "failsFor": [
+        "'lite' coconut milk (too thin)",
+        "dishes where coconut flavour would clash"
+      ],
+      "changes": "Coconut flavour (inferred; the source says only to use full-fat, not lite).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-dairy"
+        ],
+        "checkLabel": [
+          "whether coconut counts for a tree-nut allergy is not assessed here"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Coconut is not in the repo's allergen vocabulary and no fetched source says how it relates to tree-nut allergy; owner decision before a build tags it.",
+      "sources": [
+        {
+          "ref": "kal-nondairy-milk",
+          "says": "For heavy cream, use full-fat (not lite) canned coconut milk or unsweetened coconut cream."
+        }
+      ],
+      "confidence": "low",
+      "notes": "One line in one source; no amount stated, so equal amount is assumed ('approx')."
+    },
+    {
+      "id": "light-cream-to-evaporated-milk",
+      "ingredient": "light cream or half-and-half",
+      "substitute": "undiluted evaporated milk (equal amount)",
+      "ratio": {
+        "for": {
+          "of": "light cream",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "undiluted evaporated milk",
+            "qty": 1,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 cup evaporated milk per 1 cup",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "fat",
+        "liquid"
+      ],
+      "worksFor": [
+        "sauces",
+        "baking"
+      ],
+      "failsFor": [
+        "whipping"
+      ],
+      "changes": "Not described.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "breaks",
+        "gf": "holds",
+        "df": "breaks"
+      },
+      "safety": "Still dairy.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Cream, half & half (10-12% fat): 1 cup evaporated milk, undiluted."
+        },
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "Half and half: 1 cup undiluted evaporated milk."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Half-and-half, and light cream: 1 cup evaporated milk."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "Half and half: 1 cup evaporated milk, undiluted."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Half-and-half, and light cream: 1 cup evaporated milk, undiluted."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "US cream grades. Which NZ cream product matches 'light' was not checked."
+    },
+    {
+      "id": "sour-cream-to-yoghurt",
+      "ingredient": "sour cream",
+      "substitute": "plain unsweetened yoghurt (equal amount)",
+      "ratio": {
+        "for": {
+          "of": "sour cream",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "plain yoghurt",
+            "qty": 1,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 cup plain yoghurt per 1 cup sour cream",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "moisture",
+        "acid",
+        "richness"
+      ],
+      "worksFor": [
+        "baking",
+        "dips",
+        "cold sauces"
+      ],
+      "failsFor": [
+        "hot sauces (it can separate; see notes)"
+      ],
+      "changes": "NDSU: in cooking, add 1 tbsp cornflour per cup of yoghurt to stop it separating.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "breaks",
+        "gf": "holds",
+        "df": "breaks"
+      },
+      "safety": "Still dairy.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Sour cream 1 cup = 1 cup yogurt."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Sour cream 1 cup = 1 cup plain yogurt (in cooking, add 1 Tbsp cornstarch per cup to prevent separating)."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "Sour cream 1 cup = 1 cup plain yogurt."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Sour cream 1 cup = 1 cup plain yogurt."
+        },
+        {
+          "ref": "montana-subs",
+          "says": "Sour cream 1 cup = 1 cup plain yogurt."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Five sources agree."
+    },
+    {
+      "id": "butter-to-margarine",
+      "ingredient": "butter",
+      "substitute": "margarine (equal amount)",
+      "ratio": {
+        "for": {
+          "of": "butter",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "margarine",
+            "qty": 1,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 cup margarine per 1 cup butter",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "fat"
+      ],
+      "worksFor": [
+        "baking",
+        "cooking"
+      ],
+      "failsFor": [
+        "not assessed"
+      ],
+      "changes": "No difference described.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-dairy"
+        ],
+        "checkLabel": [
+          "contains-dairy (some margarines contain milk)"
+        ]
+      },
+      "dietEffect": {
+        "v": "check-label",
+        "vg": "check-label",
+        "gf": "holds",
+        "df": "check-label"
+      },
+      "safety": "Margarines differ: some contain milk. Offer a dairy-free claim only for a product labelled dairy free.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Butter 1 cup = 1 cup margarine."
+        },
+        {
+          "ref": "unl-basic-subs",
+          "says": "Butter 1 cup = 1 cup regular margarine; or vegetable shortening for baking."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Butter 1 cup = 1 cup margarine."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Butter 1 cup = 1 cup margarine."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "Butter 1 cup = 1 cup margarine."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Five sources agree on the ratio. The milk-in-margarine caution is the compiler's label advice, not from these pages."
+    },
+    {
+      "id": "butter-to-oil",
+      "ingredient": "butter",
+      "substitute": "vegetable oil plus a pinch of salt (slightly less than butter)",
+      "ratio": {
+        "for": {
+          "of": "butter",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "vegetable oil",
+            "qty": 0.875,
+            "unit": "cup"
+          },
+          {
+            "item": "salt",
+            "qty": 0.5,
+            "unit": "tsp"
+          }
+        ],
+        "text": "7/8 cup oil plus 1/2 tsp salt per 1 cup butter",
+        "status": "sources-disagree",
+        "approx": true
+      },
+      "alternativeRatios": [
+        {
+          "text": "equal amount of oil, only where the recipe calls for melted butter",
+          "sources": [
+            "unl-basic-subs"
+          ]
+        }
+      ],
+      "role": [
+        "fat"
+      ],
+      "worksFor": [
+        "melted-butter recipes",
+        "sauteing",
+        "some cakes and muffins"
+      ],
+      "failsFor": [
+        "recipes that cream butter with sugar",
+        "pastry and biscuits (not assessed)"
+      ],
+      "changes": "Unsalted butter is assumed; Nebraska limits oil to recipes that call for melted butter.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-dairy"
+        ],
+        "checkLabel": [
+          "peanut or sesame oil would add contains-peanuts or contains-sesame"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Removes milk. Skip the added salt if the original was salted butter (inferred).",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Butter 1 cup = 7/8 cup oil plus 1/2 tsp salt."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Butter 1 cup = 7/8 cup oil plus 1/2 tsp salt; or 7/8 cup oil."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "Butter 1 cup = 7/8 cup oil."
+        },
+        {
+          "ref": "unl-basic-subs",
+          "says": "For melted butter, an equal amount of oil can replace a similar portion, if the recipe specifies melted butter."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Disagreement: 7/8 cup oil plus salt (Colorado, NDSU) against an equal amount, but only where butter is melted (Nebraska)."
+    },
+    {
+      "id": "caster-to-granulated",
+      "ingredient": "caster sugar",
+      "substitute": "granulated (white) sugar, ideally pulsed finer",
+      "ratio": {
+        "for": null,
+        "use": [],
+        "text": "no ratio in the source; equal amount is not stated. Pulse granulated sugar briefly to make it finer, without making powder",
+        "status": "none"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "sweetener",
+        "structure"
+      ],
+      "worksFor": [
+        "biscuits, cakes and sauces where the sugar dissolves well"
+      ],
+      "failsFor": [
+        "meringues (grit, undissolved sugar)"
+      ],
+      "changes": "Coarser grains can leave the result grainy; Nigella recommends caster or superfine for meringues and warns that over-grinding makes powder.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "None.",
+      "sources": [
+        {
+          "ref": "nigella-caster-sugar",
+          "says": "UK granulated is coarse and not suitable for baking; US granulated is finer and can work if creamed well; recommends caster for meringues; grinding granulated easily makes powder."
+        }
+      ],
+      "confidence": "low",
+      "notes": "No source gives a ratio, so none is stated as measured. Which grade NZ 'white sugar' is was not checked."
+    },
+    {
+      "id": "brown-sugar-to-white-and-molasses",
+      "ingredient": "brown sugar",
+      "substitute": "white sugar plus molasses",
+      "ratio": {
+        "for": {
+          "of": "brown sugar",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "granulated sugar",
+            "qty": 1,
+            "unit": "cup"
+          },
+          {
+            "item": "molasses",
+            "qty": 0.25,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 cup sugar plus 1/4 cup molasses per 1 cup brown sugar",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "sweetener",
+        "moisture",
+        "flavour"
+      ],
+      "worksFor": [
+        "baking",
+        "sauces"
+      ],
+      "failsFor": [
+        "not assessed"
+      ],
+      "changes": "Matches brown sugar's character better than plain white sugar (inferred: molasses is what colours brown sugar).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "None.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Brown sugar 1 cup = 1 cup granulated sugar plus 1/4 cup unsulphured molasses."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Brown sugar 1 cup = 1 cup granulated sugar plus 1/4 cup molasses."
+        },
+        {
+          "ref": "montana-subs",
+          "says": "Brown sugar 1/2 cup = 1/2 cup white sugar plus 2 Tbsp molasses (the same proportion)."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Three sources agree on the proportion."
+    },
+    {
+      "id": "brown-sugar-to-white",
+      "ingredient": "brown sugar",
+      "substitute": "white granulated sugar (equal amount)",
+      "ratio": {
+        "for": {
+          "of": "brown sugar",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "granulated sugar",
+            "qty": 1,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 cup white sugar per 1 cup brown sugar",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "sweetener"
+      ],
+      "worksFor": [
+        "most baking"
+      ],
+      "failsFor": [
+        "recipes that depend on brown sugar's flavour"
+      ],
+      "changes": "Loses brown sugar's flavour and colour (inferred; the sources say only 'equal').",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "None.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Brown sugar 1 cup = 1 cup granulated sugar."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Brown sugar 1 cup = 1 cup granular sugar."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "Brown sugar 1 cup = 1 cup granulated sugar."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Brown sugar 1 cup = 1 cup granulated sugar."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Four sources agree."
+    },
+    {
+      "id": "icing-sugar-to-granulated-and-cornflour",
+      "ingredient": "icing sugar",
+      "substitute": "granulated sugar blitzed with cornflour",
+      "ratio": {
+        "for": {
+          "of": "icing sugar",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "granulated sugar",
+            "qty": 1,
+            "unit": "cup"
+          },
+          {
+            "item": "cornflour",
+            "qty": 1,
+            "unit": "tbsp"
+          }
+        ],
+        "text": "1 cup sugar plus 1 tbsp cornflour per 1 cup icing sugar, processed to a fine powder",
+        "status": "sources-disagree"
+      },
+      "alternativeRatios": [
+        {
+          "text": "3/4 cup granulated sugar per 1 cup icing sugar, non-baking use only",
+          "sources": [
+            "colostate-ingredient-subs",
+            "ndsu-fn198"
+          ]
+        }
+      ],
+      "role": [
+        "sweetener",
+        "structure"
+      ],
+      "worksFor": [
+        "dusting",
+        "icings and glazes"
+      ],
+      "failsFor": [
+        "not assessed"
+      ],
+      "changes": "Needs a food processor. Colorado and NDSU give a different, simpler swap for non-baking uses.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": [
+          "cornflour must be maize for a gluten-free claim"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "check-label",
+        "df": "holds"
+      },
+      "safety": "Check the cornflour is maize if gluten-free.",
+      "sources": [
+        {
+          "ref": "unl-basic-subs",
+          "says": "Confectioners' sugar 1 cup = 1 cup granulated sugar plus 1 Tbsp cornstarch, processed in a food processor until powdery."
+        },
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Confectioners or powdered sugar 1 cup = 3/4 cup granulated sugar (for uses other than baking)."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Disagreement: Nebraska adds cornflour and blends; Colorado and NDSU say 3/4 cup granulated, non-baking use only."
+    },
+    {
+      "id": "sugar-to-honey",
+      "ingredient": "white sugar",
+      "substitute": "honey, with less other liquid",
+      "ratio": {
+        "for": {
+          "of": "sugar",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "honey",
+            "qty": 0.75,
+            "unit": "cup"
+          }
+        ],
+        "text": "about 3/4 cup honey per 1 cup sugar; cut other liquid by about 1/4 cup",
+        "status": "sources-disagree",
+        "approx": true
+      },
+      "alternativeRatios": [
+        {
+          "text": "13/16 cup honey (1 cup less 3 tbsp), liquid down 3 tbsp, pinch of baking soda",
+          "sources": [
+            "colostate-ingredient-subs"
+          ]
+        },
+        {
+          "text": "1 cup honey, liquid down 1/4 cup, 1/2 tsp baking soda per cup of honey, oven 25 degrees F lower",
+          "sources": [
+            "ndsu-fn198",
+            "nmsu-e131"
+          ]
+        }
+      ],
+      "role": [
+        "sweetener",
+        "moisture"
+      ],
+      "worksFor": [
+        "cakes",
+        "cookies",
+        "brownies (replacing part of the sugar)"
+      ],
+      "failsFor": [
+        "replacing all the sugar in delicate bakes"
+      ],
+      "changes": "Browns faster and is wetter: sources say reduce the other liquid, add baking soda and lower the oven temperature.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "breaks",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "NZ health authorities advise no honey for babies under 12 months: any build offering honey needs an infant caution. Honey is an animal product: not vegan.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Granulated sugar 1 cup = 13/16 cup honey (1 cup less 3 Tbsp); reduce liquid by 3 Tbsp; add a pinch of baking soda."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "Granulated sugar 1 cup = 3/4 cup honey; reduce other liquid by 1/4 cup."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "White sugar 1 cup = 1 cup honey; reduce liquid by 1/4 cup; in baking add 1/2 tsp baking soda per cup of honey and lower the temperature 25 degrees F; honey can replace half the sugar in cakes, cookies and brownies."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "White sugar 1 cup = 1 cup honey (reduce liquid by 1/4 cup)."
+        },
+        {
+          "ref": "kidshealth-nz-infant-botulism",
+          "says": "Babies should be at least 12 months old before they eat honey."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Sources disagree on the amount: 13/16 cup (Colorado), 3/4 cup (USU), 1 cup (NDSU, NMSU). Primary is the middle value; a build should show a range or the owner picks."
+    },
+    {
+      "id": "honey-to-sugar-and-liquid",
+      "ingredient": "honey",
+      "substitute": "sugar plus extra liquid",
+      "ratio": {
+        "for": {
+          "of": "honey",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "sugar",
+            "qty": 1.25,
+            "unit": "cup"
+          },
+          {
+            "item": "liquid from the recipe",
+            "qty": 0.25,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 1/4 cups sugar plus 1/4 cup liquid per 1 cup honey",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "sweetener",
+        "moisture"
+      ],
+      "worksFor": [
+        "baking",
+        "marinades and dressings (not assessed)"
+      ],
+      "failsFor": [
+        "drizzling and serving"
+      ],
+      "changes": "Drier and less sticky; the extra liquid replaces honey's water.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "None (this swap removes the infant-botulism concern about honey).",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Honey 1 cup = 1 1/4 cups sugar plus 1/4 cup liquid from the recipe."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Honey 1 cup = 1 1/4 cups sugar plus 1/4 cup liquid."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "Honey 1 cup = 1 1/4 cups sugar plus 1/4 cup water."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Honey 1 cup = 1 1/4 cups sugar plus 1/4 cup liquid."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Four sources agree."
+    },
+    {
+      "id": "golden-syrup-to-honey-or-maple",
+      "ingredient": "golden syrup",
+      "substitute": "honey or maple syrup (small amounts only)",
+      "ratio": {
+        "for": null,
+        "use": [],
+        "text": "no ratio in the sources; equal amount is NOT stated",
+        "status": "none"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "sweetener",
+        "binder",
+        "moisture"
+      ],
+      "worksFor": [
+        "small amounts of golden syrup",
+        "sticky ginger cake"
+      ],
+      "failsFor": [
+        "flapjacks and oat bars (crumblier)",
+        "treacle tart (runny, flavour too strong)",
+        "recipes where golden syrup is the main flavour"
+      ],
+      "changes": "Golden syrup is thicker than both. In flapjacks the result is crumblier: lower the oven temperature and bake a little longer. Strong honey or maple flavour.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "breaks",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Honey: not for babies under 12 months; not vegan. Maple syrup is vegan.",
+      "sources": [
+        {
+          "ref": "nigella-golden-syrup",
+          "says": "Honey or maple syrup are fine where only a little golden syrup is used; honey works in sticky ginger cake; flapjack bars go crumblier; avoid in treacle tart."
+        },
+        {
+          "ref": "kidshealth-nz-infant-botulism",
+          "says": "Babies should be at least 12 months old before they eat honey."
+        }
+      ],
+      "confidence": "low",
+      "notes": "No source gives a ratio, so the table does not offer one. The recipe in the published set uses 1 cup golden syrup (a lot), which is exactly the case the source warns about."
+    },
+    {
+      "id": "self-raising-flour-to-plain-and-baking-powder",
+      "ingredient": "self-raising flour",
+      "substitute": "plain flour plus baking powder",
+      "ratio": {
+        "for": {
+          "of": "self-raising flour",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "plain flour",
+            "qty": 1,
+            "unit": "cup"
+          },
+          {
+            "item": "baking powder",
+            "qty": 2,
+            "unit": "tsp"
+          }
+        ],
+        "text": "2 tsp baking powder per 1 cup (150 g) plain flour; sift together",
+        "status": "sources-disagree"
+      },
+      "alternativeRatios": [
+        {
+          "text": "1 cup minus 2 tsp plain flour, 1 1/2 tsp baking powder, 1/2 tsp salt (US self-rising)",
+          "sources": [
+            "unl-basic-subs",
+            "ndsu-fn198",
+            "nmsu-e131"
+          ]
+        },
+        {
+          "text": "1 cup plain flour, 1 1/4 tsp baking powder, 1/4 tsp salt (US self-rising)",
+          "sources": [
+            "colostate-ingredient-subs"
+          ]
+        }
+      ],
+      "role": [
+        "structure",
+        "leavener"
+      ],
+      "worksFor": [
+        "cakes",
+        "scones",
+        "muffins"
+      ],
+      "failsFor": [
+        "recipes that already add baking powder (do not double up)"
+      ],
+      "changes": "UK and NZ-style self-raising flour has no salt. US self-rising flour does, which is why US extension sheets add salt.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "breaks",
+        "df": "holds"
+      },
+      "safety": "Wheat flour: not gluten-free.",
+      "sources": [
+        {
+          "ref": "nigella-self-raising",
+          "says": "2 tsp baking powder per cup (150 g) plain flour; no salt for UK-style; US self-rising adds 1/2 tsp salt per cup; do not add baking soda."
+        },
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Self-rising flour 1 cup = 1 cup all-purpose flour plus 1 1/4 tsp baking powder plus 1/4 tsp salt."
+        },
+        {
+          "ref": "unl-basic-subs",
+          "says": "Self-rising flour 1 cup = 1 cup minus 2 tsp all-purpose flour plus 1 1/2 tsp baking powder plus 1/2 tsp salt."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Self-rising flour 1 cup = 1 cup minus 2 tsp all-purpose plus 1 1/2 tsp baking powder plus 1/2 tsp salt."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Self-rising flour 1 cup = 1 cup minus 2 tsp all-purpose plus 1 1/2 tsp baking powder plus 1/2 tsp salt."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Baking powder per cup disagrees: 2 tsp (Nigella), 1 1/2 tsp (Nebraska, NDSU, NMSU), 1 1/4 tsp (Colorado). Primary is Nigella's, the NZ and UK style (no salt); US sheets also add salt."
+    },
+    {
+      "id": "baking-powder-to-soda-and-cream-of-tartar",
+      "ingredient": "baking powder",
+      "substitute": "baking soda plus cream of tartar",
+      "ratio": {
+        "for": {
+          "of": "baking powder",
+          "qty": 1,
+          "unit": "tsp"
+        },
+        "use": [
+          {
+            "item": "baking soda",
+            "qty": 0.25,
+            "unit": "tsp"
+          },
+          {
+            "item": "cream of tartar",
+            "qty": 0.625,
+            "unit": "tsp"
+          }
+        ],
+        "text": "1/4 tsp baking soda plus 5/8 tsp cream of tartar per 1 tsp baking powder",
+        "status": "sources-disagree"
+      },
+      "alternativeRatios": [
+        {
+          "text": "1/4 tsp baking soda plus 1/2 tsp cream of tartar (Montana)",
+          "sources": [
+            "montana-subs"
+          ]
+        },
+        {
+          "text": "1/3 tsp baking soda plus 1/2 tsp cream of tartar (NMSU, NDSU)",
+          "sources": [
+            "nmsu-e131",
+            "ndsu-fn198"
+          ]
+        }
+      ],
+      "role": [
+        "leavener"
+      ],
+      "worksFor": [
+        "cakes",
+        "scones",
+        "muffins",
+        "pancakes"
+      ],
+      "failsFor": [
+        "not assessed"
+      ],
+      "changes": "None described.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "None.",
+      "sources": [
+        {
+          "ref": "illinois-recipe-subs",
+          "says": "Baking powder 1 tsp = 1/4 tsp baking soda plus 5/8 tsp cream of tartar."
+        },
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "1 tsp baking powder = 1/4 tsp baking soda plus 5/8 tsp cream of tartar, or plus 1/2 tsp cream of tartar and 1/4 tsp cornstarch."
+        },
+        {
+          "ref": "unl-basic-subs",
+          "says": "Baking powder, double-acting 1 tsp = 1/4 tsp baking soda plus 5/8 tsp cream of tartar."
+        },
+        {
+          "ref": "montana-subs",
+          "says": "Baking powder 1 tsp = 1/4 tsp baking soda plus 1/2 tsp cream of tartar."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "1 tsp = 1/3 tsp baking soda plus 1/2 tsp cream of tartar."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "1 tsp = 1/4 tsp baking soda plus 5/8 tsp cream of tartar; or 1/3 tsp baking soda plus 1/2 tsp cream of tartar."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "1 tsp = 1/4 tsp baking soda plus 5/8 tsp cream of tartar."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Disagreement on cream of tartar: 5/8 tsp (Illinois, Colorado, Nebraska, NDSU, USU) against 1/2 tsp (Montana; NMSU with 1/3 tsp soda). Primary is the majority."
+    },
+    {
+      "id": "baking-powder-to-soda-and-sour-milk",
+      "ingredient": "baking powder",
+      "substitute": "baking soda plus buttermilk, sour milk or yoghurt (reduce other liquid)",
+      "ratio": {
+        "for": {
+          "of": "baking powder",
+          "qty": 1,
+          "unit": "tsp"
+        },
+        "use": [
+          {
+            "item": "baking soda",
+            "qty": 0.25,
+            "unit": "tsp"
+          },
+          {
+            "item": "buttermilk, sour milk or yoghurt",
+            "qty": 0.5,
+            "unit": "cup"
+          }
+        ],
+        "text": "1/4 tsp baking soda plus 1/2 cup buttermilk, sour milk or yoghurt; cut the recipe's other liquid by 1/2 cup",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "leavener",
+        "acid"
+      ],
+      "worksFor": [
+        "pancakes",
+        "muffins",
+        "quick breads"
+      ],
+      "failsFor": [
+        "recipes with little other liquid to cut"
+      ],
+      "changes": "Changes the liquid balance: the recipe's other liquid must come down by the same half cup.",
+      "allergenEffect": {
+        "adds": [
+          "contains-dairy"
+        ],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "breaks",
+        "gf": "holds",
+        "df": "breaks"
+      },
+      "safety": "Adds milk.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "1 tsp baking powder = 1/4 tsp baking soda plus 1/2 cup buttermilk, sour milk or yogurt (reduce recipe liquid by 1/2 cup)."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Same: 1/4 tsp baking soda plus 1/2 cup sour milk, buttermilk or yogurt; reduce liquid by 1/2 cup."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Same, with sour milk or buttermilk."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Three sources agree."
+    },
+    {
+      "id": "plain-flour-to-gluten-free-blend",
+      "ingredient": "plain flour",
+      "substitute": "a gluten-free flour blend (brand-specific; no universal ratio)",
+      "ratio": {
+        "for": null,
+        "use": [],
+        "text": "no universal ratio; a 1:1 'measure for measure' blend is brand-specific",
+        "status": "none"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "structure"
+      ],
+      "worksFor": [
+        "cookies",
+        "non-yeast bakes with a 1:1 blend labelled for it"
+      ],
+      "failsFor": [
+        "bread and yeast doughs (needs xanthan gum and tweaks)",
+        "cakes and pancakes (rely on gluten for structure)",
+        "thickening a sauce"
+      ],
+      "changes": "A 1:1 blend that already contains xanthan gum can replace plain flour in non-yeast recipes (King Arthur, brand-specific). A blend without gum needs about 1/2 tsp per cup for quick breads and 3/4 tsp for yeast bread (Maine).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-gluten"
+        ],
+        "checkLabel": [
+          "certified gluten free: 'wheat-free' does not mean gluten-free"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "check-label",
+        "df": "holds"
+      },
+      "safety": "A coeliac cook needs a certified gluten-free blend and clean equipment: separate sifter (Maine); barley and rye need not be labelled, so 'wheat-free' is not enough. Some gluten-free flours contain wheat starch and are not wheat-allergy safe (King Arthur).",
+      "sources": [
+        {
+          "ref": "kal-gf-guide",
+          "says": "A 1:1 measure-for-measure blend swaps into non-yeast recipes; blends with xanthan gum already; some GF flours contain wheat starch, so are not wheat-free; cross-contact needs certified ingredients."
+        },
+        {
+          "ref": "umaine-4375",
+          "says": "No one-to-one ratio; xanthan gum about 1/2 tsp per cup (quick bread) or 3/4 tsp (yeast); recipes under 2 cups of flour and cookies adapt best; separate sifter; wheat-free is not gluten-free."
+        },
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "A wheat-allergy flour mix (cornstarch plus rye, potato or rice flour) is listed; the rye makes it unsuitable for coeliac disease, so it is not offered here."
+        }
+      ],
+      "confidence": "low",
+      "notes": "The table cannot give a ratio: the honest answer is brand-specific. A build should defer to the pack's own instructions."
+    },
+    {
+      "id": "dry-breadcrumbs-to-bread",
+      "ingredient": "dry breadcrumbs",
+      "substitute": "a slice of bread, dried and crumbed",
+      "ratio": {
+        "for": {
+          "of": "dry breadcrumbs",
+          "qty": 0.25,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "bread",
+            "qty": 1,
+            "unit": "slice"
+          }
+        ],
+        "text": "1 slice bread makes about 1/4 to 1/3 cup dry crumbs",
+        "status": "stated",
+        "approx": true
+      },
+      "alternativeRatios": [],
+      "role": [
+        "coating",
+        "binder"
+      ],
+      "worksFor": [
+        "coatings",
+        "toppings",
+        "binding meatballs"
+      ],
+      "failsFor": [
+        "not assessed"
+      ],
+      "changes": "Fresh bread needs drying or toasting first (Montana: toasted).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "breaks",
+        "df": "holds"
+      },
+      "safety": "Bread contains gluten (and often milk and egg: check the loaf).",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Dry bread crumbs 1/4-1/3 cup = 1 slice bread."
+        },
+        {
+          "ref": "montana-subs",
+          "says": "Dry breadcrumbs 1/4 cup = 1 slice of toasted bread, cubed; or 1/4 cup cracker crumbs or cornmeal."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Dry bread crumbs 1/3 cup = 1 slice bread."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Not in the published recipes. Bread's own allergens depend on the loaf and are not claimed."
+    },
+    {
+      "id": "white-wine-to-juice",
+      "ingredient": "white wine",
+      "substitute": "apple juice or white grape juice (equal amount)",
+      "ratio": {
+        "for": {
+          "of": "white wine",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "apple juice or white grape juice",
+            "qty": 1,
+            "unit": "cup"
+          }
+        ],
+        "text": "equal amount",
+        "status": "sources-disagree"
+      },
+      "alternativeRatios": [
+        {
+          "text": "13 tbsp water plus 3 tbsp lemon juice plus 1 tbsp sugar per 1 cup wine",
+          "sources": [
+            "ndsu-fn198"
+          ]
+        }
+      ],
+      "role": [
+        "flavour",
+        "liquid",
+        "acid"
+      ],
+      "worksFor": [
+        "deglazing",
+        "sauces",
+        "braises"
+      ],
+      "failsFor": [
+        "not assessed"
+      ],
+      "changes": "No longer alcoholic. NDSU's alternative adds acid and a little sugar.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Removes alcohol; check the label for sulphites if relevant (not a repo tag).",
+      "sources": [
+        {
+          "ref": "unl-basic-subs",
+          "says": "White wine: same amount of apple juice or white grape juice."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Wine 1 cup = 13 Tbsp water plus 3 Tbsp lemon juice plus 1 Tbsp sugar."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Two different swaps; Nebraska's is juice, NDSU's is water, lemon juice and sugar. Both recorded."
+    },
+    {
+      "id": "stock-to-bouillon",
+      "ingredient": "stock or broth (1 cup)",
+      "substitute": "stock cube or powder dissolved in boiling water",
+      "ratio": {
+        "for": {
+          "of": "stock",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "stock cube, or powdered stock",
+            "qty": 1,
+            "unit": "piece"
+          },
+          {
+            "item": "boiling water",
+            "qty": 1,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 cube (or 1 tsp powdered stock base) dissolved in 1 cup boiling water",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "flavour",
+        "liquid"
+      ],
+      "worksFor": [
+        "soups",
+        "sauces",
+        "braises"
+      ],
+      "failsFor": [
+        "not assessed"
+      ],
+      "changes": "Saltier and less rounded than home-made stock (inferred).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": [
+          "stock cubes vary: check the label for gluten, milk, soy and celery"
+        ]
+      },
+      "dietEffect": {
+        "v": "check-label",
+        "vg": "check-label",
+        "gf": "check-label",
+        "df": "check-label"
+      },
+      "safety": "Commercial stock products vary widely; no fetched source covers their allergens. Do not tag a stock cube without its label.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Broth 1 cup = 1 bouillon cube; or 1 tsp powdered broth base; or 1 tsp instant granules dissolved in 1 cup water."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Broth 1 cup = 1 bouillon cube in 1 cup boiling water; or 1 tsp powdered broth base."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Broth 1 cup = 1 bouillon cube, or 1 envelope or 1 tsp powdered base, dissolved in 1 cup boiling water."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Three sources agree on the ratio."
+    },
+    {
+      "id": "fresh-herbs-to-dried",
+      "ingredient": "fresh herbs (chopped)",
+      "substitute": "dried herbs (one third the amount)",
+      "ratio": {
+        "for": {
+          "of": "fresh herbs",
+          "qty": 1,
+          "unit": "tbsp"
+        },
+        "use": [
+          {
+            "item": "dried herbs",
+            "qty": 1,
+            "unit": "tsp"
+          }
+        ],
+        "text": "1 tsp dried leaf herbs per 1 tbsp chopped fresh; half that again for ground",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "flavour"
+      ],
+      "worksFor": [
+        "cooked dishes",
+        "stews",
+        "sauces"
+      ],
+      "failsFor": [
+        "fresh garnishes",
+        "soft herbs such as coriander (not assessed)"
+      ],
+      "changes": "Less fresh and bright (inferred).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "None.",
+      "sources": [
+        {
+          "ref": "unl-basic-subs",
+          "says": "Herbs, fresh 1 Tbsp finely cut = 1 tsp dried leaf herbs, or 1/2 tsp ground dried herbs."
+        },
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Herbs, fresh 1 Tbsp = 1 tsp dried herbs."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Fresh finely cut 1 Tbsp = 1 tsp dried herbs."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Fresh herbs 1 Tbsp finely cut = 1 tsp dried; or 1/2 tsp ground herbs."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Four sources agree. None name coriander, so it is not covered."
+    },
+    {
+      "id": "garlic-clove-to-powder",
+      "ingredient": "garlic (1 small clove)",
+      "substitute": "garlic powder",
+      "ratio": {
+        "for": {
+          "of": "garlic",
+          "qty": 1,
+          "unit": "clove"
+        },
+        "use": [
+          {
+            "item": "garlic powder",
+            "qty": 0.125,
+            "unit": "tsp"
+          }
+        ],
+        "text": "1/8 tsp garlic powder per small clove",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "flavour"
+      ],
+      "worksFor": [
+        "cooked dishes",
+        "marinades",
+        "rubs"
+      ],
+      "failsFor": [
+        "raw uses (not assessed)"
+      ],
+      "changes": "Less pungent and not fresh (inferred).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "None.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Garlic 1 small clove = 1/8 tsp garlic powder."
+        },
+        {
+          "ref": "unl-basic-subs",
+          "says": "Garlic 1 small clove = 1/8 tsp garlic powder."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Garlic 1 small clove = 1/8 tsp garlic powder."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Garlic 1 small clove = 1/8 tsp garlic powder, or 1/4 tsp instant minced garlic."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Four sources agree."
+    },
+    {
+      "id": "lemon-juice-to-vinegar",
+      "ingredient": "lemon juice",
+      "substitute": "white vinegar (half the amount)",
+      "ratio": {
+        "for": {
+          "of": "lemon juice",
+          "qty": 1,
+          "unit": "tsp"
+        },
+        "use": [
+          {
+            "item": "white vinegar",
+            "qty": 0.5,
+            "unit": "tsp"
+          }
+        ],
+        "text": "1/2 tsp vinegar per 1 tsp lemon juice",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "acid",
+        "flavour"
+      ],
+      "worksFor": [
+        "activating baking soda",
+        "dressings",
+        "marinades"
+      ],
+      "failsFor": [
+        "dishes where lemon flavour is the point"
+      ],
+      "changes": "Sharper and less fruity (inferred).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": []
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "None.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Lemon juice 1 tsp = 1/2 tsp vinegar."
+        },
+        {
+          "ref": "nmsu-e131",
+          "says": "Lemon juice 1 tsp = 1/2 tsp vinegar."
+        },
+        {
+          "ref": "usu-subs",
+          "says": "Lemon juice 1 tsp = 1/2 tsp vinegar."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Lemon, 1 tsp juice = 1/2 tsp vinegar."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Four sources agree on the proportion. Whether it holds at larger amounts was not assessed."
+    },
+    {
+      "id": "ground-almonds-to-sunflower-meal",
+      "ingredient": "ground almonds (almond meal)",
+      "substitute": "ground sunflower seeds (sunflower seed meal), matched by weight",
+      "ratio": {
+        "for": null,
+        "use": [],
+        "text": "no ratio from the manufacturer; one cook matches by weight (grams), not by cup",
+        "status": "none"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "structure",
+        "fat",
+        "flavour",
+        "moisture"
+      ],
+      "worksFor": [
+        "cakes",
+        "biscuits",
+        "coatings"
+      ],
+      "failsFor": [
+        "recipes that need almond's flavour"
+      ],
+      "changes": "Higher moisture, so bake a little longer (Bob's Red Mill). With baking soda it can turn green (harmless): baking powder with a little lemon juice helped (Power Hungry).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-nuts"
+        ],
+        "checkLabel": [
+          "may-contain nut warnings on the seed packet"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Allergy risk. Nut-free as an ingredient, but seeds can be processed with nuts: a person with a severe nut allergy needs a packet labelled nut free. Sunflower seeds are not in the repo's allergen vocabulary: someone allergic to seeds must not be offered it.",
+      "sources": [
+        {
+          "ref": "bobs-almond-meal",
+          "says": "Ground sunflower seeds are nut-free, have higher moisture, and need more cooking time; no ratio given."
+        },
+        {
+          "ref": "powerhungry-sunflower-flour",
+          "says": "Swap by weight not cup (100 g for 100 g); baking soda caused green streaks from chlorogenic acid; baking powder with lemon juice greened less; call it nut-free but gives no allergy guidance."
+        },
+        {
+          "ref": "plunket-food-allergies",
+          "says": "Lists tree nuts (such as almonds and cashews) among the common allergens, declared on NZ labels."
+        }
+      ],
+      "confidence": "low",
+      "notes": "The owner's example ('always replace almonds with X'). Not in the published recipes today. One manufacturer plus one cook, no institutional source on the ratio."
+    },
+    {
+      "id": "chopped-nuts-to-browned-oats",
+      "ingredient": "nuts (chopped, in baked goods)",
+      "substitute": "rolled oats, browned",
+      "ratio": {
+        "for": {
+          "of": "nuts",
+          "qty": 1,
+          "unit": "cup"
+        },
+        "use": [
+          {
+            "item": "rolled oats, browned",
+            "qty": 1,
+            "unit": "cup"
+          }
+        ],
+        "text": "1 cup browned rolled oats per 1 cup nuts, in baked products",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "texture",
+        "crunch"
+      ],
+      "worksFor": [
+        "baked goods such as biscuits and slices"
+      ],
+      "failsFor": [
+        "recipes where the nut is the flavour",
+        "ground-nut cakes (see ground almonds)"
+      ],
+      "changes": "Crunch without the nut flavour.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-nuts",
+          "contains-peanuts"
+        ],
+        "checkLabel": [
+          "contains-gluten (oats are a gluten-containing cereal and may be cross-contaminated)"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "check-label",
+        "df": "holds"
+      },
+      "safety": "Removes whichever nut the original had (inferred from the nut's own tag). Oats need a certified gluten-free pack for a gluten-free claim.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Nuts 1 cup = 1 cup rolled oats, browned (in baked products)."
+        },
+        {
+          "ref": "bobs-almond-meal",
+          "says": "Choose certified gluten-free oats for gluten-free baking."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Single extension source for the ratio. In the published set it applies to the roasted peanuts line."
+    },
+    {
+      "id": "peanut-butter-to-sunflower-butter",
+      "ingredient": "peanut butter",
+      "substitute": "sunflower seed butter",
+      "ratio": {
+        "for": null,
+        "use": [],
+        "text": "no ratio in the source; the source says it swaps in well, equal amount is not stated",
+        "status": "none"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "fat",
+        "flavour",
+        "binder"
+      ],
+      "worksFor": [
+        "spreads",
+        "cookies",
+        "sauces"
+      ],
+      "failsFor": [
+        "not assessed"
+      ],
+      "changes": "Slightly bitter flavour that a touch of sweetness balances; a green tint in baking with baking soda (harmless).",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [
+          "contains-peanuts"
+        ],
+        "checkLabel": [
+          "may-contain nut or peanut warnings"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "Allergy risk. Peanut-free as an ingredient but not guaranteed safe for every allergy, so contact the maker about cross-contamination (Go Dairy Free). A person with a seed allergy must avoid it.",
+      "sources": [
+        {
+          "ref": "godairyfree-sunbutter",
+          "says": "SunButter performs well as a peanut butter stand-in; bitter flavour balanced by sweetness; baking soda turns it green; contact the company about cross-contamination."
+        }
+      ],
+      "confidence": "low",
+      "notes": "No ratio, one product review. Included for the nut-free case."
+    },
+    {
+      "id": "unsweetened-chocolate-to-cocoa-and-fat",
+      "ingredient": "unsweetened chocolate (1 oz, about 28 g)",
+      "substitute": "cocoa plus butter or oil",
+      "ratio": {
+        "for": {
+          "of": "unsweetened chocolate",
+          "qty": 28,
+          "unit": "g"
+        },
+        "use": [
+          {
+            "item": "cocoa",
+            "qty": 3,
+            "unit": "tbsp"
+          },
+          {
+            "item": "butter or oil",
+            "qty": 1,
+            "unit": "tbsp"
+          }
+        ],
+        "text": "3 tbsp cocoa plus 1 tbsp butter or oil per 28 g (1 oz) unsweetened chocolate",
+        "status": "stated"
+      },
+      "alternativeRatios": [],
+      "role": [
+        "flavour",
+        "fat"
+      ],
+      "worksFor": [
+        "brownies",
+        "cakes",
+        "sauces"
+      ],
+      "failsFor": [
+        "not assessed"
+      ],
+      "changes": "Not described.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": [
+          "contains-dairy if butter; cocoa packs may carry milk or soy warnings"
+        ]
+      },
+      "dietEffect": {
+        "v": "check-label",
+        "vg": "check-label",
+        "gf": "holds",
+        "df": "check-label"
+      },
+      "safety": "Use oil for a dairy-free version.",
+      "sources": [
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Chocolate, unsweetened 1 oz = 3 Tbsp cocoa plus 1 Tbsp butter or fat."
+        },
+        {
+          "ref": "unl-basic-subs",
+          "says": "Chocolate, unsweetened 1 oz = 3 Tbsp cocoa plus 1 Tbsp butter, margarine or vegetable oil."
+        },
+        {
+          "ref": "ndsu-fn198",
+          "says": "Chocolate, unsweetened 1 oz = 3 Tbsp cocoa plus 1 Tbsp butter or margarine."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Three sources agree. Not for sweetened or dark chocolate pieces, which the published recipes use."
+    },
+    {
+      "id": "vanilla-extract-to-bean",
+      "ingredient": "vanilla extract or essence",
+      "substitute": "vanilla bean (split)",
+      "ratio": {
+        "for": {
+          "of": "vanilla extract",
+          "qty": 1,
+          "unit": "tsp"
+        },
+        "use": [
+          {
+            "item": "vanilla bean",
+            "qty": 1,
+            "unit": "inch",
+            "note": "split, simmered in the recipe's liquid"
+          }
+        ],
+        "text": "about a 1 inch piece of bean per 1 tsp extract; or 1/2 bean per 1 tbsp extract",
+        "status": "stated",
+        "approx": true
+      },
+      "alternativeRatios": [],
+      "role": [
+        "flavour"
+      ],
+      "worksFor": [
+        "custards",
+        "sauces",
+        "anything warm"
+      ],
+      "failsFor": [
+        "batters with no liquid to infuse (not assessed)"
+      ],
+      "changes": "Needs warm liquid to release the flavour.",
+      "allergenEffect": {
+        "adds": [],
+        "addsByVariant": {},
+        "removes": [],
+        "checkLabel": [
+          "vanilla extract may contain alcohol"
+        ]
+      },
+      "dietEffect": {
+        "v": "holds",
+        "vg": "holds",
+        "gf": "holds",
+        "df": "holds"
+      },
+      "safety": "None.",
+      "sources": [
+        {
+          "ref": "ndsu-fn198",
+          "says": "Vanilla extract 1 tsp = 1-inch vanilla bean, split and simmered in the recipe's liquid."
+        },
+        {
+          "ref": "colostate-ingredient-subs",
+          "says": "Vanilla bean 1/2 bean = 1 Tbsp vanilla extract."
+        }
+      ],
+      "confidence": "low",
+      "notes": "The two sources use different units (a length of bean, and half a bean), and neither gives the bean's length, so 'approx'. Published recipes say 'vanilla essence or paste', which was not assessed."
+    }
+  ]
+}
