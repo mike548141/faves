@@ -209,6 +209,9 @@ ITEM_KEYS = {
     "prepMinutes", "cookMinutes", "difficulty", "estimated", "yield",
     # How the dish is sold, only where the menu prints it (roadmap 200/170, ADR 0166).
     "minQty", "unit",
+    # Where a measure in the dish's own text is the venue's NAME for it, or a fluid
+    # ounce (roadmap 260/060, ADR 0173). menu.js reads it to decide what to convert.
+    "measure",
 }
 # What a price is FOR - the closed vocabulary site/js/dish-rules.js UNITS reads.
 # Closed on purpose: a free-text unit is a string the page would print as the
@@ -216,6 +219,13 @@ ITEM_KEYS = {
 # `weighed` units cannot be totalled (quantity is not a count of what the price
 # is for), so they carry no minimum and always need a price to show.
 DISH_UNITS = {"each", "per person", "per 100 g"}
+# What a measure in a restaurant dish's own text IS, where the default reading is
+# wrong (ADR 0173). Closed: "name" = the measure is the dish's name ("Quarter
+# Pounder"), so its NAME is never converted for a reader; "fluid" = a bare `oz` in
+# this dish is a fluid ounce (a cup), not the weight ounce. Whether a marker still
+# changes anything is judged by tests/menu-units.test.js, which runs the real
+# converter - a second copy of its rules here would be the duplicated-rule bug.
+DISH_MEASURES = {"name", "fluid"}
 WEIGHED_UNITS = {"per 100 g"}
 # The stats panel's difficulty scale (ADR 0125), easiest first.
 DIFFICULTY = {"very-easy", "easy", "medium", "challenging"}
@@ -888,6 +898,21 @@ def check_dish_rules(rid, item, name, is_recipes):
             if unit in WEIGHED_UNITS and minq is not None:
                 err(rid, f"{where} is priced {unit!r} and also has a minQty: a minimum count of "
                          "weighed portions is not a claim the menu makes")
+
+
+def check_dish_measure(rid, item, name, is_recipes):
+    """`measure` (roadmap 260/060, ADR 0173): optional, from DISH_MEASURES.
+
+    It exists only for a restaurant dish: a recipe's measures are converted by its
+    own page (ADR 0170, 0172), so a marker there would be read by nothing.
+    """
+    if "measure" not in item:
+        return
+    m = item["measure"]
+    if not isinstance(m, str) or m not in DISH_MEASURES:
+        err(rid, f"measure for {name!r} must be one of {sorted(DISH_MEASURES)} or absent (got {m!r})")
+    elif is_recipes:
+        err(rid, f"measure on {name!r}: a recipe's measures are converted by its own page, so nothing reads this")
 
 
 def check_available(rid, obj, where):
@@ -2988,6 +3013,7 @@ def check_restaurant(path):
             check_revisions(rid, item, f"item {name!r}")
             check_needs(rid, item, f"item {name!r}")
             check_dish_rules(rid, item, name, is_recipes)
+            check_dish_measure(rid, item, name, is_recipes)
             # code: optional venue order-number (a string, kept out of name).
             code = item.get("code")
             if code is not None and not (isinstance(code, str) and code.strip()):

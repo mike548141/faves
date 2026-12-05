@@ -453,6 +453,14 @@ CASES = {
     "yield is a number, not words": (lambda d: _first_item(d).update(**{"yield": 12}), "error", r"yield for .* must be a non-empty string"),
     "yield is blank": (lambda d: _first_item(d).update(**{"yield": "  "}), "error", r"yield for .* must be a non-empty string"),
     "yield is a paragraph": (lambda d: _first_item(d).update(**{"yield": "x" * 81}), "error", r"yield for .* must be a non-empty string"),
+    # --- what a measure in a dish's text is (roadmap 260/060, ADR 0173) ---
+    "measure name is accepted": (lambda d: _first_item(d).update(measure="name"), None, None),
+    "measure fluid is accepted": (lambda d: _first_item(d).update(measure="fluid"), None, None),
+    "measure outside the vocabulary": (lambda d: _first_item(d).update(measure="brand"), "error", r"measure for .* must be one of"),
+    "measure in the wrong case": (lambda d: _first_item(d).update(measure="Name"), "error", r"measure for .* must be one of"),
+    "measure is a boolean": (lambda d: _first_item(d).update(measure=True), "error", r"measure for .* must be one of"),
+    "measure is a list": (lambda d: _first_item(d).update(measure=["name"]), "error", r"measure for .* must be one of"),
+    "measure on a recipe": (lambda d: (d.update(kind="recipes"), _first_item(d).update(measure="name")), "error", r"measure on .*: a recipe's measures are converted by its own page"),
     # --- how a dish is sold: minQty and unit (roadmap 200/170, ADR 0166) ---
     # A minimum of 1 is the default, so a stored 1 is noise; a float or a string
     # is the shape a transcriber types from "minimum order 3". Each of these is a
