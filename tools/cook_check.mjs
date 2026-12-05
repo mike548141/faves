@@ -274,6 +274,12 @@ const INSTRUMENT = `(() => {
     const show = swProto.showNotification;
     swProto.showNotification = function (title, options) {
       A.swNotifications.push({ title, options });
+      // swSwallow: record the call, never hand it to the platform. A REAL
+      // notification reaches the operating system, and on macOS that hides the
+      // whole browser window a few seconds to half a minute later (340/430, see
+      // the US assertion), after which no animation frame fires and every later
+      // settle() or click waits out the 30 s CDP timeout.
+      if (A.swSwallow) return Promise.resolve();
       return show.call(this, title, options);
     };
   }
@@ -1762,6 +1768,60 @@ async function run(opts) {
         String(raised?.options?.body).endsWith(`. ${longTimer.item.steps[longTimer.index]}`),
         `body “${raised?.options?.body}”`
       );
+      // (b3) The same, for a reader in the US (260/070): the body is the step in
+      //      THEIR units, the words the cook-mode face shows. `usTimer` is a long
+      //      step that really reads differently there (a bake with a °C), so the
+      //      assertion cannot pass over a step that never changes.
+      //
+      //      🛑 THIS RING IS NEVER HANDED TO THE OPERATING SYSTEM (340/430). This
+      //      block used to have to be the LAST thing in the run: placed earlier it
+      //      "wedged" a later section's page (`returnTo` timed out, twice). It was
+      //      neither the US zone nor a leak in cook mode. Measured, with no cook
+      //      code on the page at all (a bare recipe page, a worker, two
+      //      `showNotification()` calls): the browser's visibilityState goes
+      //      "visible" → "hidden" for the WHOLE WINDOW, every tab, 10 to 30 s after
+      //      a real notification is raised, and a hidden page never fires
+      //      requestAnimationFrame — so the next `settle()` or `click()` (both wait
+      //      on a frame) sits until the CDP timeout, "HARNESS ERROR … timed out".
+      //      Placed last, nothing after it needed a frame, which is why that hid
+      //      it. So the instrument records this call and swallows it
+      //      (`swSwallow`): what is asserted is what cook mode ASKED the platform
+      //      to show, which is the whole claim; (b) above is the one ring that
+      //      still reaches the platform, because "granted → showNotification on
+      //      the real registration → no error" is itself a thing to prove.
+      if (!usTimer) throw new Error(`no long timed step in ${COLLECTION} reads differently in US units, so 260/070's notification cannot be proven`);
+      const rawStep = usTimer.item.steps[usTimer.index];
+      const usStep = convertStep(rawStep, IMPERIAL_USAGE);
+      await setNotifications("granted");
+      await setZone("America/Chicago");
+      await goto(urlFor(usTimer.item), ".cook-start");
+      await untilStable(
+        async () => await evalPage(`navigator.serviceWorker.ready.then((r) => !!(r && r.active))`),
+        { label: "the service worker to become ACTIVE (US zone)" }
+      );
+      // After the goto, not before: the instrument is per document.
+      await evalPage(`window.__cookAlarm.swSwallow = true`);
+      await openCook();
+      await press("Home");
+      for (let i = 0; i < usTimer.index; i++) await click(".cook-next");
+      await click(".cook-timer-reset");
+      await click(".cook-timer-toggle");
+      await ringOut(usTimer.seconds);
+      // The notification is raised a tick AFTER the tone (it awaits the worker's
+      // registration), so wait for the call rather than read it the instant the
+      // oscillators have run.
+      const usRung = await settleUntil(snap, (s) => s.alarm.sw.length > 0, { timeout: 8000 });
+      const usBody = String(usRung.alarm.sw[0]?.options?.body);
+      report.check(
+        "…and a reader in the US gets it in their units, the same words the cook-mode face shows",
+        usStep !== rawStep && usBody.endsWith(`. ${usStep}`) && !usBody.includes(rawStep),
+        `body “${usBody}”`
+      );
+      await press("Escape");
+      await closed();
+      await setZone("Pacific/Auckland");
+      await setNotifications("prompt");
+
       // (c) Denied: the channel is gone, the other two are not, and the reader
       //     is told once — silence about a state they may not know they are in
       //     is a defect (ADR 0069, applied here by ADR 0071).
@@ -1993,38 +2053,6 @@ async function run(opts) {
       );
       await press("Escape");
       await closed();
-      await setNotifications("prompt");
-    }
-
-    if (longTimer) {
-      if (!usTimer) throw new Error(`no long timed step in ${COLLECTION} reads differently in US units, so 260/070's notification cannot be proven`);
-      const rawStep = usTimer.item.steps[usTimer.index];
-      const usStep = convertStep(rawStep, IMPERIAL_USAGE);
-      // LAST in the run, on purpose: ringing a second long timer in the US zone left
-      // state that wedged a later section's page (measured: `returnTo` timed out,
-      // twice), and a check that can only be placed last is still a check.
-      await setNotifications("granted");
-      await setZone("America/Chicago");
-      await goto(urlFor(usTimer.item), ".cook-start");
-      await untilStable(
-        async () => await evalPage(`navigator.serviceWorker.ready.then((r) => !!(r && r.active))`),
-        { label: "the service worker to become ACTIVE (US zone)" }
-      );
-      await openCook();
-      await press("Home");
-      for (let i = 0; i < usTimer.index; i++) await click(".cook-next");
-      await click(".cook-timer-reset");
-      await click(".cook-timer-toggle");
-      const usRung = await ringOut(usTimer.seconds);
-      const usBody = String(usRung.alarm.sw[0]?.options?.body);
-      report.check(
-        "…and a reader in the US gets it in their units, the same words the cook-mode face shows",
-        usStep !== rawStep && usBody.endsWith(`. ${usStep}`) && !usBody.includes(rawStep),
-        `body “${usBody}”`
-      );
-      await press("Escape");
-      await closed();
-      await setZone("Pacific/Auckland");
       await setNotifications("prompt");
     }
 
