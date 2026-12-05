@@ -1,6 +1,8 @@
-- [ ] **26b — Carry it across devices** `[S]` — falls out of Theme 12's personal
+- [~] **26b — Carry it across devices** `[S]` — falls out of Theme 12's personal
   transfer/sync for free if the store is shaped like the others; check that
   before designing anything bespoke.
+
+  (claimed 2026-12-05-1601, session 1523cc47, worktree faves-qr-1523-sync)
 
   🔎 **Checked 2026-10-17 (faves-b4): it does NOT fall out for free, and
   that was decided on purpose.** ADR 0154 §3 keeps saved orders outside

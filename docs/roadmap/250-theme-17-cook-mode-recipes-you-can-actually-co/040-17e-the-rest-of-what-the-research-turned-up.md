@@ -1,4 +1,11 @@
-- [ ] **17e — The rest of what the research turned up**
+- [x] **17e — The rest of what the research turned up**
+      ✅ **CLOSED 2026-12-05 (work run `1523cc47`): nothing is left.** Every
+      bullet below is shipped or has moved: the checklist, read-aloud,
+      ingredient-first search, the shopping list, personal notes and oven
+      conversion are shipped; substitutions moved to
+      [`070`](070-17f-substitute-an-ingredient.md). The one owner question
+      the shopping-list bullet carried (it does not sync) is now its own
+      item, [`120`](120-should-the-shopping-list-follow-you-across-devices.md).
       📌 **CLAIM RELEASED 2026-09-24 (session `3e87e0bf`).** The shopping-list
       bullet is shipped and struck below; **personal notes** and
       **substitutions** are untouched and still owed, so the bracket stays
