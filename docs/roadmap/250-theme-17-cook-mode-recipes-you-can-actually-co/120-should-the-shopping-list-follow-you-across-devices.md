@@ -1,4 +1,4 @@
-- [ ] 🎯 **Should the shopping list follow you across devices?** `[S]` — moved
+- [ ] **The shopping list follows you across devices** `[S]` — moved
       2026-12-05 out of 17e ([`040`](040-17e-the-rest-of-what-the-research-turned-up.md)),
       where it sat as a note: *"It does not sync across devices, for the same
       reason the order tally does not — sync's unit is a profile and this
@@ -11,3 +11,10 @@
   2026-10-18. The shopping list (ADR 0124) is the order tally's twin, so the
   same question applies, and the same build would answer it: an ADR, the store
   in the sync snapshot behind a schema bump, `sync_check` assertions.
+
+  ✅ **Owner's pick 2026-12-05 ~20:35 UTC** (work run `1523cc47`'s close,
+  an answer to offered options): *"Yes, sync it (Recommended)"*. Build it
+  as 26b was built: an ADR superseding ADR 0124's device-level scope, the
+  list moved into each person's profile and the sync snapshot behind a
+  schema bump (an older build pauses), `sync_check` assertions, and a cold
+  review queued afterwards (Fable, on his approval).
