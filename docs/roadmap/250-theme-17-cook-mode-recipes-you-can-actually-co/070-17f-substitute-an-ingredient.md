@@ -1,11 +1,33 @@
-- [~] **17f — substitute an ingredient, and carry the choice into the method**
+- [ ] **17f — substitute an ingredient, and carry the choice into the method**
       `[L][design][schema][safety]` — owner-raised 2026-12-03 (session
       `276ac42f`). Unclaimed. Takes over 17e's *Substitutions* bullet
       ([`040`](040-17e-the-rest-of-what-the-research-turned-up.md)), which was
       a one-line research note and is now pointed here.
 
-  (claimed 2026-12-05-1352, session 1523cc47, worktree faves-qr-1523-subs:
-  the research pass of §1 only, the substitute table; no code)
+  ✅ **§1's research pass landed 2026-12-05** (work run `1523cc47`; claim
+  released, the build is still open). `data/substitutes/generic.json`: 47
+  generic pairs from 24 fetched pages (nine university extension services,
+  King Arthur, Edmonds, Anchor and others), each with a ratio, the role it
+  works for and fails for, what changes, allergen and diet effect in the
+  repo's tag vocabulary, and its sources; schema and caveats in
+  `data/substitutes/README.md`. Nothing renders it.
+  - **Sources disagree on nine**, all figures kept (honey for sugar ¾ to
+    1 cup; baking powder per cup of self-raising flour 1¼ to 2 tsp;
+    aquafaba per egg 3 tbsp or ¼ cup; …).
+  - **The orchestrator tightened five allergen entries** the worker had
+    marked as removing an allergen that depends on the product (margarine,
+    NZ cornflour, which may be wheaten; oat milk and oats add gluten). Rule
+    now in the README: a label-dependent removal is never in `removes`.
+  - 🔎 **Of the owner's own examples, cornflour, buttermilk and almonds
+    appear in none of the 20 published recipes** (counted 2026-12-05);
+    eggs, butter, sugar, flour and milk are the common hits.
+  - **Owed before any build reads it:** a second reader of the allergen and
+    diet fields (they are the worker's classification of plain
+    ingredients, not quoted from the sources), and a `check_substitutes.py`
+    gate. Open for the build: a coconut tag and a seed tag (neither is in the
+    vocabulary), and whether to show a range where sources disagree.
+  - review: not warranted for the store alone; no code reads it. The 17f
+    build that first reads it carries the review bar, this store included.
 
   **The ask (owner, 2026-12-03, spelling corrected, verbatim otherwise):**
   *"In recipes we should be able to suggest substitute ingredients for a
