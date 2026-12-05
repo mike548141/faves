@@ -14,6 +14,11 @@
 //      with nothing beside it; a NZ reader sees `330ml` with nothing beside it.
 //   d) THE ORDER IS IN THE VENUE'S WORDS. No accessible name on the page (the heart,
 //      the rating, the Add button) carries the converted figure.
+//   e) THE OTHER SURFACES (ROADMAP 260/080; ADR 0176). A section heading and its jump
+//      chip and notes (hei's "Beer (330ml)"), a dish's `per 100 g` (Charley Noble) and an
+//      add-on option's label in the picker (Hotel Bristol's 500ml / 1L water) carry the
+//      US reader's figure beside the venue's words; a NZ reader's page is untouched; and
+//      the ORDER LINE, built from the choice the reader made, still says 1L, with no figure.
 //
 // Expected strings are written out in full, worked from the ADR's definitions, not
 // recomputed from menu-units.js (an oracle that is the code agrees with it by
@@ -48,7 +53,7 @@ const HELP = `Faves measure check — a dish's own measures, beside the menu's w
 
 Serves site/ locally, launches Google Chrome headless on a throwaway profile at
 390 px, and opens three menus (a pizza shop, a café with cup sizes, McDonald's)
-and a drinks menu, as a New Zealand reader and as a US reader, switching the
+a drinks menu, a beer section, a steakhouse and a water picker, as a New Zealand reader and as a US reader, switching the
 Settings units live. Asserts the figure is BESIDE the venue's words, a dish marked
 a name is untouched, a measure already in the reader's units gets nothing beside
 it, and no accessible name carries the converted figure.
@@ -159,6 +164,77 @@ async function run(opts) {
     page = await evalPage(READ);
     report.check("a US reader sees Coke 330ml with its US figure beside it (330 ml = 11 fl oz)", page.names.includes("Coke 330ml (11 fl oz)"), JSON.stringify(page.names.filter((n) => n.includes("330ml")).slice(0, 3)));
     report.check("…and no accessible name or tooltip on the page carries a converted figure (the order is in the venue's words)", !page.labels.some((l) => /fl oz\)/.test(l ?? "")), JSON.stringify(page.labels.filter((l) => /330ml/.test(l ?? "")).slice(0, 3)));
+
+    // --- (e) a section heading, its jump chip and its note: hei's beer section ----------
+    await open("hei");
+    const SECTIONS = `(() => {
+      const t = (e) => e.textContent.replace(/\\s+/g, " ").trim();
+      const sec = document.querySelector("#section-beer-330ml");
+      return {
+        heading: sec ? t(sec.querySelector(".section-title")) : null,
+        notes: sec ? [...sec.querySelectorAll(".section-note")].map(t) : [],
+        chips: [...document.querySelectorAll(".section-link")].map(t).filter((x) => /^Beer/.test(x)),
+        anchors: [...document.querySelectorAll(".menu-section")].map((e) => e.id),
+      };
+    })()`;
+    await setUnits("metric");
+    let sec = await evalPage(SECTIONS);
+    report.check("a NZ reader's section heading, chip and note are the venue's words, nothing beside them", sec.heading === "Beer (330ml)" && sec.chips.includes("Beer (330ml)") && sec.notes.includes("330ml."), JSON.stringify(sec));
+    await setUnits("imperial");
+    sec = await evalPage(SECTIONS);
+    report.check("a US reader's heading carries the figure beside the venue's words (in a bracket, so a square one)", sec.heading === "Beer (330ml [11 fl oz])", JSON.stringify(sec.heading));
+    report.check("…the jump chip reads like the heading it lands on, and the note has its figure", sec.chips.includes("Beer (330ml [11 fl oz])") && sec.notes.includes("330ml (11 fl oz)."), JSON.stringify(sec));
+    report.check("…and the anchor is still the stored id, not the drawn words", sec.anchors.includes("section-beer-330ml"), JSON.stringify(sec.anchors.filter((a) => /beer/.test(a))));
+
+    // --- (e) `per 100 g` -------------------------------------------------------------
+    await open("charley-noble");
+    const UNIT = `[...document.querySelectorAll(".dish-unit")].map((e) => e.textContent.replace(/\\s+/g, " ").trim())`;
+    await setUnits("metric");
+    let units = await evalPage(UNIT);
+    report.check("a NZ reader's unit price says per 100 g and nothing more", units.includes("per 100 g") && !units.some((u) => /oz/.test(u)), JSON.stringify(units));
+    await setUnits("imperial");
+    units = await evalPage(UNIT);
+    report.check("a US reader's says per 100 g (3½ oz): 100 g = 3.53 oz", units.includes("per 100 g (3½ oz)"), JSON.stringify(units));
+
+    // --- (e) an add-on option's label, and the order line it must NOT reach ---------------
+    await open("hotel-bristol");
+    await setUnits("imperial");
+    await evalPage(`localStorage.removeItem("faves.order.v1"); true`);
+    await evalPage(`(() => { const li = [...document.querySelectorAll("li.dish")].find((d) => d.querySelector(".dish-name-text")?.textContent.includes("Voyage Water")); li.id = "measure-probe"; return !!li; })()`);
+    await driver.click("#measure-probe .dish-addons-summary");
+    const PICKER = `(() => {
+      const box = document.querySelector("#measure-probe .dish-addons");
+      const t = (e) => e.textContent.replace(/\\s+/g, " ").trim();
+      return {
+        labels: [...box.querySelectorAll(".addon-option-name")].map(t),
+        values: [...box.querySelectorAll("input.addon-input")].map((i) => i.value),
+      };
+    })()`;
+    let picker = await evalPage(PICKER);
+    report.check("a US reader's picker labels carry the figure beside the venue's size (500ml (17 fl oz), 1L (34 fl oz))", picker.labels.includes("500ml (17 fl oz)") && picker.labels.includes("1L (34 fl oz)"), JSON.stringify(picker.labels));
+    report.check("…and the radio's VALUE, what the choice is recorded as, is the venue's word", picker.values.includes("1L") && picker.values.includes("500ml") && !picker.values.some((v) => /fl oz/.test(v)), JSON.stringify(picker.values));
+    await driver.click("#measure-probe .addon-option", "1L");
+    await driver.click("#measure-probe .addon-stepper .stepper-add");
+    await driver.click(".order-fab");
+    await untilPresent(async () => await evalPage(`!!document.querySelector("dialog.order-sheet[open] .order-line")`), { label: "the order sheet to show the line" });
+    const ORDER = `(() => {
+      const sheet = document.querySelector("dialog.order-sheet");
+      const stored = JSON.parse(localStorage.getItem("faves.order.v1") || "[]");
+      return {
+        stored: stored.flatMap((l) => (l.options || []).map((o) => o.name)),
+        shown: [...sheet.querySelectorAll(".order-line")].map((e) => e.textContent.replace(/\\s+/g, " ").trim()),
+      };
+    })()`;
+    const ordered = await evalPage(ORDER);
+    report.check("the ORDER LINE keeps the venue's word: the stored choice is 1L, with no figure", ordered.stored.length === 1 && ordered.stored[0] === "1L", JSON.stringify(ordered.stored));
+    report.check("…and what the order sheet SHOWS for it carries no converted figure either", ordered.shown.length > 0 && ordered.shown.some((l) => l.includes("1L")) && !ordered.shown.some((l) => /fl oz/.test(l)), JSON.stringify(ordered.shown));
+    await evalPage(`document.querySelector("dialog.order-sheet")?.close(); true`);
+    // The units change re-draws the whole menu, picker included, so the dish is found again.
+    await setUnits("metric");
+    await evalPage(`(() => { const li = [...document.querySelectorAll("li.dish")].find((d) => d.querySelector(".dish-name-text")?.textContent.includes("Voyage Water")); li.id = "measure-probe"; return !!li; })()`);
+    await driver.click("#measure-probe .dish-addons-summary");
+    picker = await evalPage(PICKER);
+    report.check("a NZ reader's picker has the venue's sizes and nothing beside them", picker.labels.includes("500ml") && picker.labels.includes("1L") && !picker.labels.some((l) => /fl oz/.test(l)), JSON.stringify(picker.labels));
 
     return report.summary(SITE) ? 0 : 1;
   } finally {
