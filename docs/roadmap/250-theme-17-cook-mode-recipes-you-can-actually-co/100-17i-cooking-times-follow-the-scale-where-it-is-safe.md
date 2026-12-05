@@ -1,9 +1,30 @@
-- [~] **17i — cooking times follow the scale, where it can be done safely**
+- [ ] **17i — cooking times follow the scale, where it can be done safely**
       `[L][design][data][safety]` — owner-reopened 2026-12-03 (session
       `276ac42f`). Unclaimed. Something to work on later, in his words.
 
-  (claimed 2026-12-05-1401, session 1523cc47, worktree faves-qr-1523-times:
-  the research pass only, a sourced food-safety rule per case; no code)
+  ✅ **The research pass landed 2026-12-05** (work run `1523cc47`; claim
+  released, the build still waits for the owner).
+  `data/cooking-times/scaling-rules.json` holds 18 cases from 22 fetched
+  sources (NZ MPI, FSANZ, UK FSA, USDA FSIS, extension services, America's
+  Test Kitchen, King Arthur); `data/cooking-times/README.md` maps the 20
+  recipes to cases. Nothing renders it.
+  - 🔑 **No source supports computing a new finish time for any case.** The
+    honest build shows the recipe's time with a direction (*check from
+    about half*, *longer, no formula*) and the doneness cue, never a new
+    number.
+  - **The safety floor below is refined, not overturned:** "never shorter"
+    holds for meat, poultry and egg-set dishes; a cake that merely contains
+    egg may be *checked* sooner (King Arthur), so the rule is *never a
+    shorter finish time*, with an earlier first check allowed.
+  - **The authorities disagree on core temperatures** (poultry and mince
+    75 °C in NZ and Australia, 74 °C US, 70 °C for 2 minutes UK; whole
+    roasts), so a build must pick one source per reader's region, and that
+    is the owner's call.
+  - 🔎 **None of the 20 recipes states a core temperature**; one states a
+    skewer test. Flagged for the owner, outside scaling: the lava cakes are
+    meant to leave a runny centre, under USDA's 71 °C floor for egg dishes.
+  - review: not warranted for the store alone; no code reads it. The build
+    that reads it carries the bar.
 
   💬 **2026-12-05, work run `1523cc47`, at its start:** asked *"Start its
   food-safety research pass this run, or leave it until you say?"*, the owner
