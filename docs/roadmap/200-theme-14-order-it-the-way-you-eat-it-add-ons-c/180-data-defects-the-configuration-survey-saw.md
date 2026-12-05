@@ -1,4 +1,4 @@
-- [ ] **Data defects the configuration survey saw in passing** `[S][data]` —
+- [~] **Data defects the configuration survey saw in passing** `[S][data]` —
   found by `200/100`'s survey and listed in full in
   [its review](../../reviews/2026-10-03-0759-dish-configuration-survey.md)
   § *Defects seen in passing*.
@@ -6,6 +6,8 @@
   observation of our record, and a correction overwrites while a venue's
   change appends (CLAUDE.md, *Refreshing a menu*). So open the intake for
   each one before touching it.
+
+  (claimed 2026-12-05-1619, session 1523cc47, worktree faves-qr-1523-kebab)
 
   Contents:
   - four prices that look mistyped: Noodle Canteen Sambal chicken $13.50

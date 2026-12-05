@@ -1,4 +1,4 @@
-- [ ] ⏳ **33e — booking links withheld at 33a, and why** `[S][data]` —
+- [~] **33e — booking links withheld at 33a, and why** `[S][data]` —
       filed 2026-10-18 by `faves-b4` from 33a's hand-back (ADR 0165 lists
       each venue and its reason).
   - **Now Book It is not loading** (Charley Noble, Rock Yard, The Victoria
@@ -12,3 +12,5 @@
     home for links, which is a schema question, not a data one.
   - A scheduled liveness re-check (Theme 31's 31c, unbuilt) would cover all
     booking links; a dead booking link fails someone at the moment they commit.
+
+  (claimed 2026-12-05-1619, session 1523cc47, worktree faves-qr-1523-booking)

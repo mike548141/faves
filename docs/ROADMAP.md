@@ -33,7 +33,7 @@ line, so they overlap Open and Claimed.
 | ✅ [Theme 11 — Recipes as personal content (owner-raised 2026-07-29) — owner-gated](roadmap/170-theme-11-recipes-as-personal-content-owner-rai/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 12 — Export your data (owner-raised 2026-08-08)](roadmap/180-theme-12-export-your-data-owner-raised-2026-08/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 13 — What the time dimension unlocks (owner-raised 2026-08-08)](roadmap/190-theme-13-what-the-time-dimension-unlocks-owner/README.md) | 0 | 0 | 0 | 0 |
-| [Theme 14 — Order it the way you eat it: add-ons & customisation (owner-raised 2026-08-09)](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/README.md) | 6 | 0 | 1 | 0 |
+| [Theme 14 — Order it the way you eat it: add-ons & customisation (owner-raised 2026-08-09)](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/README.md) | 5 | 1 | 1 | 0 |
 | ✅ [Theme 27 — Search ranking: a name match is not a cuisine match (2026-08-16)](roadmap/210-theme-27-search-ranking-a-name-match-is-not-a/README.md) | 0 | 0 | 0 | 0 |
 | [Theme 26 — Saved orders: the usual (owner-raised 2026-08-16)](roadmap/220-theme-26-saved-orders-the-usual-owner-raised-2/README.md) | 0 | 1 | 0 | 0 |
 | [Theme 15 — UI consistency, navigation & layout (owner-raised 2026-08-09)](roadmap/230-theme-15-ui-consistency-navigation-layout-owne/README.md) | 3 | 0 | 0 | 0 |
@@ -53,7 +53,7 @@ line, so they overlap Open and Claimed.
 | [Theme 30 — a venue has *menus*, plural (owner-raised 2026-08-16)](roadmap/370-theme-30-a-venue-has-menus-plural-owner-raised/README.md) | 1 | 0 | 0 | 0 |
 | ✅ [Theme 31 — the venue's own ordering app (owner-raised 2026-08-16)](roadmap/380-theme-31-the-venue-s-own-ordering-app-owner-ra/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 32 — activity history: what changed, and what *you* changed (owner-raised 2026-08-16)](roadmap/390-theme-32-activity-history-what-changed-and-wha/README.md) | 0 | 0 | 0 | 0 |
-| [Theme 33 — reservations (owner-raised 2026-08-16)](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/README.md) | 4 | 0 | 0 | 1 |
+| [Theme 33 — reservations (owner-raised 2026-08-16)](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/README.md) | 3 | 1 | 0 | 0 |
 | ✅ [Theme 34 — every section addressable by URL (owner-raised 2026-08-16)](roadmap/410-theme-34-every-section-addressable-by-url-owne/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Owner rulings — 2026-08-16 (close of the in-flight-residue session)](roadmap/420-owner-rulings-2026-08-16-close-of-the-in-fligh/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Owner rulings — 2026-08-16 (end of the branch-picker session)](roadmap/430-owner-rulings-2026-08-16-end-of-the-branch-pic/README.md) | 0 | 0 | 0 | 0 |
@@ -68,7 +68,7 @@ line, so they overlap Open and Claimed.
 | [Theme 40 — mobile venues: food trucks, roadside stalls and market days (owner-raised 2026-11-14)](roadmap/520-theme-40-mobile-venues-food-trucks-roadside-stalls-and-market-days-owner-raised-2026-11-14/README.md) | 3 | 0 | 0 | 0 |
 | [Theme 41 — provider, branch and menu, each with a time dimension (owner-raised 2026-11-15)](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/README.md) | 4 | 0 | 1 | 0 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 88 | 2 | 18 | 8 |
+| **All sections** | 86 | 4 | 18 | 7 |
 
 ## 🎯 TWO STRUCTURAL OWNER RULINGS — 2026-08-16 23:15 UTC
 
@@ -132,7 +132,7 @@ line, so they overlap Open and Claimed.
 - [ ] [14g — Extras you cannot configure until the dish is ordered](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/030-14g-extras-you-cannot-configure-until-the-dish.md)
 - [ ] [A fee that is not a dish: takeaway containers and cups](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/150-a-fee-that-is-not-a-dish.md)
 - [ ] 🎯 [A swap is not an extra: name what it replaces](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/160-a-swap-is-not-an-extra.md)
-- [ ] [Data defects the configuration survey saw in passing](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/180-data-defects-the-configuration-survey-saw.md)
+- [~] [Data defects the configuration survey saw in passing](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/180-data-defects-the-configuration-survey-saw.md)
 
 ## Theme 26 — Saved orders: the usual (owner-raised 2026-08-16)
 
@@ -220,7 +220,7 @@ line, so they overlap Open and Claimed.
 - [ ] [33b — the reservation note, which is the actual feature](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/020-33b-the-reservation-note-which-is-the-actual-f.md)
 - [ ] [33c — several at once](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/030-33c-several-at-once-s-design-depends-on-33b.md)
 - [ ] 🛑 [33d — a real integration](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/040-33d-a-real-integration-xl-owner-gated-and-agai.md)
-- [ ] ⏳ [33e — booking links withheld at 33a, and why](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/050-33e-booking-links-withheld.md)
+- [~] (claimed 2026-12-05-1619, session 1523cc47, worktree faves-qr-1523-booking) [33e…](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/050-33e-booking-links-withheld.md)
 
 ## Theme 36 — cooking is not ordering (owner-raised 2026-08-16)
 
