@@ -1,6 +1,9 @@
-- [ ] **18e — every measure a recipe shows converts, not only the ingredient
+- [~] **18e — every measure a recipe shows converts, not only the ingredient
       line** `[M][design][data]` — owner-raised 2026-12-03 (session
       `276ac42f`). Unclaimed.
+
+  (claimed 2026-12-05-1352, session 1523cc47, worktree faves-qr-1523-steps:
+  part (a), measures in the method prose for a US-customary reader)
 
   **The ask (owner, 2026-12-03, spelling corrected):** *"A user's preferences
   should change (re-calculate) the weights and measures used in a recipe (e.g.

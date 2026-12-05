@@ -1,8 +1,11 @@
-- [ ] **17f — substitute an ingredient, and carry the choice into the method**
+- [~] **17f — substitute an ingredient, and carry the choice into the method**
       `[L][design][schema][safety]` — owner-raised 2026-12-03 (session
       `276ac42f`). Unclaimed. Takes over 17e's *Substitutions* bullet
       ([`040`](040-17e-the-rest-of-what-the-research-turned-up.md)), which was
       a one-line research note and is now pointed here.
+
+  (claimed 2026-12-05-1352, session 1523cc47, worktree faves-qr-1523-subs:
+  the research pass of §1 only, the substitute table; no code)
 
   **The ask (owner, 2026-12-03, spelling corrected, verbatim otherwise):**
   *"In recipes we should be able to suggest substitute ingredients for a
