@@ -22,8 +22,8 @@
     two-device tests were written by the same run as the code.
 
   What a reviewer should attack: the "no list is no opinion" rule against a
-  base written by a pre-26b build (a delete there resurrects, by design:
-  is that the right side to err on?); the deterministic tie-break when both
+  base written by a pre-26b build (a delete there resurrects, by design,
+  erring towards keeping); the deterministic tie-break when both
   sides edit one order; the 60-order cap cutting the same orders on both
   ends; the schema bump's cost (a pre-26b build pauses on every snapshot
   this build writes and refuses its backup file); and whether `heartChange`
