@@ -1,9 +1,11 @@
-- [ ] **18e follow-ups: three shapes the step rewrite leaves odd** `[S][ux]` —
+- [~] **18e follow-ups: three shapes the step rewrite leaves odd** `[S][ux]` —
       found 2026-12-05 by the build of
       [`050`](050-18e-every-measure-a-recipe-shows-not-only-the-ingredient-line.md)
       (work run `1523cc47`; ADR 0172 records each). None is in today's 20
       recipes, so no reader sees one yet; a personal recipe (Theme 11) or a
       new one could.
+
+  (claimed 2026-12-05-1459, session 1523cc47, worktree faves-qr-1523-tins)
 
   1. **A length with no tin word after it** reads `a 20cm cake` →
      `an 8 inches cake`: the attributive `-inch` form is used only before a
