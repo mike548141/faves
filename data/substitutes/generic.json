@@ -416,10 +416,10 @@
       "allergenEffect": {
         "adds": [],
         "addsByVariant": {},
-        "removes": [
-          "contains-gluten"
-        ],
-        "checkLabel": []
+        "removes": [],
+        "checkLabel": [
+          "contains-gluten unless the pack says maize or gluten free (wheaten cornflour is wheat starch)"
+        ]
       },
       "dietEffect": {
         "v": "holds",
@@ -654,19 +654,21 @@
             "contains-nuts"
           ],
           "pea milk": [],
-          "oat milk": []
+          "oat milk": [
+            "contains-gluten"
+          ]
         },
         "removes": [
           "contains-dairy"
         ],
         "checkLabel": [
-          "oat milk: contains-gluten unless the pack says gluten free"
+          "oat milk: gluten-free only if the pack says so"
         ]
       },
       "dietEffect": {
         "v": "holds",
         "vg": "holds",
-        "gf": "holds",
+        "gf": "check-label",
         "df": "holds"
       },
       "safety": "Allergen depends on the milk: soy adds contains-soy; almond or cashew milk is a tree nut (Plunket lists almonds and cashews as tree nuts); oat milk needs a label check for gluten.",
@@ -1572,7 +1574,9 @@
           "almond or cashew milk": [
             "contains-nuts"
           ],
-          "oat milk": [],
+          "oat milk": [
+            "contains-gluten"
+          ],
           "rice milk": [],
           "coconut milk": []
         },
@@ -1580,14 +1584,14 @@
           "contains-dairy"
         ],
         "checkLabel": [
-          "oat milk: contains-gluten unless the pack says gluten free",
-          "coconut milk: not in the repo's allergen vocabulary"
+          "coconut milk: not in the repo's allergen vocabulary",
+          "oat milk: gluten-free only if the pack says so"
         ]
       },
       "dietEffect": {
         "v": "holds",
         "vg": "holds",
-        "gf": "holds",
+        "gf": "check-label",
         "df": "holds"
       },
       "safety": "Allergen depends on the milk: soy adds contains-soy, almond and cashew are tree nuts, oat needs a gluten check. Choose unsweetened for savoury dishes (sweetness was not assessed by the source).",
@@ -1927,11 +1931,9 @@
       "allergenEffect": {
         "adds": [],
         "addsByVariant": {},
-        "removes": [
-          "contains-dairy"
-        ],
+        "removes": [],
         "checkLabel": [
-          "contains-dairy (some margarines contain milk)"
+          "contains-dairy unless the pack says dairy free (some margarines contain milk)"
         ]
       },
       "dietEffect": {
@@ -3335,20 +3337,22 @@
       ],
       "changes": "Crunch without the nut flavour.",
       "allergenEffect": {
-        "adds": [],
+        "adds": [
+          "contains-gluten"
+        ],
         "addsByVariant": {},
         "removes": [
           "contains-nuts",
           "contains-peanuts"
         ],
         "checkLabel": [
-          "contains-gluten (oats are a gluten-containing cereal and may be cross-contaminated)"
+          "oats may be cross-contaminated; a gluten-free claim needs a pack labelled gluten free"
         ]
       },
       "dietEffect": {
         "v": "holds",
         "vg": "holds",
-        "gf": "check-label",
+        "gf": "breaks",
         "df": "holds"
       },
       "safety": "Removes whichever nut the original had (inferred from the nut's own tag). Oats need a certified gluten-free pack for a gluten-free claim.",

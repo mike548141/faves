@@ -56,7 +56,12 @@ source gives a ratio, so **none is offered**; a build must not invent one).
 through `addons.js`'s union. `adds` is what the substitute **certainly** brings;
 `addsByVariant` is what a named variant brings (almond milk is a tree nut, soy
 milk is soy); `removes` is what the original carried that the substitute does
-not; `checkLabel` is what depends on the product on the shelf.
+not; `checkLabel` is what depends on the product on the shelf. 🛑 **A removal
+that depends on the label is never in `removes`**: margarine may carry milk and
+NZ cornflour may be wheaten, so both list their allergen under `checkLabel`
+and remove nothing. (Tightened 2026-12-05 by the run's orchestrator on five
+entries: cornflour for flour, the two plant milks' oat variant, margarine and
+browned oats, which add gluten rather than leave it to the label.)
 
 **Diet effects describe the substitute as written**, never a promise about the
 dish. `holds` means the substitute is inherently suitable for that claim,
