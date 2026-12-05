@@ -1494,6 +1494,20 @@ async function run(opts) {
     };
     const shortTimer = findTimed((d) => d <= NOTIFY_OVER_SECONDS);
     const longTimer = findTimed((d) => d > NOTIFY_OVER_SECONDS);
+    // A long timer whose step READS DIFFERENTLY in US units (a bake with a °C), for
+    // the notification's US assertion (260/070): the step of `longTimer` need not
+    // carry a measure, and an assertion over a step that cannot change proves nothing.
+    const usTimer = (() => {
+      for (const it of [recipe, ...items]) {
+        for (let i = 0; i < (it.steps || []).length; i++) {
+          const d = stepDuration(it.steps[i]);
+          if (d != null && d > NOTIFY_OVER_SECONDS && convertStep(it.steps[i], IMPERIAL_USAGE) !== it.steps[i]) {
+            return { item: it, index: i, seconds: d };
+          }
+        }
+      }
+      return null;
+    })();
     const urlFor = (item) => `${base}/recipe.html?id=${COLLECTION}&dish=${slug(item.name)}`;
 
     /** Open `item`, walk to its timed step, and start the countdown there.
@@ -1743,39 +1757,11 @@ async function run(opts) {
       //      reader at the bench was told "20cm" and "180°C" by a system alert
       //      over a screen that said inches and °F. A New Zealand reader
       //      (the ring above) must still get the step exactly as written.
-      const rawStep = longTimer.item.steps[longTimer.index];
-      const usStep = convertStep(rawStep, IMPERIAL_USAGE);
       report.check(
         "the notification gives a New Zealand reader the step exactly as the recipe wrote it",
-        String(raised?.options?.body).endsWith(`. ${rawStep}`),
+        String(raised?.options?.body).endsWith(`. ${longTimer.item.steps[longTimer.index]}`),
         `body “${raised?.options?.body}”`
       );
-      if (usStep !== rawStep) {
-        await setZone("America/Chicago");
-        await goto(urlFor(longTimer.item), ".cook-start");
-        await untilStable(
-          async () => await evalPage(`navigator.serviceWorker.ready.then((r) => !!(r && r.active))`),
-          { label: "the service worker to become ACTIVE (US zone)" }
-        );
-        await openCook();
-        await press("Home");
-        for (let i = 0; i < longTimer.index; i++) await click(".cook-next");
-        await click(".cook-timer-reset");
-        await click(".cook-timer-toggle");
-        const usRung = await ringOut(longTimer.seconds);
-        const usBody = String(usRung.alarm.sw[0]?.options?.body);
-        report.check(
-          "…and a reader in the US gets it in their units, the same words the cook-mode face shows",
-          usBody.endsWith(`. ${usStep}`) && !usBody.includes(rawStep),
-          `body “${usBody}”`
-        );
-        await press("Escape");
-        await closed();
-        await setZone("Pacific/Auckland");
-      } else {
-        report.step(`SKIPPED the US notification assertion — “${longTimer.item.name}” step ${longTimer.index + 1} reads the same in US units`);
-      }
-
       // (c) Denied: the channel is gone, the other two are not, and the reader
       //     is told once — silence about a state they may not know they are in
       //     is a defect (ADR 0069, applied here by ADR 0071).
@@ -2007,6 +1993,38 @@ async function run(opts) {
       );
       await press("Escape");
       await closed();
+      await setNotifications("prompt");
+    }
+
+    if (longTimer) {
+      if (!usTimer) throw new Error(`no long timed step in ${COLLECTION} reads differently in US units, so 260/070's notification cannot be proven`);
+      const rawStep = usTimer.item.steps[usTimer.index];
+      const usStep = convertStep(rawStep, IMPERIAL_USAGE);
+      // LAST in the run, on purpose: ringing a second long timer in the US zone left
+      // state that wedged a later section's page (measured: `returnTo` timed out,
+      // twice), and a check that can only be placed last is still a check.
+      await setNotifications("granted");
+      await setZone("America/Chicago");
+      await goto(urlFor(usTimer.item), ".cook-start");
+      await untilStable(
+        async () => await evalPage(`navigator.serviceWorker.ready.then((r) => !!(r && r.active))`),
+        { label: "the service worker to become ACTIVE (US zone)" }
+      );
+      await openCook();
+      await press("Home");
+      for (let i = 0; i < usTimer.index; i++) await click(".cook-next");
+      await click(".cook-timer-reset");
+      await click(".cook-timer-toggle");
+      const usRung = await ringOut(usTimer.seconds);
+      const usBody = String(usRung.alarm.sw[0]?.options?.body);
+      report.check(
+        "…and a reader in the US gets it in their units, the same words the cook-mode face shows",
+        usStep !== rawStep && usBody.endsWith(`. ${usStep}`) && !usBody.includes(rawStep),
+        `body “${usBody}”`
+      );
+      await press("Escape");
+      await closed();
+      await setZone("Pacific/Auckland");
       await setNotifications("prompt");
     }
 
