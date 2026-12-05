@@ -1451,17 +1451,21 @@ bearer sync code (Theme 9 v2, below). The feature stores:
   (store + sanitiser), `saved-recall.js` (pure: resolve a saved order against a
   venue's live record), `saved-orders-ui.js` (the save control in the order
   sheet; the list-and-recall block on the venue's menu page). A named order for
-  one venue, **per person**, on this device only. A line stores dish id and
-  add-on option ids (plus a name/price snapshot), never a name or position as an
-  identity; recall re-prices from today's menu and skips-and-names any line that
+  one venue, **per person**, synced between that person's own devices. A line
+  stores dish id and add-on option ids (plus a name/price snapshot), never a name
+  or position as an identity; recall re-prices from today's menu and
+  skips-and-names any line that
   no longer resolves (except a line missing a now-compulsory choice, which is
   landed and flagged, ADR 0158). A line that resolves at a different unit price is
   landed at today's and reported in `changed` (Theme 26c) — up or down, said in
   words — judged against the saved snapshot; no snapshot, no claim.
-  Deliberately outside `SCOPED_BASE_KEYS` (so it
-  never syncs or migrates, like the cook ticks) but inside the profile-delete purge; the
-  backup file carries it as a named per-person `savedOrders` field, only when
-  `collectPersonalData(…, { localOnly: true })` — which sync never passes.
+  **Synced since 26b (ADR 0177, superseding 0154 §3):** a named per-person
+  `savedOrders` field in the snapshot, beside `SCOPED_BASE_KEYS` and not in it (so
+  the store's sanitiser stays on the path), inside the profile-delete purge, merged
+  by `mergeSavedOrders` — three-way by order id, an edit beats a delete, two orders
+  sharing a name are both kept — and stamped `STORE_SCHEMA.savedOrders: 2` so an
+  older build pauses rather than syncing around it. A copy with no list is "no
+  opinion". The backup file carries it as the same named field.
 - **Activity log** (`faves.activity.v1`, Theme 32a/32d, ADR 0164): `activity.js` —
   an append-only ring buffer of `{ at, kind, subject: { venue?, dish?, label? },
   from, to }`, the newest `ACTIVITY_CAP` (500) kept, the label snapshotted at write

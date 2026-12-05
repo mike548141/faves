@@ -8,6 +8,15 @@ content freshness separately from this file.
 
 ## [Unreleased]
 
+### Added
+- **Your saved orders now follow you to your other devices.** Save "my Subway" on
+  your phone and it is on your laptop after the next sync, and an edit or a delete
+  on one reaches the other. They are per person, like your favourites, and travel
+  only between devices that share your sync code (end-to-end encrypted, as the rest
+  is). Delete everything on one device deletes them on the others too. A device
+  that has not been updated yet will say "Update Faves to keep syncing" until it is;
+  nothing on it is lost.
+
 ### Changed
 - **Doubling a recipe now tells you what tin to use.** Choose 2× on a recipe that
   names a tin and the step keeps the recipe's own words and adds a suggestion beside

@@ -2041,3 +2041,13 @@ deliberation those compact docs omit.
   `addons-ui.js` becomes the second module allowed to import the converter. A
   spelled-out `metre` converts for a US reader (`a metre (39 inches) box`); a bare
   `m` never does. A group's name and a photograph's alt stay as written.
+- [0177](0177-saved-orders-sync-between-a-persons-own-devices.md) —
+  **Saved orders sync between a person's own devices** (`220/020`, 26b,
+  owner-ruled "YES, SYNC IT" 2026-10-18). Supersedes 0154 §3 only. A named
+  per-person `savedOrders` field in the sync snapshot (beside `SCOPED_BASE_KEYS`,
+  not in it, so the store's own sanitiser stays on the path), merged three-way by
+  order id like a rating (not `mergeSet`, because an order is edited in place; an
+  edit beats a delete; two orders sharing a name are both kept). `STORE_SCHEMA.savedOrders`
+  goes 1 → 2 so an older build pauses ("Update Faves") instead of syncing around
+  the store; a copy with no list is "no opinion", never "none". Every enumerating
+  table is walked in the record; Delete everything still reaches it (0167).
