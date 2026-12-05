@@ -33,6 +33,12 @@ content freshness separately from this file.
   it. Where the measure IS the name, as with McDonald's Quarter Pounder, the
   name is left exactly as it is. Only the menu screen shows the figure: your
   order, favourites and search still use the venue's words.
+- **Section headings, notes, unit prices and add-on sizes now show your units too.**
+  The same beside-the-menu's-words rule as a dish: a US reader sees a drinks section
+  headed "Beer (330ml [11 fl oz])", a steak "per 100 g (3½ oz)", a bottle-size choice
+  "1L (34 fl oz)", and "a metre (39 inches) box". What you order is still recorded in
+  the venue's words ("1L"). A bare "m" is never read as a metre, since it is as often
+  minutes. New Zealand readers see no change: these are all metric already.
 - **A recipe's method now speaks your units, not just its ingredient list.** If
   your cooking units are US customary, a step that says "Prepare a 20cm cake tin"
   now reads "Prepare an 8-inch cake tin", "roll out to about 4–5mm" reads "3/16

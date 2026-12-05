@@ -2032,3 +2032,12 @@ deliberation those compact docs omit.
   test; a count scales by count. In the reader's units through `convertStep`; no
   cooking time is shown or changed (17i). One function, `showStep`, for the page and
   cook mode.
+- [0176](0176-headings-notes-per-100-g-and-add-on-labels-convert-beside.md) —
+  **Section headings, notes, `per 100 g` and add-on labels convert beside too; a
+  spelled-out metre converts** (`260/080`). Extends 0173: a US reader sees `Beer
+  (330ml [11 fl oz])` (heading and its jump chip), `330ml (11 fl oz)` in a note,
+  `per 100 g (3½ oz)`, and `1L (34 fl oz)` as an add-on label in the picker; the
+  radio's value, the order line, the cart and the share text keep `1L`.
+  `addons-ui.js` becomes the second module allowed to import the converter. A
+  spelled-out `metre` converts for a US reader (`a metre (39 inches) box`); a bare
+  `m` never does. A group's name and a photograph's alt stay as written.
