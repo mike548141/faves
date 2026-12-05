@@ -50,3 +50,14 @@ Stopped on **economics**: the run filled its context once, and what is left
 that can move without the owner is `530/020` (branch kind, `[M][schema][ux]`,
 design questions inside) and the rest of `340/430`, both better started fresh.
 No successor started.
+
+## At the close: the owner's picks, and one new item
+
+- Fable: `220/040` and `250/110` join the next weekly drain ("Both, next
+  drain (Recommended)").
+- 18f's US brackets stay as built, drinks included (123 dishes, 10 venues).
+- GB stays metric for cooking; 18e's last fork closed.
+- The shopping list syncs (`250/120` is now a build).
+- The lava cakes' runny centre stays unannotated ("Leave as is").
+- Filed `260/090` from his own ask: choose a locale rather than metric or
+  imperial, because the per-feature unit questions keep recurring. File only.
