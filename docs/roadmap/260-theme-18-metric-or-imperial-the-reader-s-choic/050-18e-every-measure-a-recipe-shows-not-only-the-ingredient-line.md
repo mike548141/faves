@@ -82,6 +82,8 @@
 
   **Open, for the owner when built (not asked now):** whether GB should get
   cups (ADR 0170 kept it metric for cooking).
+  ✅ **Settled 2026-12-05 ~20:30 UTC** (work run `1523cc47`'s close, an
+  answer to offered options): *"Keep GB metric (Recommended)"*. No change.
 
   **Surfaces:** the recipe page, cook mode (and its per-step ingredients), the
   shopping list (ADR 0124), and 17c's quantities inside the step when that
