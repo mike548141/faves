@@ -1996,3 +1996,12 @@ deliberation those compact docs omit.
   estimates are removed from `data/`, on the owner's pick "Remove completely".
   Git history keeps the old text, accepted. The tool that read those rows
   refuses for them by design.
+- [0172](0172-method-step-measures-convert-for-a-us-reader.md) —
+  **Measures in method steps convert within one dimension, for a US reader**
+  (`260/050` (a), 18e). Tins, thicknesses, cups and weights inside a step's prose
+  are rewritten at render time for exactly the readers 0170 converts, by formula
+  and never across volume and weight: a tin to the nearest whole inch within 6%
+  (20 cm is an 8-inch tin), any other length to a ruler grid (4–5 mm is 3/16
+  inch), volume and weight by 0170's own `spell`. One function (`convertStep`)
+  serves the recipe page, cook mode and the collection preview; nothing is scaled;
+  a measure with no honest spelling is left as written. Proven over every step.

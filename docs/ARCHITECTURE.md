@@ -1485,6 +1485,9 @@ bearer sync code (Theme 9 v2, below). The feature stores:
   converts — `cooking-units.js` rewrites a scaled ingredient line into US cups,
   spoons, quarts, ounces and pounds, after the 17a scaler and never volume to
   weight, and a line it cannot spell within 8% is shown as written and marked;
+  `step-units.js` (ADR 0172) does the same for the measures inside method steps —
+  tins to whole inches, thicknesses to a ruler grid, volume and weight by the
+  same `spell` — for the recipe page, cook mode and the collection preview;
   `settings-ui.js` is the ⚙ dialog — an index of topic rows drilling into
   single-topic panels, each row subtitled with its current value, plus the
   profile switcher (ADR 0025). A new topic is one `TOPICS` entry + its panel.

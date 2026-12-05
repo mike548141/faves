@@ -9,6 +9,13 @@ content freshness separately from this file.
 ## [Unreleased]
 
 ### Changed
+- **A recipe's method now speaks your units, not just its ingredient list.** If
+  your cooking units are US customary, a step that says "Prepare a 20cm cake tin"
+  now reads "Prepare an 8-inch cake tin", "roll out to about 4–5mm" reads "3/16
+  inch", and a baking dish "(about 20 x 20cm)" reads "8 x 8 inches", on the recipe
+  page and in cook mode alike. A tin goes to the whole-inch tin a US cook owns;
+  nothing turns a cup into grams or the other way round, and a measure with no
+  honest US figure is left as written. Everyone else sees the steps unchanged.
 - **A recipe's photo now opens the recipe.** On the Cook at Home list, tapping
   a recipe's thumbnail goes to its page, the same as tapping its name — it used
   to open a bigger copy of the photo. The bigger photo moved to the recipe page:
