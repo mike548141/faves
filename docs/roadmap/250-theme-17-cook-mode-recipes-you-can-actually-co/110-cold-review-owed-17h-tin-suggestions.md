@@ -1,4 +1,4 @@
-- [ ] 🎯 **Cold review owed: 17h's tin and dish suggestions (ADR 0175)**
+- [ ] ⏳ **Cold review owed: 17h's tin and dish suggestions (ADR 0175)**
       `[M][review]` — filed 2026-12-05 by work run `1523cc47`, which built
       the subject (so it may neither brief nor run the pass). Subject: the
       commits that close [`090`](090-17h-a-scaled-recipe-needs-a-different-tin.md),
