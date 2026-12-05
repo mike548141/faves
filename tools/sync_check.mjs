@@ -7,7 +7,11 @@
 //     node tools/sync_check.mjs             # headless, exit 0 = pass
 //     node tools/sync_check.mjs --help
 //
-// CURRENT STATUS — the run reaches the end. 40 assertions, all passing, in a
+// CURRENT STATUS — the run reaches the end. 52 assertions (measured 2026-12-06,
+// `OK — 52 passed, 0 failed`; it was 47 before the five of section 5c2, saved
+// orders crossing, editing and deleting — Theme 26b, ADR 0177). The history below
+// is the older counts and is kept as the record of why each was added; what is
+// asserted now is what the run prints. Earlier: 40 assertions, all passing, in a
 // real two-browser run (2026-10-02: +8 for the banner while sync waits for an
 // answer, 510/430 — the header said 33 but the run printed 32 before it; +3 for the sync log, 510/380, and +4 for
 // the no-base question, 510/390; 26 from 2026-09-30, 22 from 2026-09-20, +4
@@ -18,7 +22,7 @@
 // not exit 1 (see "the verdict" in tools/lib/browser.mjs), so an abort leaves
 // the assertions after it ABSENT, not failed, and the run still looks orderly.
 // Trust nothing until the run has printed its own final "OK/FAILED — N passed,
-// N failed" summary line, and check that N is 40 — a *shrunken* N is the shape
+// N failed" summary line, and check that N is 52 — a *shrunken* N is the shape
 // this file failed in for however long nobody ran it.
 //
 // HOW THIS FILE WENT DECORATIVE, because the next refactor will try it again.
@@ -1171,6 +1175,76 @@ async function run(opts) {
     );
     await B.d.reload("back to the menu after the recipe page");
 
+    // --- 5c2. A SAVED ORDER CROSSES, EDITS AND IS DELETED (Theme 26b, ADR 0177) ---
+    //
+    // The owner ruled "YES, SYNC IT" (2026-10-18): a usual follows its person to
+    // their own devices. Until then this store was device-only, and the check
+    // below this one (5g) planted one precisely because nothing else could move
+    // it. Three things only two real browsers can show: it ARRIVES (and the
+    // screen on the other device draws it by name), an EDIT replaces it rather
+    // than leaving two (an order is edited in place, so the merge must not take
+    // "mine" whenever both sides hold the id), and a DELETE made through the real
+    // button on A is a delete on B — not an order sync puts back. The order is
+    // SEEDED (saving one through the sheet needs a tally; that path is
+    // tests/saved-orders.test.js's), and the delete is the real UI.
+    const SO_KEY = "faves.p.default.savedorders.v1";
+    const SO_NAME = "Sync Check Usual";
+    const soOrder = (qty) => ({
+      id: "sc-usual",
+      venueId: opts.id,
+      venueName: venue.name,
+      name: SO_NAME,
+      lines: [{ name: DISH_X, qty, price: 5, currency: "NZD" }],
+    });
+    const soSeed = (d, qty) => d.evalPage(`localStorage.setItem(${JSON.stringify(SO_KEY)}, ${JSON.stringify(JSON.stringify([soOrder(qty)]))})`);
+    const soHeld = (d) =>
+      d.evalPage(`JSON.parse(localStorage.getItem(${JSON.stringify(SO_KEY)}) || "[]").map((o) => o.name + ":" + o.lines[0].qty)`);
+    await soSeed(A.d, 1);
+    await A.d.reload("after seeding A's saved order");
+    await syncNowAndWait(A.d);
+    await syncNowAndWait(B.d);
+    report.check(
+      "a saved order made on A reaches B's store",
+      JSON.stringify(await soHeld(B.d)) === JSON.stringify([`${SO_NAME}:1`]),
+      `B's saved orders: ${JSON.stringify(await soHeld(B.d))}`
+    );
+    await B.d.reload("to draw the synced saved order");
+    await untilPresent(
+      () => B.d.evalPage(`[...document.querySelectorAll(".saved-orders:not([hidden]) .saved-name")].some((e) => e.textContent === ${JSON.stringify(SO_NAME)})`),
+      { label: "B's menu to list the synced saved order", timeout: 15_000 }
+    );
+    const listed = await B.d.evalPage(`[...document.querySelectorAll(".saved-orders:not([hidden]) .saved-name")].map((e) => e.textContent)`);
+    report.check(
+      "B's menu page lists it by name under “Your saved orders”",
+      Array.isArray(listed) && listed.includes(SO_NAME),
+      `B's saved-orders block shows: ${JSON.stringify(listed)}`
+    );
+    report.check(
+      "the Worker holds ciphertext only: no copy on the server carries the order's name",
+      [...fakeBlobs.values()].every((v) => !v.body.includes(Buffer.from(SO_NAME))),
+      "searched every stored copy's bytes for the order's name"
+    );
+    await soSeed(B.d, 3);
+    await B.d.reload("after editing the saved order on B");
+    await syncNowAndWait(B.d);
+    await syncNowAndWait(A.d);
+    report.check(
+      "an edit on B replaces the order on A — one order, the new quantity, not a second beside it",
+      JSON.stringify(await soHeld(A.d)) === JSON.stringify([`${SO_NAME}:3`]),
+      `A's saved orders: ${JSON.stringify(await soHeld(A.d))}`
+    );
+    await A.d.reload("to show the saved order for deleting");
+    await untilPresent(() => A.d.evalPage(`!!document.querySelector(".saved-delete")`), { label: "A's delete button", timeout: 15_000 });
+    await A.d.click(".saved-delete"); // arms: "Delete — sure?"
+    await A.d.click(".saved-delete"); // confirms
+    await syncNowAndWait(A.d);
+    await syncNowAndWait(B.d);
+    report.check(
+      "a saved order deleted on A with the real button is gone from B after its next sync, and stays gone",
+      JSON.stringify(await soHeld(A.d)) === "[]" && JSON.stringify(await soHeld(B.d)) === "[]",
+      `A: ${JSON.stringify(await soHeld(A.d))}, B: ${JSON.stringify(await soHeld(B.d))}`
+    );
+
     // --- 5d. THE SYNC LOG ON THE DEVICE (roadmap 510/380) ------------------
     // Every sync above went through the real panel, so A's log holds real
     // entries. Read the way the owner would: Settings → Your data → Sync →
@@ -1308,11 +1382,12 @@ async function run(opts) {
     // undone that only two real browsers can show: the other device re-uploads
     // what it holds (here a heart added on B that has NEVER been synced — against
     // the base it is an addition, so a plain local wipe merges it straight back),
-    // and a store that never syncs (a saved order, planted in B's storage) is
-    // outside the merge entirely, so only the marker can empty it.
+    // and a saved order made on B since the last agreement (the same shape: until
+    // 26b, ADR 0177, saved orders never synced at all and only the marker could
+    // empty them; now one made here and not yet sent is an addition like the heart).
     const SAVED_KEY = "faves.p.default.savedorders.v1";
     await toggleHeart(B.d, DISH_Y); // never synced: B is about to be told to delete it
-    await B.d.evalPage(`localStorage.setItem(${JSON.stringify(SAVED_KEY)}, JSON.stringify([{ id: "o1", name: "Usual", venueId: "x", lines: [] }]))`);
+    await B.d.evalPage(`localStorage.setItem(${JSON.stringify(SAVED_KEY)}, JSON.stringify([{ id: "o1", name: "Usual", venueId: "x", lines: [{ name: "Pie", qty: 1, price: 5, currency: "NZD" }] }]))`);
     const bBeforeErase = await B.d.evalPage(rawStoreExpr);
     const aBeforeErase = await A.d.evalPage(rawStoreExpr);
     report.check(
