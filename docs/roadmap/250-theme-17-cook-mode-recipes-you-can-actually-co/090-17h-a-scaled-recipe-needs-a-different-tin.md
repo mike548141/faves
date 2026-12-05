@@ -1,6 +1,8 @@
-- [ ] **17h — a scaled recipe needs a different tin, bowl or dish**
+- [~] **17h — a scaled recipe needs a different tin, bowl or dish**
       `[M][design][data][safety]` — owner-raised 2026-12-03 (session
       `276ac42f`). Unclaimed.
+
+  (claimed 2026-12-05-1459, session 1523cc47, worktree faves-qr-1523-tins)
 
   **The ask (owner, 2026-12-03, verbatim):** *"scaling things like the
   tin/bowl/whatever size when the recipe volumes change is a good catch to
