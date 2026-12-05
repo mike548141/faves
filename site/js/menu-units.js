@@ -30,7 +30,8 @@
 // (the owner's own example is 8 oz = 240 ml). "pint" is NOT converted: a NZ pub's
 // pint is 570 ml and a tub of ice cream's is 473, and a conversion that can be 20%
 // out is worse than none. "cup" and spoons are not converted either — on a menu
-// "cup" is a vessel ("Takeaway Cup"), never a measure. Neither is `m`/`metre`.
+// "cup" is a vessel ("Takeaway Cup"), never a measure. A bare `m` is not converted
+// either (minutes); the word `metre` is, for a US reader (ADR 0176).
 //
 // ── ROUNDING, STATED ──
 //   to metric   two significant figures: 8 oz → 240 ml, 12 inch → 30 cm, 1 qt → 950 ml
@@ -40,6 +41,11 @@
 //               volume: US FLUID OUNCES (what a US label says), not cups: to ¼ under
 //                       4 fl oz, ½ under 16, whole above, and gallons from 128.
 //   A figure with no honest spelling (5 g would be ¼ oz, 42% out) is left unconverted.
+//
+// ── WHERE IT IS DRAWN (ADR 0173 §7, extended by ADR 0176) ──
+// A dish's name and description, a section's heading and notes, a dish's `per 100 g`
+// unit, and an add-on option's label in the picker (menu.js, addons-ui.js: the two
+// modules tests/menu-units.test.js allows to import this one).
 //
 // Pure, render-time and nowhere else: the stored name, the order line, the share
 // text, the search index and the allergen tagger all still read the raw text.
@@ -60,6 +66,9 @@ const CM_PER_INCH = 2.54;
 const UNITS = [
   ["mm", "metric", "length", 0.1],
   ["cm", "metric", "length", 1], ["centimet(?:re|er)s?", "metric", "length", 1, true],
+  // Spelled out in full ONLY (ADR 0176): a bare `m` is minutes as often as metres, and
+  // the one corpus use is "a metre box". It is a US reader's figure; a metric reader's own.
+  ["met(?:re|er)s?", "metric", "length", 100, true],
   ["kg", "metric", "weight", 1000], ["kilos?", "metric", "weight", 1000, true], ["kilograms?", "metric", "weight", 1000, true],
   ["gms?", "metric", "weight", 1], ["g", "metric", "weight", 1], ["grams?", "metric", "weight", 1],
   ["ml", "metric", "volume", 1],
@@ -214,3 +223,14 @@ export function convertDishText(item, field, text, units) {
 
 /** `convertDishText`'s text alone, for the surfaces that do not list changes. */
 export const dishText = (item, field, text, units) => convertDishText(item, field, text, units).text;
+
+/**
+ * Text that is not one dish's name or description (a section heading, a section
+ * note, a dish's `unit`, an add-on option's label), as the menu should draw it.
+ * `item` is the dish the text is drawn for, where there is one: its `measure:
+ * "fluid"` makes a bare `oz` in an option label a fluid ounce, as it does in its
+ * own description. A `measure: "name"` is about the dish's NAME and never reaches here.
+ */
+export function venueText(text, units, item) {
+  return convertMenuMeasures(text, units, { fluid: item?.measure === "fluid" }).text;
+}

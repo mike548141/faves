@@ -109,6 +109,7 @@
   "hotel-bristol · cheeseburger · desc: 150g (5¼ oz)",
   "khandallah-trading-company · cheeseburger · desc: 150g (5¼ oz)",
   "khandallah-trading-company · voyage-water-sparkling-still-500ml · name: 500ml (17 fl oz)",
+  "pizza-hut · limo-delivered · desc: a metre (39 inches)",
   "pizza-hut · chicken-fries-a-drink-lunch-deal · desc: 330ml (11 fl oz)",
   "pizza-hut · the-one-box-drink · desc: 330ml (11 fl oz)",
   "pizza-hut · choc-fudge-brownie-pint-473ml · name: 473ml [16 fl oz]",
@@ -208,6 +209,24 @@
   "the-victoria-tavern · churchills-reserve · desc: 75ml (2½ fl oz)",
   "the-victoria-tavern · antipodes-sparkling-water · desc: 1000ml (34 fl oz)",
   "wellington-kebab-grill · kebab-combo-1 · desc: 330ml (11 fl oz)",
-  "wellington-kebab-grill · kebab-combo-2 · desc: 600ml (20 fl oz)"
+  "wellington-kebab-grill · kebab-combo-2 · desc: 600ml (20 fl oz)",
+  "charley-noble · southern-stations-nz-wagyu-ribeye-on-the-bone · unit: 100 g (3½ oz)",
+  "charley-noble · a5-sirloin-japanese-wagyu · unit: 100 g (3½ oz)",
+  "charley-noble · beer-cider · note: 330ml (11 fl oz)",
+  "hei · beer-330ml · heading: 330ml [11 fl oz]",
+  "hei · beer-330ml · note: 330ml (11 fl oz)",
+  "hotel-bristol · size-7-11p5/500ml · option: 500ml (17 fl oz)",
+  "hotel-bristol · size-7-11p5/1l · option: 1L (34 fl oz)",
+  "khandallah-trading-company · size-7-11p5/500ml · option: 500ml (17 fl oz)",
+  "khandallah-trading-company · size-7-11p5/1l · option: 1L (34 fl oz)",
+  "simmer · wine · note: 125ml (4 fl oz)",
+  "southern-cross · size-7-11p5/500ml · option: 500ml (17 fl oz)",
+  "southern-cross · size-7-11p5/1l · option: 1L (34 fl oz)",
+  "the-victoria-tavern · size-7p5-12-14/425ml · option: 425ml (14½ fl oz)",
+  "the-victoria-tavern · size-7p5-12-14/570ml · option: 570ml (19 fl oz)",
+  "the-victoria-tavern · size-8-13-15/425ml · option: 425ml (14½ fl oz)",
+  "the-victoria-tavern · size-8-13-15/570ml · option: 570ml (19 fl oz)",
+  "the-victoria-tavern · size-7p5-14/560ml · option: 560ml (19 fl oz)",
+  "the-victoria-tavern · size-7p5-13p5/500ml · option: 500ml (17 fl oz)"
  ]
 }

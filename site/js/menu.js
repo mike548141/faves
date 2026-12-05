@@ -21,7 +21,7 @@ import {
 import { travelHint } from "./distance.js";
 import { formatDistance, formatDial, widenDialTo } from "./units.js";
 import { convertStep } from "./step-units.js";
-import { dishText } from "./menu-units.js";
+import { dishText, venueText } from "./menu-units.js";
 import { convertQuantities } from "./cooking-units.js";
 import {
   openStatus,
@@ -1311,7 +1311,8 @@ function renderDish(
   // 0166), after a number only: "$7 each" reads as such, and a dash with "each"
   // after it would claim a price we do not have. Words, in the price's own span so
   // a screen reader hears "seven dollars each" as one thing.
-  const unit = item.price != null ? unitWords(item) : "";
+  // "per 100 g" gains a US reader's figure beside it (ADR 0176); the cart keeps the venue's words.
+  const unit = item.price != null ? (isRecipeKind(r) ? unitWords(item) : venueText(unitWords(item), settings.get().units)) : "";
   const paintPrice = (amount) => {
     if (!aside || !aside.classList.contains("dish-price")) return;
     aside.replaceChildren(
@@ -1877,6 +1878,7 @@ function render(r) {
   // dish row resolves for itself, read once here for the section headings.
   const venueLang = venueLanguage(r);
   const servedNow = nowIn(servedTz);
+  const sectionUnits = settings.get().units;
   for (const section of r.menu) {
     // A section whose rows are all offered as add-ons is not shown twice
     // (owner ruling, 2026-08-16). The rows stay in the data — a shared order
@@ -1904,11 +1906,16 @@ function render(r) {
     // translated in the same sense — its slug is the dish's identity.
     // For the ~all records carrying no translations, `lead.text` IS
     // `section.section` and `others` is empty, so the markup does not move.
-    const secLead = preferred(section, "section", venueLang) ?? {
+    const secLead0 = preferred(section, "section", venueLang) ?? {
       text: section.section,
       lang: venueLang,
     };
-    const secOthers = alternates(section, "section", venueLang);
+    // A heading and its notes carry a measure beside the venue's words like a dish's
+    // name does ("Beer (330ml [11 fl oz])", ADR 0176). The jump chip reads the same
+    // text as the heading it lands on. A recipe collection has its own page-level conversion.
+    const secShow = (t) => (isRecipeKind(r) ? t : venueText(t, sectionUnits));
+    const secLead = { ...secLead0, text: secShow(secLead0.text) };
+    const secOthers = alternates(section, "section", venueLang).map((n) => ({ ...n, text: secShow(n.text) }));
     navScroll.append(
       el("a", {
         className: "section-link",
@@ -1934,7 +1941,7 @@ function render(r) {
     // separator would assert they are one statement. No venue carries both yet.
     const notes = [section.note, section.available?.note]
       .filter((n) => typeof n === "string" && n.trim())
-      .map((n) => el("p", { className: "section-note", textContent: n.trim() }));
+      .map((n) => el("p", { className: "section-note", textContent: secShow(n.trim()) }));
     // The structured serving window, phrased like the venue's own hours table,
     // and — when the venue's clock is outside it — a quiet marker saying so and
     // when it is next on. It ANNOTATES: the section stays, its dishes stay

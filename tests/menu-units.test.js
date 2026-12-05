@@ -8,7 +8,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-import { convertDishText, convertMenuMeasures, dishText } from "../site/js/menu-units.js";
+import { convertDishText, convertMenuMeasures, dishText, venueText } from "../site/js/menu-units.js";
 import { IMPERIAL_USAGE, METRIC_USAGE } from "../site/js/units.js";
 import { localUnits } from "../site/js/locale.js";
 
@@ -35,6 +35,33 @@ function corpus() {
   return rows;
 }
 const ROWS = corpus();
+
+/**
+ * [venue, kind, id, text] for the other texts a menu draws with the reader's figure beside
+ * them (ADR 0176): a section's heading and notes, a dish's `unit` ("per 100 g"), and an
+ * add-on option's label. NOT a dish's image `alt` (an accessible name, left raw) and not a
+ * group's name (no corpus group carries a measure; the picker draws it as written).
+ */
+function otherCorpus() {
+  const rows = [];
+  for (const f of readdirSync(DIR).filter((n) => n.endsWith(".json")).sort()) {
+    const venue = JSON.parse(readFileSync(new URL(f, DIR), "utf8"));
+    if (venue.kind === "recipes") continue;
+    const v = f.replace(/\.json$/, "");
+    for (const section of venue.menu ?? []) {
+      rows.push([v, "heading", section.sectionId, section.section]);
+      rows.push([v, "note", section.sectionId, section.note]);
+      rows.push([v, "available note", section.sectionId, section.available?.note]);
+      for (const item of section.items ?? []) rows.push([v, "unit", item.dishId, item.unit]);
+    }
+    for (const group of venue.addOnGroups ?? []) {
+      for (const option of group.options ?? []) rows.push([v, "option", `${group.id}/${option.id}`, option.name]);
+    }
+  }
+  return rows.filter((r) => typeof r[3] === "string");
+}
+const OTHER = otherCorpus();
+const otherChanges = (units, text) => convertMenuMeasures(text, units).changes;
 const FIXTURE = new URL("./fixtures/menu-units-changes.json", import.meta.url);
 
 /** The reader's full change list as stable text: one line per inserted figure. */
@@ -44,6 +71,10 @@ function changeList(units) {
     for (const c of convertDishText(item, field, text, units).changes) {
       lines.push(`${venue} · ${item.dishId} · ${field}: ${c.measure.trim()}${c.insert}`);
     }
+  }
+  // The dish lines above are unchanged from ADR 0173; the other surfaces follow them.
+  for (const [venue, kind, id, text] of OTHER) {
+    for (const c of otherChanges(units, text)) lines.push(`${venue} · ${id} · ${kind}: ${c.measure.trim()}${c.insert}`);
   }
   return lines;
 }
@@ -73,12 +104,31 @@ test("only the listed figures differ, and taking them out gives the raw text bac
   }
 });
 
+test("the other surfaces: taking the insertions out gives the raw heading, note, unit and option label back", () => {
+  assert.ok(OTHER.length >= 1000, `only ${OTHER.length} texts found: the walk is broken, not the data`);
+  for (const units of [NZ, US]) {
+    for (const [venue, kind, id, text] of OTHER) {
+      const { text: shown, changes } = convertMenuMeasures(text, units);
+      let rebuilt = shown;
+      let delta = 0;
+      const placed = changes.map((c) => ({ ...c, out: c.at + delta, ...(delta += c.insert.length, {}) }));
+      for (const c of placed.reverse()) rebuilt = rebuilt.slice(0, c.out) + rebuilt.slice(c.out + c.insert.length);
+      assert.equal(rebuilt, text, `${venue} ${id} ${kind} changed outside its listed insertions`);
+      assert.equal(venueText(text, units), shown, "venueText is the same rewrite as the dish's");
+    }
+  }
+});
+
 test("a measure already in the reader's units is never converted", () => {
   // The NZ reader's changes are ONLY imperial measures; the US reader's ONLY metric ones.
   const imperialWord = /(?:inch|oz|ounce|lbs?\b|pound|quart|qt\b)/i;
   for (const [venue, item, field, text] of ROWS) {
     for (const c of convertDishText(item, field, text, NZ).changes) assert.match(c.measure, imperialWord, `${venue} ${item.dishId}: ${c.measure} is the NZ reader's own`);
     for (const c of convertDishText(item, field, text, US).changes) assert.doesNotMatch(c.measure, imperialWord, `${venue} ${item.dishId}: ${c.measure} is the US reader's own`);
+  }
+  for (const [venue, kind, id, text] of OTHER) {
+    for (const c of otherChanges(NZ, text)) assert.match(c.measure, imperialWord, `${venue} ${id} ${kind}: ${c.measure} is the NZ reader's own`);
+    for (const c of otherChanges(US, text)) assert.doesNotMatch(c.measure, imperialWord, `${venue} ${id} ${kind}: ${c.measure} is the US reader's own`);
   }
 });
 
@@ -193,8 +243,8 @@ test("not a measure of its own: a count, a range, a slash pair", () => {
 
 test("words that look like a measure are not one", () => {
   for (const s of [
-    "Takeaway Cup", "a cup of tea", "soft serve in a cup", "a metre box", "Pint glass", "a pint of lager", "2 garlic cloves", "1841 slaw", "5 large eggs",
-    "Glenkinchie 12yr old", "$18.00", "99% fat free", "L&P", "Half Baked", "an inchworm", "1 gallery",
+    "Takeaway Cup", "a cup of tea", "soft serve in a cup", "Pint glass", "a pint of lager", "2 garlic cloves", "1841 slaw", "5 large eggs",
+    "a 5m walk", "ready in 5m", "Glenkinchie 12yr old", "$18.00", "99% fat free", "L&P", "Half Baked", "an inchworm", "1 gallery",
   ]) {
     assert.equal(nz(s), s, `${s} (NZ)`);
     assert.equal(us(s), s.replace("a litre-less"), `${s} (US)`);
@@ -236,19 +286,104 @@ test("the dishes marked a name are the burgers, and a fluid marker flips oz from
   }
 });
 
-// --- The surfaces: only the menu screen draws the converted text ------------------------
+// --- The other surfaces (ADR 0176): heading, note, unit, option label -------------------------
 
-test("the menu converts what it DRAWS and nothing else reads the converter", () => {
-  const read = (f) => readFileSync(new URL(`../site/js/${f}`, import.meta.url), "utf8");
-  assert.match(read("menu.js"), /import \{ dishText \} from "\.\/menu-units\.js"/);
+test("a section heading and its notes carry the figure beside the venue's words", () => {
+  // 330 ml = 11.16 fl oz → 11. The heading sits in a bracket already, so the figure takes a square one.
+  assert.equal(venueText("Beer (330ml)", US), "Beer (330ml [11 fl oz])");
+  assert.equal(venueText("Beer (330ml)", NZ), "Beer (330ml)");
+  // 125 ml = 4.23 fl oz → 4; 285ml/425ml is a slash pair and stays whole (ADR 0173 §1).
+  assert.equal(venueText("125ml glass. Happy Hour 4pm–6pm.", US), "125ml (4 fl oz) glass. Happy Hour 4pm–6pm.");
+  assert.equal(venueText("285ml/425ml sizes on tap; 330ml bottles & cans.", US), "285ml/425ml sizes on tap; 330ml (11 fl oz) bottles & cans.");
+  assert.equal(venueText("Served in a 12 inch dish", NZ), "Served in a 12 inch (30 cm) dish");
+});
+
+test("'per 100 g' is read as a US reader's 3½ oz and a NZ reader's own words", () => {
+  // 100 g = 3.527 oz; cooking-units' ladder prints it as 3½.
+  assert.equal(venueText("per 100 g", US), "per 100 g (3½ oz)");
+  assert.equal(venueText("per 100 g", NZ), "per 100 g");
+  assert.equal(venueText("each", US), "each");
+  assert.equal(venueText("per person", US), "per person");
+});
+
+test("an add-on option label converts the way a description does, and `fluid` carries over from its dish", () => {
+  // 500 ml = 16.9 fl oz → 17; 1 L = 33.8 → 34; 425 ml = 14.4 → 14½; 570 ml = 19.3 → 19.
+  assert.equal(venueText("500ml", US), "500ml (17 fl oz)");
+  assert.equal(venueText("1L", US), "1L (34 fl oz)");
+  assert.equal(venueText("425ml", US), "425ml (14½ fl oz)");
+  assert.equal(venueText("570ml", US), "570ml (19 fl oz)");
+  assert.equal(venueText("500ml", NZ), "500ml");
+  assert.equal(venueText("16 inch", NZ), "16 inch (41 cm)");
+  assert.equal(venueText("8oz", NZ, { measure: "fluid" }), "8oz (240 ml)");
+  assert.equal(venueText("8oz", NZ, {}), "8oz (230 g)");
+  // A label with no measure (every other option in the corpus) is returned untouched.
+  assert.equal(venueText("Extra cheese", US), "Extra cheese");
+  assert.equal(venueText("$24 size", US), "$24 size");
+});
+
+test("the metre: the spelled-out word converts for a US reader only; a bare m never does", () => {
+  // 1 m = 39.37 in → 39 on the ruler grid (whole inches from 12).
+  assert.equal(us("served in a metre box"), "served in a metre (39 inches) box");
+  assert.equal(us("two metres of sausage"), "two metres (79 inches) of sausage"); // 78.74
+  assert.equal(nz("served in a metre box"), "served in a metre box", "a metre is the NZ reader's own");
+  for (const s of ["5m", "ready in 5m", "a 5 m walk", "Mile End", "a kilometre", "10 millimetres"]) {
+    assert.equal(us(s), s, s);
+    assert.equal(nz(s), s, s);
+  }
+});
+
+// --- The surfaces: which modules draw the converted text ------------------------------------
+
+const readJs = (f) => readFileSync(new URL(`../site/js/${f}`, import.meta.url), "utf8");
+/** The modules allowed to import the converter, and why (ADR 0173 §7, ADR 0176 §3). */
+const MAY_DRAW = new Set(["menu.js", "addons-ui.js"]);
+
+test("the menu and the add-on picker DRAW the converted text, and nothing else reads the converter", () => {
+  assert.match(readJs("menu.js"), /import \{ dishText, venueText \} from "\.\/menu-units\.js"/);
+  assert.match(readJs("addons-ui.js"), /import \{ venueText \} from "\.\/menu-units\.js"/);
   // The order line, the cart, saved orders, the share link and text, the search index and
   // the allergen vocabulary are the venue's words (the order is placed in them).
-  for (const f of readdirSync(new URL("../site/js/", import.meta.url)).filter((n) => n.endsWith(".js") && n !== "menu.js" && n !== "menu-units.js")) {
-    assert.doesNotMatch(read(f), /from "\.\/menu-units\.js"/, `${f} must read the raw dish text`);
+  for (const f of readdirSync(new URL("../site/js/", import.meta.url)).filter((n) => n.endsWith(".js") && n !== "menu-units.js" && !MAY_DRAW.has(n))) {
+    assert.doesNotMatch(readJs(f), /from "\.\/menu-units\.js"/, `${f} must read the raw dish text`);
   }
-  const menu = read("menu.js");
+  const menu = readJs("menu.js");
   // The heart, rating, cart entry and aria labels are built from item.name, never from the shown text.
   assert.match(menu, /name: item\.name,/);
   assert.doesNotMatch(menu, /name: leadText/);
   assert.doesNotMatch(menu, /dataset\.name = foldSearchText\(leadText/);
+});
+
+test("the picker converts an option's DRAWN label and nothing it records: not the value, the selection or the order line", () => {
+  const src = readJs("addons-ui.js");
+  // Exactly three places draw an option's name (the variant radio, the sauce checkbox, its swap
+  // variant); each goes through shownLabel and no other call to venueText exists.
+  const drawn = src.match(/textContent: shownLabel\([^)]*\)/g) ?? [];
+  assert.equal(drawn.length, 3, "three drawn option labels");
+  assert.equal((src.match(/venueText\(/g) ?? []).length, 1, "venueText is called in exactly one place: shownLabel");
+  // What the order is built from stays the venue's words.
+  assert.match(src, /value: entry\.name,/);
+  assert.match(src, /value: option\.name,/);
+  assert.match(src, /selection\.push\(\{ group: group\.id, id: optionId\(option\), name: option\.name,/);
+  assert.match(src, /name: variantLabel\(group, option, fmt\),/);
+  assert.doesNotMatch(src, /name: shownLabel|value: shownLabel|name: venueText|value: venueText/);
+});
+
+test("the cart, the order line, saved orders and the share text never see a converted figure", () => {
+  // Their text comes from the stored selection (raw names) and the venue's record, and none of
+  // them imports the converter (the test above). The unit price on a cart line is the closed
+  // vocabulary's own words (dish-rules UNITS), not menu.js's drawn text.
+  const cart = readJs("cart-ui.js");
+  assert.match(cart, /UNITS\[rules\.unit\]\.say/);
+  assert.doesNotMatch(cart, /venueText|dishText|menu-units/);
+  for (const f of ["cart.js", "saved-orders.js", "saved-orders-ui.js", "saved-recall.js", "addons.js", "order-finish.js", "order-finish-ui.js", "share-core.js", "share-codec.js", "share-ui.js"]) {
+    assert.doesNotMatch(readJs(f), /venueText|dishText|menu-units/, `${f} reads the raw words`);
+  }
+});
+
+test("menu.js draws the heading, the jump chip, the notes and the unit through the one converter, and not the anchor", () => {
+  const menu = readJs("menu.js");
+  assert.match(menu, /const secShow = \(t\) => \(isRecipeKind\(r\) \? t : venueText\(t, sectionUnits\)\)/);
+  assert.match(menu, /const id = `section-\$\{section\.sectionId \|\| slug\(section\.section\)\}`/, "the anchor comes from the stored id, never from drawn text");
+  assert.match(menu, /textContent: secShow\(n\.trim\(\)\)/);
+  assert.match(menu, /venueText\(unitWords\(item\), settings\.get\(\)\.units\)/);
 });

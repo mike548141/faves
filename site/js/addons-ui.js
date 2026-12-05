@@ -53,6 +53,8 @@ import { dishId } from "./dish-id.js";
 import { dishStepper } from "./cart-ui.js";
 import { order } from "./cart.js";
 import { settings } from "./settings.js";
+import { venueText } from "./menu-units.js";
+import { isRecipeKind } from "./kinds.js";
 import { effectiveAvoid } from "./dietary.js";
 import {
   groupsFor,
@@ -166,6 +168,13 @@ export function dishAddOns(record, section, item, onCompose, onVariant, onGate) 
 
   const currency = record?.currency || "NZD";
   const fmt = (n) => formatMoney(n, currency);
+  // An option's label as DRAWN: the reader's figure beside the venue's measure ("500ml
+  // (17 fl oz)", ADR 0176). Only the visible label. The radio's `value`, the selection
+  // and so the order line, the cart and the share text keep the venue's words, and a
+  // recipe (no add-ons today) is never rewritten. Read per build: a units change
+  // re-renders the whole menu (menu.js `reapply`), picker included.
+  const units = settings.get().units;
+  const shownLabel = (name) => (isRecipeKind(record) ? name : venueText(name, units, item));
   const base = typeof item.price === "number" ? item.price : null;
   // A variant's entry in the selection. `price: 0` because `dishPrice` is the
   // whole plate, not an extra (configuredPrice reads it in place of the dish's
@@ -370,7 +379,7 @@ export function dishAddOns(record, section, item, onCompose, onVariant, onGate) 
       fields.append(
         el("label", { className: "addon-option" }, [
           input,
-          el("span", { className: "addon-option-name", textContent: entry.name }),
+          el("span", { className: "addon-option-name", textContent: shownLabel(entry.name) }),
           ...heatChips(option),
           el("span", {
             className: "addon-option-price",
@@ -520,13 +529,13 @@ export function dishAddOns(record, section, item, onCompose, onVariant, onGate) 
           // for a swap, so every other option row is the DOM it always was.
           swapText
             ? el("span", { className: "addon-option-text" }, [
-                el("span", { className: "addon-option-name", textContent: option.name }),
+                el("span", { className: "addon-option-name", textContent: shownLabel(option.name) }),
                 el("span", { className: "addon-option-replaces" }, [
                   el("span", { className: "sr-only", textContent: ", " }),
                   swapText,
                 ]),
               ])
-            : el("span", { className: "addon-option-name", textContent: option.name }),
+            : el("span", { className: "addon-option-name", textContent: shownLabel(option.name) }),
           ...heatChips(option),
           el("span", {
             className: "addon-option-price",
