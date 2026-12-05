@@ -505,6 +505,7 @@
         {
           "name": "Takeaway — 6oz",
           "dishId": "takeaway-6oz",
+          "measure": "fluid",
           "desc": "From the chalked price on a takeaway cup on the counter; the same cups read Small 5.50, Regular 6.50, Large 7.50.",
           "price": 5.0,
           "tags": []

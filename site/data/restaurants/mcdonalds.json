@@ -245,6 +245,7 @@
         {
           "name": "Quarter Pounder",
           "dishId": "quarter-pounder",
+          "measure": "name",
           "price": null,
           "image": "img/mcdonalds/quarter-pounder.webp",
           "alt": "A Quarter Pounder: a thick beef patty with melted cheese, onion and pickles in a sesame seed bun",
@@ -269,6 +270,7 @@
         {
           "name": "Double Quarter Pounder",
           "dishId": "double-quarter-pounder",
+          "measure": "name",
           "price": null,
           "image": "img/mcdonalds/double-quarter-pounder.webp",
           "alt": "A Double Quarter Pounder: two thick beef patties with melted cheese, onion and pickles in a sesame seed bun",

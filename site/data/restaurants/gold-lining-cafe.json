@@ -1377,18 +1377,21 @@
         {
           "name": "Huskee Keep Cup 6oz",
           "dishId": "huskee-keep-cup-6oz",
+          "measure": "fluid",
           "price": 18.0,
           "tags": []
         },
         {
           "name": "Huskee Keep Cup 8oz",
           "dishId": "huskee-keep-cup-8oz",
+          "measure": "fluid",
           "price": 20.0,
           "tags": []
         },
         {
           "name": "Huskee Keep Cup 12oz",
           "dishId": "huskee-keep-cup-12oz",
+          "measure": "fluid",
           "price": 25.0,
           "tags": []
         }
