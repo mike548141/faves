@@ -53,7 +53,7 @@ line, so they overlap Open and Claimed.
 | [Theme 30 — a venue has *menus*, plural (owner-raised 2026-08-16)](roadmap/370-theme-30-a-venue-has-menus-plural-owner-raised/README.md) | 1 | 0 | 0 | 0 |
 | ✅ [Theme 31 — the venue's own ordering app (owner-raised 2026-08-16)](roadmap/380-theme-31-the-venue-s-own-ordering-app-owner-ra/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 32 — activity history: what changed, and what *you* changed (owner-raised 2026-08-16)](roadmap/390-theme-32-activity-history-what-changed-and-wha/README.md) | 0 | 0 | 0 | 0 |
-| [Theme 33 — reservations (owner-raised 2026-08-16)](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/README.md) | 3 | 1 | 0 | 0 |
+| [Theme 33 — reservations (owner-raised 2026-08-16)](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/README.md) | 4 | 0 | 0 | 1 |
 | ✅ [Theme 34 — every section addressable by URL (owner-raised 2026-08-16)](roadmap/410-theme-34-every-section-addressable-by-url-owne/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Owner rulings — 2026-08-16 (close of the in-flight-residue session)](roadmap/420-owner-rulings-2026-08-16-close-of-the-in-fligh/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Owner rulings — 2026-08-16 (end of the branch-picker session)](roadmap/430-owner-rulings-2026-08-16-end-of-the-branch-pic/README.md) | 0 | 0 | 0 | 0 |
@@ -68,7 +68,7 @@ line, so they overlap Open and Claimed.
 | [Theme 40 — mobile venues: food trucks, roadside stalls and market days (owner-raised 2026-11-14)](roadmap/520-theme-40-mobile-venues-food-trucks-roadside-stalls-and-market-days-owner-raised-2026-11-14/README.md) | 3 | 0 | 0 | 0 |
 | [Theme 41 — provider, branch and menu, each with a time dimension (owner-raised 2026-11-15)](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/README.md) | 4 | 0 | 1 | 0 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 87 | 3 | 18 | 7 |
+| **All sections** | 88 | 2 | 18 | 8 |
 
 ## 🎯 TWO STRUCTURAL OWNER RULINGS — 2026-08-16 23:15 UTC
 
@@ -220,7 +220,7 @@ line, so they overlap Open and Claimed.
 - [ ] [33b — the reservation note, which is the actual feature](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/020-33b-the-reservation-note-which-is-the-actual-f.md)
 - [ ] [33c — several at once](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/030-33c-several-at-once-s-design-depends-on-33b.md)
 - [ ] 🛑 [33d — a real integration](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/040-33d-a-real-integration-xl-owner-gated-and-agai.md)
-- [~] (claimed 2026-12-05-1619, session 1523cc47, worktree faves-qr-1523-booking) [33e…](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/050-33e-booking-links-withheld.md)
+- [ ] ⏳ [33e — booking links withheld at 33a, and why](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/050-33e-booking-links-withheld.md)
 
 ## Theme 36 — cooking is not ordering (owner-raised 2026-08-16)
 
