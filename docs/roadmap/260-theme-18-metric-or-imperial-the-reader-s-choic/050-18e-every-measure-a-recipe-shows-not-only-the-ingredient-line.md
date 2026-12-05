@@ -1,9 +1,34 @@
-- [~] **18e — every measure a recipe shows converts, not only the ingredient
+- [x] **18e — every measure a recipe shows converts, not only the ingredient
       line** `[M][design][data]` — owner-raised 2026-12-03 (session
       `276ac42f`). Unclaimed.
 
-  (claimed 2026-12-05-1352, session 1523cc47, worktree faves-qr-1523-steps:
-  part (a), measures in the method prose for a US-customary reader)
+  ✅ **DONE 2026-12-05** (work run `1523cc47`), [ADR 0172](../../decisions/0172-method-step-measures-convert-for-a-us-reader.md);
+  shell `2026-12-06.1`. Part (a) built; (b) is struck below, by the owner.
+  `site/js/step-units.js`'s `convertStep` is the one call the recipe page,
+  cook mode (shown and spoken) and the collection preview all make, so they
+  cannot disagree. Render-time only: the stored step, its tick key, timers,
+  the allergen tagger and search still read the raw text. Within one
+  dimension, by formula. A metric, NZ or GB reader gets the identical string.
+  - **The corpus, measured:** 5 measures in 5 of 100 steps change for a US
+    reader: `a 20cm cake tin` → `an 8-inch cake tin`; `4–5mm` → `3/16 inch`;
+    `(about 20 x 20cm)` → `(about 8 x 8 inches)`; `7cm across` →
+    `2¾ inches across`; `0.5cm from the top` → `3/16 inch from the top`.
+    `1 cup of flour` is spelled by the ingredient lines' own function, so it
+    agrees with its line. A test asserts the whole change list, so a new
+    recipe with a new measure fails until a person reads it.
+  - **Tins** round to a whole inch within 6%; other lengths to a ruler grid
+    (sixteenths under an inch). Under ~3 mm, a range across two vessels, and
+    anything past ADR 0170's 8% rule stay as written.
+  - **Verified:** `node --test` 2122/0 (20 new); `recipe_check` 102/0 and
+    `cook_check` 89/0 with new US-reader assertions; `boot_check` 42/0; the
+    CI Python gates clean on the rebased tree. Seven break-probes each failed
+    a test as intended; the live-repaint browser assertions were not
+    break-probed.
+  - Three odd shapes the corpus does not contain are filed as
+    [`070`](070-18e-follow-ups-three-shapes-the-step-rewrite-leaves-odd.md).
+  - review: not warranted — render-time, reversible on the next push; the
+    corpus change list is asserted exactly and every surface calls one
+    function, so a wrong conversion surfaces as a failing test, not in use.
 
   **The ask (owner, 2026-12-03, spelling corrected):** *"A user's preferences
   should change (re-calculate) the weights and measures used in a recipe (e.g.
