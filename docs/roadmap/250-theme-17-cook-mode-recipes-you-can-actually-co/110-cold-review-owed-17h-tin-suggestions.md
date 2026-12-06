@@ -6,8 +6,13 @@
       `site/data/restaurants/cook-at-home.json` and its rules in
       `tools/validate.py`, and ADR 0175.
       ⏳ **Waits on the owner's Fable approval** (his standing ruling: no
-      Fable work, reviews included, without it). No brief yet; a brief is
-      not that approval.
+      Fable work, reviews included, without it). A brief is not that
+      approval.
+      📝 **Brief written 2026-12-06** (a fleet health sweep, orchestrator
+      session `5ceec9c9`; brief-writer transcript `55343feb`, barred from
+      the pass): [`docs/reviews/2026-12-06-0101-17h-tin-and-dish-suggestions-cold.md`](../../reviews/2026-12-06-0101-17h-tin-and-dish-suggestions-cold.md),
+      its held-back sibling kept user-local. Queued, waiting on the owner's
+      approval of the review tier.
       ✅ **Owner's pick 2026-12-05 ~20:15 UTC** (work run `1523cc47`'s
       close, an answer to offered options): *"Both, next drain
       (Recommended)"*, meaning this pass and its sibling join the next
