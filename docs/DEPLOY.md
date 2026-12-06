@@ -52,9 +52,9 @@ needs, and nothing else:
 Both tokens live in the macOS **login keychain** — never in this repo, a
 dotfile, or a transcript. Their item names, and the mint/roll procedure,
 are estate-level facts: they live in the operator's private estate-root
-repo, which this runbook points to rather than restating (the
-"point up, don't re-derive" rule in `CLAUDE.md`). Source the token into
-the shell from the keychain, then:
+repo, which this runbook points to rather than restating (the floor's
+"Estate resources — one home, the estate root" rule in `CLAUDE.md`).
+Source the token into the shell from the keychain, then:
 
 ```sh
 export CLOUDFLARE_API_TOKEN=...   # sourced from the keychain, never pasted

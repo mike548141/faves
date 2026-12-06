@@ -19,8 +19,8 @@ repo's own measurements and applications.
   `intake/` transcription, long agentic queue runs.
 - The orchestrator is the owner's per-session choice, and it may build
   with any model — match the model to the work's capability needs and
-  risk (owner ruling 2026-08-09, recorded in `SESSIONS.md`), never a
-  fixed model-to-role mapping.
+  risk (owner ruling 2026-08-09, recorded in the session log,
+  `docs/sessions/`), never a fixed model-to-role mapping.
 - Reviews stay scoped and short: hand the reviewer the diff / named
   files, not the repo; ask for findings, not rewrites. `/code-review
   ultra` is a billed multi-agent cloud review — run it on a focused

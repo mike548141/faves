@@ -1,0 +1,10 @@
+# Paths exempt from stampscan (fnmatch globs from the repo root, one per line).
+# Keep this list SHORT and reasoned: every entry is a hole in the boundary.
+
+# ADR 0120 quotes the floor's stamp:begin / stamp:end marker pair as an
+# indented example of what CLAUDE.md carries. stampscan reads that example as a
+# real stamp with an EMPTY payload and reports "narrowing to nothing" on every
+# run (warn-only on the CI plane). An accepted ADR is never edited, so the
+# exemption goes here. Added 2026-12-06 by a fleet health sweep. Cost: a real
+# stamp added to this one file later would not be compared; nothing else is.
+docs/decisions/0120-the-inlined-floor-is-a-verbatim-stamp-and-our-enrichments-live-beneath-it.md
