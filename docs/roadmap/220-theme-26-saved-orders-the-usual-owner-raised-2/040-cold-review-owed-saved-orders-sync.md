@@ -7,8 +7,13 @@
       `site/js/profiles.js`, `site/js/sync-start.js`, the 5c2 section of
       `tools/sync_check.mjs`, and ADR 0177.
       ⏳ **Waits on the owner's Fable approval** (his standing ruling: no
-      Fable work, reviews included, without it). No brief yet; a brief is
-      not that approval.
+      Fable work, reviews included, without it). A brief is not that
+      approval.
+      📝 **Brief written 2026-12-06** (a fleet health sweep, orchestrator
+      session `5ceec9c9`; brief-writer transcript `b115152a`, barred from
+      the pass): [`docs/reviews/2026-12-06-0041-saved-orders-sync-cold.md`](../../reviews/2026-12-06-0041-saved-orders-sync-cold.md),
+      its held-back sibling kept user-local. Queued, waiting on the owner's
+      approval of the review tier.
       ✅ **Owner's pick 2026-12-05 ~20:15 UTC** (work run `1523cc47`'s
       close, an answer to offered options): *"Both, next drain
       (Recommended)"*, meaning this pass and its sibling join the next
