@@ -45,6 +45,12 @@ review and no cold pass. One subagent (Sonnet, read-only survey for `260/090`).
   becomes a region whose row in one table decides every kind of measure, and a
   new kind fills its column for every row once. Four owed asks (A–D) on the
   item. Commit `7bc7c820`.
+- ✅ **Atelier pin `903991f` → `5ddbf637`, floor re-copied verbatim**
+  (`86caddbb`). The floor moved in one paragraph (look in the estate root for a
+  credential before asking the owner to act at a provider by hand). Delta read
+  by its 17 doctrine files; every house section the onramp cites still
+  resolves. `pins.py --floor --child .` identical; the CLAUDE.md hand check
+  clean.
 - ✅ **`530/020` — recorded why it waits**: `mobile` would decide `520/010`'s
   owner-held shape by the back door. Owed ask on the item. Commit `054f3bce`.
 
@@ -53,6 +59,9 @@ review and no cold pass. One subagent (Sonnet, read-only survey for `260/090`).
 - ⚠️ **`250/060` part 2 was started before it was claimed.** Found mid-work,
   claimed at once with the lateness written into the claim line (`c160ce17`),
   released when done. No other session held it.
+- ⚠️ **`ccopen` said "recover first" (pin and floor stale) and I deferred it
+  as a sweep's job.** The session-open prompt says act on `ccopen` before new
+  work; `ccclose` red-flagged it at the end and it was done then (above).
 - ⚠️ A unit test's hand-worked expectation was wrong (I had 2⅓ cups as
   unwritable); the function was right, the test was corrected.
 
@@ -68,9 +77,8 @@ review and no cold pass. One subagent (Sonnet, read-only survey for `260/090`).
 
 ## Owed elsewhere
 
-- 🚩 The atelier pin (`903991f`) is 307 commits behind and the floor region has
-  changed. A fleet health sweep's job (bump, re-copy the floor verbatim,
-  `pins.py --floor --child .`); not done here, it was outside this run's lane.
+- PR #140 is the weekly FX refresh the workflow opened at 14:18 UTC; it waits
+  on the owner's "Approve and run" (CLAUDE.md, exchange rates). Not this run's.
 - pointerscan (atelier main) asks a queued review pointer to link an `Intent
   record`; `220/040` and `250/110` predate the rule and still carry their
   answers inline. Warn-only; left as found.
