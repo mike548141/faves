@@ -1,5 +1,8 @@
-- [ ] **17a's follow-ups: te reo for the new labels, and odd people counts**
+- [~] **17a's follow-ups: te reo for the new labels, and odd people counts**
       `[S][ux]` — filed 2026-10-18 by `faves-b4` from 17a's hand-back.
+
+  (claimed 2026-12-20-1440, session 505cd8cd, worktree work-faves-1-1333, part 2 only;
+  claimed late — the work had started before this line was pushed)
 
   1. **Te reo.** "Makes", "Serve … people" and "Written for about N people"
      (ADR 0162) are English only. `site/js/reo.js` glosses the rest of the
