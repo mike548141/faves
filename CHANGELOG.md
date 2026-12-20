@@ -9,6 +9,11 @@ content freshness separately from this file.
 ## [Unreleased]
 
 ### Added
+- **A recipe now tells you which people counts scale cleanly.** Pick 14 people for
+  a recipe written for 12 and seven of its lines stay as written, because nobody
+  measures 7/6 of a tablespoon. The page already said so; it now adds where the
+  clean counts are: "At 12 or 16 people, no line is left as written." Your choice
+  stays as you set it.
 - **Your shopping list now follows you to your other devices.** Add a recipe's
   ingredients on your laptop and they are on your phone in the shop after the next
   sync, in the recipe's order; tick something off or take it off on one and the

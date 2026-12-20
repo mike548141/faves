@@ -1,8 +1,6 @@
-- [~] **17a's follow-ups: te reo for the new labels, and odd people counts**
+- [ ] **17a's follow-ups: te reo for the new labels, and odd people counts**
       `[S][ux]` — filed 2026-10-18 by `faves-b4` from 17a's hand-back.
 
-  (claimed 2026-12-20-1440, session 505cd8cd, worktree work-faves-1-1333, part 2 only;
-  claimed late — the work had started before this line was pushed)
 
   1. **Te reo.** "Makes", "Serve … people" and "Written for about N people"
      (ADR 0162) are English only. `site/js/reo.js` glosses the rest of the
@@ -35,3 +33,23 @@
     the dictionary gave for each, are in `docs/reo-review-queue.md`. The
     activity screen's one glossed string ("Yesterday", `inanahi`) is in `reo.js`.
   - Needs a fluent speaker, or a dictionary entry for the sense, to finish.
+
+  ✅ **Part 2 done 2026-12-20 (work run `505cd8cd`).** Of the two options the
+  item named, the one that leaves the reader's choice alone: the stepper still
+  goes to any count, and under the page's existing "N lines below are marked"
+  line it now names the nearest counts below and above that leave the fewest
+  lines as written — "At 12 or 16 people, no line is left as written." for the
+  Liège waffles at 14 (7 marked; measured again 2026-12-20, the same 7 the item
+  found). `cleanerCounts` in `site/js/quantity.js` (pure; 2 unit tests, one on
+  the waffles themselves), the line in `site/js/recipe.js`, one `recipe_check`
+  assertion (break-probed: with the wrong count passed it fails). Preferring
+  clean counts in the stepper itself (skipping 13, 14…) was not built: it would
+  take a count away from a reader who wants it, which is a call for the owner if
+  he wants it. SHELL_VERSION 2026-12-21.2.
+
+  🎯 **Part 3 is the owner's, and stays open.** ADR 0162 left the lava cakes'
+  `8 cakes` (a yield stated in the publisher's structured data, not in the
+  recipe's prose) "for the owner to say whether it ships". If a publisher's
+  stated yield counts as stated, it is a one-line data change plus
+  `recipe_estimates.py --check`. Not put to him yet.
+
