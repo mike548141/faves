@@ -9,6 +9,15 @@ content freshness separately from this file.
 ## [Unreleased]
 
 ### Added
+- **Your shopping list now follows you to your other devices.** Add a recipe's
+  ingredients on your laptop and they are on your phone in the shop after the next
+  sync, in the recipe's order; tick something off or take it off on one and the
+  other follows. The list is now each person's own, like your favourites: if
+  several people use Faves on one device, the list you had becomes the list of
+  whoever was chosen in Settings when you update, and a list made by one person no
+  longer shows for another. It travels only between devices that share your sync
+  code, end-to-end encrypted like the rest. A device that has not been updated
+  yet will say "Update Faves to keep syncing" until it is; nothing on it is lost.
 - **Your saved orders now follow you to your other devices.** Save "my Subway" on
   your phone and it is on your laptop after the next sync, and an edit or a delete
   on one reaches the other. They are per person, like your favourites, and travel

@@ -1574,8 +1574,10 @@ deliberation those compact docs omit.
   `first_unhedged`/`declared_free` rather than writing a second rule. 🛑 The
   breaker caught a **decorative guard in this record's own first draft**.
 - [0124](0124-the-shopping-list-is-the-order-tallys-twin-not-a-second-list.md)
-  — **the shopping list is the order tally's twin, not a second list.** Roadmap
-  `250/040` (17e), whose bullet named the implementation: *"the same machinery
+  — **the shopping list is the order tally's twin, not a second list.**
+  (**§2 "where it lives" superseded by 0178**: per person and synced since
+  2026-12-20.) Roadmap `250/040` (17e), whose bullet named the
+  implementation: *"the same machinery
   as the order tally (`cart.js`) … build it as the tally's cook-at-home twin
   rather than a second list."* `createOrder` takes its storage key as a
   parameter — one line — and a shopping line **is** an order line with the
@@ -2051,3 +2053,14 @@ deliberation those compact docs omit.
   goes 1 → 2 so an older build pauses ("Update Faves") instead of syncing around
   the store; a copy with no list is "no opinion", never "none". Every enumerating
   table is walked in the record; Delete everything still reaches it (0167).
+- [0178](0178-the-shopping-list-is-each-persons-and-syncs.md) —
+  **The shopping list is each person's, and syncs between their devices**
+  (`250/120`, the owner's pick 2026-12-05: "Yes, sync it"). Supersedes 0124 §2 (and
+  the table rows that followed from it). The first real step of the upgrade chain,
+  schema 1 → 2, moves each device's list to whoever was active (decided by
+  profiles.js's own sanitiser, now in the pure `profile-registry.js`). A named
+  per-person `shopping` field in the backup and the sync snapshot, merged three-way
+  by line (a change beats a removal; new lines kept in the recipe's order by a rule
+  symmetric in the two devices). `STORE_SCHEMA.profiles` goes 1 → 2, the number
+  every older build knows, so they pause instead of syncing around the list;
+  `shopping` is numbered 2. A copy with no list is "no opinion".

@@ -1,4 +1,4 @@
-- [~] **The shopping list follows you across devices** `[S]` — moved
+- [x] **The shopping list follows you across devices** `[S]` — moved
       2026-12-05 out of 17e ([`040`](040-17e-the-rest-of-what-the-research-turned-up.md)),
       where it sat as a note: *"It does not sync across devices, for the same
       reason the order tally does not — sync's unit is a profile and this
@@ -20,3 +20,20 @@
   list moved into each person's profile and the sync snapshot behind a
   schema bump (an older build pauses), `sync_check` assertions, and a cold
   review queued afterwards (Fable, on his approval).
+
+  ✅ **Built 2026-12-20 (work run `505cd8cd`), as picked.** ADR 0178
+  supersedes 0124 §2. The list is per person (`profileScopedStorage`), moved
+  there by the first real step of the upgrade chain (`USER_SCHEMA` 1 → 2; the
+  device's list goes to whoever was active, decided by profiles.js's own
+  sanitiser, now in the pure `profile-registry.js`). A named per-person
+  `shopping` field rides in the backup and the sync snapshot, merged three-way
+  by line (a change beats a removal; new lines keep the recipe's order by a rule
+  symmetric in the two devices). `STORE_SCHEMA.profiles` 1 → 2 is the pause,
+  because no older build knew the list as a store to pause on; `shopping` is
+  numbered 2. A copy with no list is "no opinion". Deleting a person takes their
+  list. `tests/shopping-sync.test.js` 29 cases, fourteen break-probes each
+  failed tests; `sync_check` 52 → 57, its probe failed four of the five;
+  `boot_check` 42/0 (its snapshot assertion relaxed for later screens, since
+  they now upgrade for real), `recipe_check` 109/0, `device_check` 91/0.
+  SHELL_VERSION 2026-12-21.1. The cold review it owes is queued as
+  [`130`](130-cold-review-owed-shopping-list-sync.md).

@@ -1424,7 +1424,9 @@ all walk — deliberately EXCLUDES the checklist (ADR 0067 keeps ticks out of th
 export), and deleting a profile walked that same list and left its ticks behind.
 Deletion now walks a wider list; the export's exclusion is unchanged.
 **Shared/device:** the order tally (one order for the table) and
-the ephemeral Near-me origin. `migrate()` folds pre-profiles data into a default
+the ephemeral Near-me origin. (The shopping list was device-level too until
+roadmap 250/120; it is per person and synced since, ADR 0178.)
+`migrate()` folds pre-profiles data into a default
 profile on upgrade (copies, doesn't move, so a briefly-cached old asset still
 works; idempotent). The switcher lives in the ⚙ Settings dialog; the menu/recipe
 screens `location.reload()` on a cross-tab profile change so a stale allergen
@@ -1466,6 +1468,17 @@ bearer sync code (Theme 9 v2, below). The feature stores:
   sharing a name are both kept — and stamped `STORE_SCHEMA.savedOrders: 2` so an
   older build pauses rather than syncing around it. A copy with no list is "no
   opinion". The backup file carries it as the same named field.
+- **Shopping list** (`faves.shopping.v1`, 17e, ADR 0124; per person and synced
+  since 250/120, ADR 0178): `shopping.js` is `createOrder` over another key, a
+  shopping line IS an order line (recipe as `venueId`, the raw ingredient key as
+  `dishId`); `shopping-record.js` (pure) holds the key, the sanitiser and a line's
+  identity. Read through `profileScopedStorage()` and in the profile-delete purge.
+  A named per-person `shopping` field in the backup and the sync snapshot, merged
+  by `mergeShopping` — three-way by line, a change beats a removal, new lines kept
+  in the recipe's order by a rule symmetric in the two devices. The schema-2 step
+  moved each device's list to whoever was active; `STORE_SCHEMA.profiles: 2` is
+  what makes an older build pause (it knows no `shopping` store to pause on). A
+  copy with no list is "no opinion".
 - **Activity log** (`faves.activity.v1`, Theme 32a/32d, ADR 0164): `activity.js` —
   an append-only ring buffer of `{ at, kind, subject: { venue?, dish?, label? },
   from, to }`, the newest `ACTIVITY_CAP` (500) kept, the label snapshotted at write
@@ -1638,7 +1651,11 @@ back if a write fails. The snapshot goes on the load after a page of the new
 version has finished its first render (`markUpgradeRan`). Backups and sync run
 the same chain's `snapshot` half. Per-store numbers (`STORE_SCHEMA`) stay: a
 step that reshapes a store bumps that store's number, which is what sync
-pauses on. The only modules allowed to write storage are listed in
+pauses on. The first real step is schema 1 → 2 (roadmap 250/120, ADR 0178): it
+moves the device-level shopping list into the active person's profile, deciding
+"active" with profiles.js's own sanitiser from `profile-registry.js`, the
+registry's pure half, which the chain may import. The only modules allowed to
+write storage are listed in
 `tests/storage-writers.test.js`; past versions' data sets live in
 `tests/fixtures/` forever.
 
