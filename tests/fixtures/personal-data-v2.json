@@ -1,0 +1,128 @@
+{
+  "format": "faves.personal-data",
+  "v": 2,
+  "stores": {
+    "profiles": 2,
+    "favourites": 1,
+    "ratings": 1,
+    "notes": 1,
+    "settings": 1,
+    "order": 1,
+    "recipes": 2,
+    "savedOrders": 2,
+    "activity": 1,
+    "shopping": 2
+  },
+  "exportedAt": "2026-12-20T00:00:00.000Z",
+  "_readme": "Your own Faves data — favourites, ratings, notes, settings, profiles, your own recipes, saved orders, the activity history and the order tally. Faves keeps this in your browser only; this file is a copy you asked for, and producing it sent nothing anywhere.",
+  "profiles": [
+    {
+      "id": "default",
+      "name": "Me",
+      "active": true,
+      "favourites": [
+        {
+          "type": "venue",
+          "venueId": "kk-malaysian",
+          "venueName": "KK Malaysian",
+          "isRecipe": false
+        },
+        {
+          "type": "dish",
+          "venueId": "kk-malaysian",
+          "venueName": "KK Malaysian",
+          "isRecipe": false,
+          "name": "Roti Canai",
+          "dishId": "roti-canai"
+        }
+      ],
+      "settings": {
+        "farKm": 20,
+        "lang": "en",
+        "diet": {
+          "dietary": [
+            "v"
+          ],
+          "avoid": [
+            "contains-nuts",
+            "contains-peanuts"
+          ]
+        },
+        "foodPrefs": [
+          "halal"
+        ]
+      },
+      "ratings": {
+        "v:kk-malaysian": 5,
+        "d:kk-malaysian roti-canai": 4
+      },
+      "notes": {
+        "cook-at-home ginger-crunch": "double the ginger"
+      },
+      "recipes": {},
+      "savedOrders": [],
+      "shopping": [
+        {
+          "venueId": "cook-at-home",
+          "venueName": "Cook at Home",
+          "phone": null,
+          "name": "Ginger",
+          "price": null,
+          "qty": 1,
+          "collected": false
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "Sam",
+      "active": false,
+      "favourites": [
+        {
+          "type": "venue",
+          "venueId": "gold-lining-cafe",
+          "venueName": "Gold Lining Cafe",
+          "isRecipe": false
+        }
+      ],
+      "settings": {
+        "diet": {
+          "dietary": [],
+          "avoid": [
+            "contains-shellfish"
+          ]
+        }
+      },
+      "ratings": null,
+      "notes": null,
+      "recipes": {},
+      "savedOrders": [],
+      "shopping": []
+    }
+  ],
+  "order": [
+    {
+      "venueId": "kk-malaysian",
+      "venueName": "KK Malaysian",
+      "phone": null,
+      "name": "Roti Canai",
+      "price": 8.5,
+      "qty": 2,
+      "collected": false,
+      "dishId": "roti-canai"
+    }
+  ],
+  "excluded": {
+    "faves.origin.v1": "Your last “Near me” location. Deliberately not exported: it is your whereabouts, and it is session-only anyway.",
+    "faves.checklist.v1": "Which ingredients and steps you had ticked off while cooking. Deliberately not exported: those ticks are about the meal in front of you, they expire twelve hours after you make them, and restoring them into a different day’s cooking would be worse than losing them.",
+    "faves.timers.v1": "Any cook-mode timer still counting down on this device. Deliberately not exported: it is a clock about the food in front of you right now, and it expires an hour after it finishes.",
+    "faves.sync.v1": "Your sync code and pairing. Deliberately not exported: it is a key to your synced data, not the data — turn sync on in Settings on the other device instead of copying it about in a file.",
+    "faves.sync.base.v1": "Sync’s own last-agreed snapshot. Internal to syncing on this device.",
+    "faves.sync.log.v1": "A short log of what sync did on this device, kept so a problem can be looked into. Deliberately not exported: it describes this device only.",
+    "faves.geo.consent.v1": "Whether you told Faves to stop asking about your location. Deliberately not exported: it is a promise about this device and this browser, and carrying it to another one would either silence an ask that phone never turned down, or bring back a prompt you had switched off.",
+    "faves.schema.v1": "Which version of Faves’ storage layout this device’s data is in. Deliberately not exported: the file carries its own version.",
+    "faves.upgrade.snapshot.v1": "A copy of this device’s data from just before Faves last upgraded it, kept until the new version has run. Deliberately not exported: it is this device’s safety net, not more of your data.",
+    "faves.persist.asked.v1": "Whether this browser has already been asked to keep your Faves data. Deliberately not exported: the answer belongs to this browser.",
+    "faves.seen-versions.v1": "The app and menu versions this browser last ran, kept to notice when they change. Deliberately not exported: it describes this browser, not you."
+  }
+}

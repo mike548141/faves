@@ -34,7 +34,8 @@
 // it on every branch rather than trusting the reading.
 //
 // SAVED ORDERS SYNC (Theme 26b, ADR 0177), per person, by order id — see
-// `mergeSavedOrders` below.
+// `mergeSavedOrders` below. THE SHOPPING LIST SYNCS (roadmap 250/120, ADR 0178)
+// the same way, per person, by line — see `mergeShopping`.
 //
 // WHAT IS DELIBERATELY NOT SYNCED. The order tally (`faves.order.v1`) is one
 // live order for the table (ADR 0012), not a preference. `planImport` already
@@ -44,6 +45,7 @@
 import { favKey } from "./favourites.js";
 import { sanitiseDiet, sanitiseFoodPrefs } from "./settings.js";
 import { sanitiseSavedOrders } from "./saved-orders.js";
+import { sanitiseShopping, shoppingLineKey } from "./shopping-record.js";
 
 /** The safety-critical field. Its conflicts are reported and never resolved
  *  quietly — the same rule ADR 0030 holds for an imported file's diet. */
@@ -65,6 +67,7 @@ export const CONFLICT_RATING = "rating";
 export const CONFLICT_NOTE = "note";
 export const CONFLICT_SETTING = "setting";
 export const CONFLICT_SAVED_ORDER = "saved-order";
+export const CONFLICT_SHOPPING = "shopping-line";
 export const CONFLICT_PROFILE_IDENTITY = "profile-identity";
 
 const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -269,6 +272,78 @@ export function mergeSavedOrders(base, mine, theirs) {
 }
 
 /**
+ * Three-way merge of one person's shopping list (roadmap 250/120, ADR 0178),
+ * keyed by a line's identity — its recipe plus the raw ingredient key
+ * (shopping-record.js `shoppingLineKey`).
+ *
+ * `mergeMap`, for the reason `mergeSavedOrders` gives: a line is EDITED in place
+ * — ticked in the trolley, or its amount updated when the recipe is re-scaled
+ * (shopping.js `putRecipe` keeps the identity and rewrites the text) — so each
+ * key is one value run through the three rules. An add, a tick, an amount and a
+ * removal made on one phone arrive on the other; a line ticked on one and taken
+ * off on the other stays (the change beats the delete, so nothing the shopper
+ * did is what a tie-break throws away); two different edits of one line settle
+ * on `tieBreak`'s answer on both phones and are reported, not blocking.
+ *
+ * ORDER, which matters more here than for any other synced store: a shopper
+ * reads a recipe's lines in the recipe's order, and a merge that sorted new
+ * lines by key would print "butter, eggs, flour" for a recipe that says
+ * "flour, butter, eggs". So the output is: the lines base held, in base's
+ * order; then the new ones, grouped by recipe, each group placed by where it
+ * first appears on whichever side holds it and each line by its position
+ * there (the smaller of the two when both do). Every term is symmetric in
+ * `mine` and `theirs`, so both phones compute one list and the pair cannot
+ * swap orders back and forth (the convergence `mergeSet` argues for hearts).
+ */
+export function mergeShopping(base, mine, theirs) {
+  const index = (items) => new Map(sanitiseShopping(items).map((l) => [shoppingLineKey(l), l]));
+  const b = index(base);
+  const m = index(mine);
+  const t = index(theirs);
+  const asMap = (x) => Object.fromEntries(x);
+  const r = mergeMap(asMap(b), asMap(m), asMap(t), CONFLICT_SHOPPING);
+  const out = [];
+  const placed = new Set();
+  for (const key of b.keys()) {
+    if (Object.hasOwn(r.map, key)) {
+      out.push(r.map[key]);
+      placed.add(key);
+    }
+  }
+  // Where a key or a recipe first appears on a side, or Infinity.
+  const position = (side) => {
+    const line = new Map();
+    const group = new Map();
+    [...side.entries()].forEach(([key, l], i) => {
+      line.set(key, i);
+      if (!group.has(l.venueId)) group.set(l.venueId, i);
+    });
+    return { line: (k) => line.get(k) ?? Infinity, group: (g) => group.get(g) ?? Infinity };
+  };
+  const pm = position(m);
+  const pt = position(t);
+  const fresh = Object.keys(r.map).filter((k) => !placed.has(k));
+  const rank = (k) => {
+    const g = r.map[k].venueId;
+    return [Math.min(pm.group(g), pt.group(g)), g, Math.min(pm.line(k), pt.line(k)), k];
+  };
+  const cmp = (a, b2) => {
+    const x = rank(a);
+    const y = rank(b2);
+    for (let i = 0; i < x.length; i += 1) {
+      if (x[i] < y[i]) return -1;
+      if (x[i] > y[i]) return 1;
+    }
+    return 0;
+  };
+  for (const k of fresh.sort(cmp)) out.push(r.map[k]);
+  const had = new Set(m.keys());
+  const added = out.filter((l) => !had.has(shoppingLineKey(l))).length;
+  const removed = [...had].filter((k) => !Object.hasOwn(r.map, k)).length;
+  return { items: sanitiseShopping(out), conflicts: r.conflicts, added, removed };
+}
+
+/**
  * Three-way merge of one profile's settings object.
  *
  * The field list is the union of the keys actually present rather than a
@@ -371,6 +446,10 @@ export const KNOWN_PROFILE_FIELDS = Object.freeze([
   "settings",
   "recipes",
   "savedOrders",
+  // The shopping list (roadmap 250/120, ADR 0178): named and merged, like
+  // saved orders. A build from before it carries the field through unread —
+  // which is why such a build pauses on `profiles: 2` (user-schema.js).
+  "shopping",
 ]);
 export const KNOWN_SNAPSHOT_FIELDS = Object.freeze([
   "format",
@@ -526,6 +605,9 @@ export function mergePersonal(base, mine, theirs) {
     savedOrdersAdded: 0,
     savedOrdersRemoved: 0,
     savedOrdersChanged: 0,
+    shoppingAdded: 0,
+    shoppingRemoved: 0,
+    shoppingChanged: 0,
     profilesAdded: 0,
   };
   const merged = [];
@@ -551,12 +633,19 @@ export function mergePersonal(base, mine, theirs) {
     changes.savedOrdersAdded += so.added;
     changes.savedOrdersRemoved += so.removed;
     changes.savedOrdersChanged += so.conflicts.length;
+    // The shopping list (250/120): the same "no list is no opinion" rule, for
+    // the same reason — a copy written before 250/120 never carries one.
+    const shop = (p) => (Array.isArray(p?.shopping) ? p.shopping : undefined);
+    const sh = mergeShopping(shop(b), shop(m) ?? shop(t), shop(t) ?? shop(m));
+    changes.shoppingAdded += sh.added;
+    changes.shoppingRemoved += sh.removed;
+    changes.shoppingChanged += sh.conflicts.length;
     changes.favouritesAdded += fav.added.length;
     changes.favouritesRemoved += fav.removed.length;
     changes.ratingsChanged += rat.conflicts.length;
     changes.notesChanged += note.conflicts.length;
     changes.settingsChanged += set.conflicts.length;
-    for (const c of [...rat.conflicts, ...note.conflicts, ...set.conflicts, ...so.conflicts]) {
+    for (const c of [...rat.conflicts, ...note.conflicts, ...set.conflicts, ...so.conflicts, ...sh.conflicts]) {
       conflicts.push({ ...c, profileId: profileKey(m ?? t), profileName: (m ?? t)?.name ?? "" });
     }
     return {
@@ -573,6 +662,7 @@ export function mergePersonal(base, mine, theirs) {
       notes: note.map,
       settings: set.settings,
       savedOrders: so.items,
+      shopping: sh.items,
     };
   };
 
@@ -657,14 +747,14 @@ export const NO_BASE_SAMPLE = 6;
  *
  * A person counts when the server and this device both hold them, `base` does
  * not (no base at all, one that will not read, or one for other people), and
- * this device holds a heart, a rating, a note or a saved order the server does
- * not hold, or holds differently. Without the last condition there is nothing to decide:
+ * this device holds a heart, a rating, a note, a saved order or a shopping-list
+ * line the server does not hold, or holds differently. Without the last condition there is nothing to decide:
  * merging adds only the server's side, which is what "keep what sync has"
  * would do anyway. Settings are deliberately NOT counted: the allergen
  * question already stops a base-less diet difference (ADR 0060), and the
  * answer here must never be what changes someone's allergens.
  *
- * Returns `[{ profileId, profileName, favourites, ratings, notes, savedOrders, sample }]`:
+ * Returns `[{ profileId, profileName, favourites, ratings, notes, savedOrders, shopping, sample }]`:
  * counts, and up to NO_BASE_SAMPLE of the extra hearts' own names for the
  * question to show. Empty when `theirs` is null (nothing on the server yet:
  * turning sync on, which has nothing to ask about).
@@ -703,7 +793,14 @@ export function baselessPeople(base, mine, theirs) {
     const savedOrders = Array.isArray(t.savedOrders)
       ? sanitiseSavedOrders(m.savedOrders).filter((o) => !theirOrders.has(o.id)).length
       : 0;
-    if (!extraHearts.length && !ratings && !notes && !savedOrders) continue;
+    // The shopping list (250/120): lines this device holds that the server does
+    // not hold, or holds differently (a tick, an amount). A server copy with no
+    // list (a build from before 250/120) has no opinion, so nothing is extra.
+    const theirLines = new Map(sanitiseShopping(t.shopping).map((l) => [shoppingLineKey(l), l]));
+    const shopping = Array.isArray(t.shopping)
+      ? sanitiseShopping(m.shopping).filter((l) => !same(l, theirLines.get(shoppingLineKey(l)))).length
+      : 0;
+    if (!extraHearts.length && !ratings && !notes && !savedOrders && !shopping) continue;
     out.push({
       profileId: key,
       profileName: String(m?.name ?? ""),
@@ -711,6 +808,7 @@ export function baselessPeople(base, mine, theirs) {
       ratings,
       notes,
       savedOrders,
+      shopping,
       sample: extraHearts
         .slice(0, NO_BASE_SAMPLE)
         .map((e) => (e?.type === "venue" ? String(e.venueName || e.venueId || "") : `${e?.name || ""}${e?.venueName ? ` (${e.venueName})` : ""}`))
@@ -721,7 +819,7 @@ export function baselessPeople(base, mine, theirs) {
 }
 
 /**
- * `mine` with each named person's hearts, ratings, notes and saved orders replaced by the
+ * `mine` with each named person's hearts, ratings, notes, saved orders and shopping list replaced by the
  * server's: the answer "keep what sync has" (510/390). Merged against that, the
  * person comes out exactly as the server holds them, and this device's extras
  * are dropped — here and everywhere — because the person said so. Their
@@ -745,6 +843,8 @@ export function keepTheirsFor(mine, theirs, profileIds) {
         // sends none, and replacing this device's orders with "nothing" would
         // delete them on the strength of a store that build cannot read.
         ...(Array.isArray(t.savedOrders) ? { savedOrders: t.savedOrders } : {}),
+        // …and the shopping list (250/120), on the same condition.
+        ...(Array.isArray(t.shopping) ? { shopping: t.shopping } : {}),
       };
     }),
   };
@@ -773,8 +873,9 @@ export function newWipe(at, rand = () => Math.random().toString(36).slice(2, 10)
  *
  * A three-way merge cannot carry "delete everything": an entry the other
  * device added since the last agreement looks like an addition, and the stores
- * that never travel (the activity log, the shopping list, cook ticks — and
- * saved orders, until 26b, ADR 0177) are not in the snapshot at all. So a deletion is an EPOCH. The device
+ * that never travel (the activity log, cook ticks — and saved orders until 26b,
+ * ADR 0177, and the shopping list until 250/120, ADR 0178) are not in the
+ * snapshot at all. So a deletion is an EPOCH. The device
  * that deletes records a marker `{ id, at }` (in its sync config, until sent);
  * the marker rides in the snapshot and the base. A device that reads a marker
  * it has not yet honoured throws away everything it holds and takes the

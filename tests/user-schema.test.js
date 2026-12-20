@@ -89,16 +89,37 @@ function fromSnapshot(snap, storage = null) {
       // had allergen flags and has none after an upgrade is the worst loss.
       diet: p.settings?.diet ? sortedDiet(p.settings.diet) : null,
       foodPrefs: [...(p.settings?.foodPrefs ?? [])].sort(),
+      shopping: shoppingOf(p, snap),
     };
   }
   const out = { people, order: (snap.order ?? []).map((l) => `${l.venueId}:${l.name}:${l.qty}`) };
   if (storage) {
-    for (const k of ["faves.shopping.v1", "faves.timers.v1", "faves.geo.consent.v1", "faves.sync.v1"]) {
+    // The shopping list is read per PERSON above (schema 2, roadmap 250/120),
+    // from wherever the version in hand keeps it — so a move is not a loss and
+    // a list that went missing, or landed on the wrong person, is.
+    for (const k of ["faves.timers.v1", "faves.geo.consent.v1", "faves.sync.v1"]) {
       out[k] = storage.getItem(k);
     }
     out.checklists = Object.keys(dump(storage)).filter((k) => k.endsWith(".checklist.v1")).sort();
   }
   return out;
+}
+
+/** A person's shopping list, from a schema-2 profile's own field or — for the
+ *  ACTIVE person only — from where schema 1 kept it: the device-level key,
+ *  which a collect sweeps into the `other` bag. Each line as one string. */
+function shoppingOf(p, snap) {
+  // A schema-2 build collects an empty list for a person with none, so an EMPTY
+  // field still looks for the schema-1 copy; a non-empty one is the answer.
+  let lines = Array.isArray(p.shopping) && p.shopping.length ? p.shopping : null;
+  if (!lines && p.active) {
+    try {
+      lines = JSON.parse(snap.other?.["faves.shopping.v1"] ?? "null");
+    } catch {
+      lines = null;
+    }
+  }
+  return (Array.isArray(lines) ? lines : []).map((l) => `${l.venueId}:${l.dishId ?? ""}:${l.name}:${!!l.collected}`);
 }
 
 /** What was there before and is not there, or not the same, after. Empty
@@ -446,6 +467,9 @@ test("the chain's own keys, and the persistence ask, never travel in a backup", 
 
 test("a replace import keeps the schema number, or the next load would call the restored data schema 1", () => {
   const device = deviceFrom(readJson("user-storage-v1.json"));
+  // In the app the startup chain has run before any screen can import (since
+  // schema 2 exists, a schema-1 device is upgraded first, as it would be).
+  assert.equal(upgradeStorage(device).status, "upgraded");
   const res = applyPersonalData(device, readFileSync(new URL("personal-data-v1.json", FIXTURES), "utf8"), {
     mode: "replace",
   });
@@ -489,7 +513,9 @@ test("nothing the upgrade imports reads a store when it loads", () => {
   // module could evaluate a store (and read storage) before the upgrade runs.
   // schema-stamp.js joined on 2026-10-01 (roadmap 510/110): it holds the schema
   // number so store.js can refuse a stale tab's writes without a cycle, and it
-  // imports nothing.
+  // imports nothing. profile-registry.js joined on 2026-12-20 (roadmap
+  // 250/120): the schema-2 step must know who is active, and that module is
+  // profiles.js's pure half — it imports nothing and reads nothing.
   const seen = new Set();
   const walk = (f) => {
     if (seen.has(f)) return;
@@ -497,7 +523,7 @@ test("nothing the upgrade imports reads a store when it loads", () => {
     for (const g of importsOf(f)) walk(g);
   };
   walk("upgrade-start.js");
-  assert.deepEqual([...seen].sort(), ["schema-stamp.js", "store.js", "upgrade-start.js", "user-schema.js"]);
+  assert.deepEqual([...seen].sort(), ["profile-registry.js", "schema-stamp.js", "store.js", "upgrade-start.js", "user-schema.js"]);
   for (const f of seen) {
     assert.ok(!/\bimport\s*\(/.test(readFileSync(new URL(f, SITE_JS), "utf8")), `${f} imports dynamically`);
   }

@@ -28,6 +28,7 @@ import { dishId } from "./dish-id.js";
 import { parseRecipeId } from "./checklist.js";
 import { canonicalVenueId } from "./renames.js";
 import { settings } from "./settings.js";
+import { profiles } from "./profiles.js";
 import {
   SHOPPING_KEY,
   putRecipe,
@@ -228,10 +229,12 @@ export function initShoppingEntry() {
   paint();
   shopping.subscribe(paint);
   btn.addEventListener("click", openShoppingList);
-  // The list is one list for the device, so a second tab writing to it must not
-  // leave this one showing a stale count (the tally does the same).
+  // A second tab writing to the list must not leave this one showing a stale
+  // count (the tally does the same). The list is the active person's since
+  // 250/120, so the key to watch is their scoped one; a switch of person in the
+  // other tab reaches here through the registry (shopping.js follows it).
   window.addEventListener("storage", (e) => {
-    if (e.key === SHOPPING_KEY) shopping.reload();
+    if (e.key === profiles.scopedKey(SHOPPING_KEY)) shopping.reload();
   });
 }
 

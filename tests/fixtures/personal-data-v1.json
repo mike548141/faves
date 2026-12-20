@@ -73,5 +73,8 @@
     "faves.sync.v1": "Your sync code and pairing. Deliberately not exported: it is a key to your synced data, not the data — turn sync on in Settings on the other device instead of copying it about in a file.",
     "faves.sync.base.v1": "Sync’s own last-agreed snapshot. Internal to syncing on this device.",
     "faves.geo.consent.v1": "Whether you told Faves to stop asking about your location. Deliberately not exported: it is a promise about this device and this browser, and carrying it to another one would either silence an ask that phone never turned down, or bring back a prompt you had switched off."
+  },
+  "other": {
+    "faves.shopping.v1": "[{\"venueId\":\"cook-at-home ginger-crunch\",\"venueName\":\"Ginger Crunch\",\"currency\":\"NZD\",\"phone\":null,\"name\":\"Base: 125g butter\",\"price\":null,\"options\":[],\"qty\":1,\"collected\":true,\"dishId\":\"base-125g-butter\"},{\"venueId\":\"cook-at-home ginger-crunch\",\"venueName\":\"Ginger Crunch\",\"currency\":\"NZD\",\"phone\":null,\"name\":\"Base: 1 cup flour\",\"price\":null,\"options\":[],\"qty\":1,\"collected\":false,\"dishId\":\"base-1-cup-flour\"}]"
   }
 }

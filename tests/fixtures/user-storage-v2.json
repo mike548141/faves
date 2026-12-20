@@ -1,0 +1,20 @@
+{
+  "_about": "KEEP FOREVER. A device's raw storage at schema 2 (roadmap 250/120, ADR 0178): user-storage-v1.json run through the real schema 1 → 2 step, so the shopping list sits under the active person's key. Never edit to match a later build: it is what a schema-2 device held.",
+  "userSchema": 2,
+  "keys": {
+    "faves.geo.consent.v1": "{\"suppressed\":true}",
+    "faves.order.v1": "[{\"venueId\":\"kk-malaysian\",\"venueName\":\"KK Malaysian\",\"phone\":null,\"name\":\"Roti Canai\",\"price\":8.5,\"qty\":2,\"collected\":false,\"dishId\":\"roti-canai\"}]",
+    "faves.p.default.checklist.v1": "{\"cook-at-home ginger-crunch\":{\"at\":1790000000000,\"t\":[\"i:0\",\"s:1\"]}}",
+    "faves.p.default.favourites.v1": "[{\"type\":\"venue\",\"venueId\":\"kk-malaysian\",\"venueName\":\"KK Malaysian\",\"isRecipe\":false},{\"type\":\"dish\",\"venueId\":\"kk-malaysian\",\"venueName\":\"KK Malaysian\",\"isRecipe\":false,\"name\":\"Roti Canai\",\"dishId\":\"roti-canai\"}]",
+    "faves.p.default.notes.v1": "{\"cook-at-home ginger-crunch\":\"double the ginger\"}",
+    "faves.p.default.ratings.v1": "{\"v:kk-malaysian\":5,\"d:kk-malaysian roti-canai\":4}",
+    "faves.p.default.settings.v1": "{\"farKm\":20,\"lang\":\"en\",\"diet\":{\"dietary\":[\"v\"],\"avoid\":[\"contains-nuts\",\"contains-peanuts\"]},\"foodPrefs\":[\"halal\"]}",
+    "faves.p.default.shopping.v1": "[{\"venueId\":\"cook-at-home\",\"venueName\":\"Cook at Home\",\"phone\":null,\"name\":\"Ginger\",\"price\":null,\"qty\":1,\"collected\":false}]",
+    "faves.p.p2.favourites.v1": "[{\"type\":\"venue\",\"venueId\":\"gold-lining-cafe\",\"venueName\":\"Gold Lining Cafe\",\"isRecipe\":false}]",
+    "faves.p.p2.settings.v1": "{\"diet\":{\"dietary\":[],\"avoid\":[\"contains-shellfish\"]}}",
+    "faves.profiles.v1": "{\"v\":1,\"activeId\":\"default\",\"profiles\":[{\"id\":\"default\",\"name\":\"Me\"},{\"id\":\"p2\",\"name\":\"Sam\"}]}",
+    "faves.sync.base.v1": "{\"format\":\"faves.personal-data\",\"v\":1,\"stores\":{\"profiles\":1,\"favourites\":1,\"ratings\":1,\"notes\":1,\"settings\":1,\"order\":1},\"profiles\":[{\"id\":\"default\",\"name\":\"Me\",\"favourites\":[{\"type\":\"venue\",\"venueId\":\"kk-malaysian\",\"venueName\":\"KK Malaysian\",\"isRecipe\":false}],\"settings\":{\"diet\":{\"dietary\":[\"v\"],\"avoid\":[\"contains-nuts\",\"contains-peanuts\"]}},\"ratings\":null,\"notes\":null}],\"order\":[]}",
+    "faves.sync.v1": "{\"code\":\"TESTCODE-NOT-REAL\",\"lastSyncedAt\":\"2026-09-30T00:00:00.000Z\"}",
+    "faves.timers.v1": "{\"cook-at-home ginger-crunch#2\":{\"endsAt\":1790000600000}}"
+  }
+}

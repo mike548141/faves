@@ -11,7 +11,7 @@
 //     0145 as revised by ADR 0146). There is no DATA_VERSION any more: a menu
 //     edit changes no byte of this file, and the phone learns of it from
 //     data/catalogue.json instead — see "The data store" below.
-const SHELL_VERSION = "2026-12-06.6";
+const SHELL_VERSION = "2026-12-21.1";
 
 const SHELL_CACHE = `faves-shell-${SHELL_VERSION}`;
 const DATA_STORE = "faves-data";
@@ -98,6 +98,7 @@ const SHELL = [
   "js/price.js",
   "js/renames.js",
   "js/profiles.js",
+  "js/profile-registry.js",
   "js/qr.js",
   "js/quantity.js",
   "js/ranking.js",
@@ -124,6 +125,7 @@ const SHELL = [
   "js/search-hints.js",
   "js/settings.js",
   "js/shopping.js",
+  "js/shopping-record.js",
   "js/shopping-ui.js",
   "js/settings-ui.js",
   "js/share-app.js",

@@ -32,8 +32,9 @@ const DEFAULT_ID = "default"; // profiles.js: the first profile on every device
 
 // PER PERSON (roadmap 510/120, owner-ruled "Per person"). A moved recipe lands
 // in the cookbook of each person on the device who held something about it —
-// their heart, rating, note or ticks — never in a device-wide one. The
-// shopping list is the device's, so a line on it counts for whoever is active.
+// their heart, rating, note, ticks or shopping lines — never in a device-wide
+// one. The shopping list is per person since 250/120 (ADR 0178); a list still
+// on the old device-level key (schema 1) counts for whoever is active.
 // With `add: "all"` (the owner's own devices) every moved recipe goes to the
 // ACTIVE person: which person, when a device has several, is a question the
 // ruling did not settle (roadmap 510/120's note).
@@ -167,6 +168,9 @@ const STORE_OF = [
   [/\.ratings\.v1$/, "ratings"],
   [/\.notes\.v1$/, "notes"],
   [/\.checklist\.v1$/, "checklist"],
+  // The shopping list, per person since 250/120. The bare `faves.shopping.v1`
+  // is matched before this table (moveStorageKeys) as the active person's.
+  [/\.shopping\.v1$/, "shopping"],
 ];
 
 /** The profile a per-profile key belongs to: the id in `faves.p.<id>.<store>`,
@@ -226,7 +230,8 @@ export function moveStorageKeys(keys, moves, recipes = {}, { add = "referenced" 
       if (!hit) continue;
       const [re, store] = hit;
       const refs = refsOf(profileOfKey(k, re));
-      if (store === "favourites") next = moveFavourites(parse(raw), map, refs);
+      if (store === "shopping") next = moveShopping(parse(raw), map, refs);
+      else if (store === "favourites") next = moveFavourites(parse(raw), map, refs);
       else if (store === "ratings") next = moveKeyedMap(parse(raw), map, "d:", refs);
       else next = moveKeyedMap(parse(raw), map, "", refs); // notes, checklist
     }
@@ -262,6 +267,8 @@ export function moveSnapshot(snapshot, moves, recipes = {}, { add = "referenced"
         const fav = moveFavourites(p.favourites, map, referenced);
         const rat = moveKeyedMap(p.ratings, map, "d:", referenced);
         const note = moveKeyedMap(p.notes, map, "", referenced);
+        const shop = moveShopping(p.shopping, map, referenced); // per person since 250/120
+        if (shop) next.shopping = shop;
         if (fav) next.favourites = fav;
         if (rat) next.ratings = rat;
         if (note) next.notes = note;

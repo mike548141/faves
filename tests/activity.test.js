@@ -427,7 +427,10 @@ test("order: add, step up, step down, remove, clear and a received order — qua
 
 test("the shopping list shares the order code and is NOT the person's activity", () => {
   const src = readFileSync(new URL("../site/js/shopping.js", import.meta.url), "utf8");
-  assert.equal(/record/.test(src.replace(/\/\/.*$/gm, "")), false, "shopping.js must not hand createOrder a recorder");
+  // Import lines are dropped as well as comments: since 250/120 the module
+  // imports shopping-record.js, whose NAME is not a recorder.
+  const code = src.replace(/\/\/.*$/gm, "").replace(/^import\b.*$/gm, "");
+  assert.equal(/record/.test(code), false, "shopping.js must not hand createOrder a recorder");
 });
 
 test("choosing a profile is recorded in the log of the profile chosen", () => {

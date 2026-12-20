@@ -26,13 +26,15 @@
 // is evaluated. An ES module's imports are evaluated before its body, in import
 // order, so the chain can only run "before any store is read" if it sits in a
 // module whose own imports read nothing. That is this file: it imports
-// store.js and schema-stamp.js, which read nothing when they load.
+// store.js, schema-stamp.js and (since schema 2, roadmap 250/120)
+// profile-registry.js, which read nothing when they load.
 // tests/user-schema.test.js holds that line.
 //
 // Pure where it can be: storage and the clock are injected.
 
 import { listStoredKeys } from "./store.js";
 import { USER_SCHEMA, SCHEMA_KEY } from "./schema-stamp.js";
+import { PROFILES_KEY, sanitiseRegistry, scopeKey } from "./profile-registry.js";
 
 /** The shape of the whole personal layer, and where this device records it.
  *  Replaces `FORMAT_VERSION` (roadmap 510/040). DEFINED in schema-stamp.js
@@ -53,7 +55,16 @@ export { USER_SCHEMA, SCHEMA_KEY };
  * would silently change what every later snapshot claims.
  */
 export const STORE_SCHEMA = Object.freeze({
-  profiles: 1,
+  // 2 (roadmap 250/120, ADR 0178): each person's copy now carries their
+  // shopping list (`profiles[].shopping`). A build from before it reads every
+  // other field of a profile and would carry that one through unread, so its
+  // own list would stay on its phone and the others' would never reach it, with
+  // nothing on screen to say why. It cannot pause on `shopping` below, because
+  // a build only pauses on a store it KNOWS and no such build knew the list as
+  // a store. Every build knows `profiles`, so this is the number that makes it
+  // stop with "Update Faves" — the pause the owner's ruling asked for. The
+  // price is ADR 0177's again: every snapshot this build writes says 2.
+  profiles: 2,
   favourites: 1,
   ratings: 1,
   notes: 1,
@@ -87,6 +98,12 @@ export const STORE_SCHEMA = Object.freeze({
   // misread (and rather than a build that cannot read a settings entry's rules
   // keeping one it should have refused).
   activity: 1,
+  // The shopping list (17e, ADR 0124), numbered from 250/120 (ADR 0178). Its
+  // version 1 was the device-level store, never in a copy; 2 is the per-person
+  // list that rides in each profile. A LINE's shape is unchanged (an order
+  // line, cart.js). Numbered so that a later reshape of the list can pause the
+  // builds from this one on — the earlier ones pause on `profiles` above.
+  shopping: 2,
 });
 
 /** The stores in `snapshot.stores` that this build KNOWS and that are numbered
@@ -114,10 +131,77 @@ export function storesAhead(snapshot, known = STORE_SCHEMA) {
  *  device's safety net, not data to carry somewhere else. */
 export const UPGRADE_SNAPSHOT_KEY = "faves.upgrade.snapshot.v1";
 
+/** The shopping list's key before and after schema 2. A LITERAL, not an
+ *  import: a step describes the shape data had at that version, and must keep
+ *  describing it if the live constant ever moves. */
+const SHOPPING_V1_KEY = "faves.shopping.v1";
+
+const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+
+/**
+ * Schema 1 → 2 (roadmap 250/120, ADR 0178, owner's pick 2026-12-05: "Yes, sync
+ * it"). The shopping list leaves the device shelf for the ACTIVE person's
+ * profile, so it can travel with them. Active, because that is who was using
+ * the device: the same answer 510/120 gave a per-device cookbook becoming per
+ * person. Nothing else is touched, and neither half reshapes a line.
+ *
+ *   storage: `faves.shopping.v1` → `faves.p.<active>.shopping.v1`, the bytes
+ *            moved as they are. "Active" is decided by profiles.js's own
+ *            sanitiser over the stored registry (profile-registry.js), so a
+ *            registry whose activeId points nowhere resolves to the person the
+ *            app will actually show; no registry at all is the first profile
+ *            ("default"), which is the one profiles.js `migrate` then creates.
+ *            If the person already has a list under the new key (no build at
+ *            schema 1 writes one, so this is a hand edit) both are left
+ *            exactly as they are: nothing is overwritten, nothing is lost.
+ *   snapshot: a schema-1 BACKUP carried the list in its catch-all `other` bag
+ *            (ADR 0124's table). It moves into the active profile entry as
+ *            `shopping`, parsed. A sync copy or base at schema 1 never holds a
+ *            list (the merge never carried `other`), and is left with NO
+ *            `shopping` field on any profile — which the merge reads as "no
+ *            opinion", never as "this person has no list" (ADR 0177 §6).
+ */
+const STEP_1_SHOPPING = Object.freeze({
+  reshapes: { profiles: 2, shopping: 2 },
+  snapshot(data) {
+    const other = isObj(data.other) ? data.other : null;
+    const raw = other?.[SHOPPING_V1_KEY];
+    if (typeof raw !== "string" || !Array.isArray(data.profiles) || !data.profiles.length) return data;
+    let lines;
+    try {
+      lines = JSON.parse(raw);
+    } catch {
+      return data; // unreadable: it stays in the bag, carried as it was
+    }
+    if (!Array.isArray(lines)) return data;
+    const found = data.profiles.findIndex((p) => isObj(p) && p.active === true);
+    const at = found >= 0 ? found : 0;
+    if (!isObj(data.profiles[at]) || Array.isArray(data.profiles[at].shopping)) return data;
+    const { [SHOPPING_V1_KEY]: _moved, ...rest } = other;
+    const next = { ...data, profiles: data.profiles.map((p, i) => (i === at ? { ...p, shopping: lines } : p)) };
+    if (Object.keys(rest).length) next.other = rest;
+    else delete next.other;
+    return next;
+  },
+  storage(keys) {
+    const raw = keys[SHOPPING_V1_KEY];
+    if (typeof raw !== "string") return keys;
+    let reg = null;
+    try {
+      reg = JSON.parse(keys[PROFILES_KEY] ?? "null");
+    } catch {
+      /* an unreadable registry is a default one, as profiles.js reads it */
+    }
+    const target = scopeKey(sanitiseRegistry(reg).activeId, SHOPPING_V1_KEY);
+    if (target in keys) return keys;
+    const { [SHOPPING_V1_KEY]: _moved, ...rest } = keys;
+    return { ...rest, [target]: raw };
+  },
+});
+
 /**
  * The upgrade chain: one step per schema version, keyed by the version it
- * upgrades FROM. EMPTY until a schema 2 exists, so today the chain is the
- * identity. A step has three parts, and tests/user-schema.test.js refuses a
+ * upgrades FROM. Empty until 2026-12-20; the first step is schema 1 → 2 above. A step has three parts, and tests/user-schema.test.js refuses a
  * step missing any of them:
  *
  *   {
@@ -135,7 +219,7 @@ export const UPGRADE_SNAPSHOT_KEY = "faves.upgrade.snapshot.v1";
  * Neither half may throw on data it did not expect; if one does, the whole
  * upgrade is abandoned and nothing is written (`upgradeStorage`).
  */
-export const UPGRADE_STEPS = Object.freeze({});
+export const UPGRADE_STEPS = Object.freeze({ 1: STEP_1_SHOPPING });
 
 /**
  * Bring a snapshot (a backup, the sync copy or the sync base) up to this

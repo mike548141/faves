@@ -59,7 +59,7 @@ import { PROFILES_KEY, scopeKey } from "../site/js/profiles.js";
 import { createFavourites, groupForShare } from "../site/js/favourites.js";
 import { encodeShortlist, decodeShare } from "../site/js/share-codec.js";
 import { SYNC_BASE_KEY, ADD_EXTRAS, KEEP_SYNCED } from "../site/js/sync.js";
-import { upgradeStorage, UPGRADE_STEPS, USER_SCHEMA } from "../site/js/user-schema.js";
+import { upgradeStorage, UPGRADE_STEPS, USER_SCHEMA, SCHEMA_KEY } from "../site/js/user-schema.js";
 import { moveBackup } from "../tools/move_recipes.mjs";
 
 /** Hearts removed some days before the move: the "3 others" that came back. */
@@ -283,16 +283,22 @@ test("510/320: Replace keeps every profile id, so the base still covers each per
   }
 });
 
-test("510/320: the startup upgrade chain is the identity and leaves the base alone, so a page load cannot unseat it", async () => {
-  // No step has ever shipped: USER_SCHEMA has been 1 at every commit
-  // (`git log -G'USER_SCHEMA = [0-9]'`), so the "old tab stops writing" pause
-  // (510/110) has never fired on a real device either. If this changes, the
-  // chain gains a way in and 320's question has to be asked of it again.
-  assert.equal(USER_SCHEMA, 1);
-  assert.deepEqual(Object.keys(UPGRADE_STEPS), []);
+test("510/320: the startup upgrade chain leaves the base alone, so a page load cannot unseat it", async () => {
+  // Until 2026-12-20 no step had shipped and this asserted the chain was the
+  // identity, saying: "If this changes, the chain gains a way in and 320's
+  // question has to be asked of it again." It changed (roadmap 250/120, ADR
+  // 0178: schema 1 → 2 moves the shopping list into the active profile), so it
+  // is asked here: a device at schema 1 runs the real step, and the base — the
+  // record 320's union rests on — must come out byte for byte as it went in,
+  // and the pair must still settle on the moved hearts afterwards.
+  assert.equal(USER_SCHEMA, 2);
+  assert.deepEqual(Object.keys(UPGRADE_STEPS), ["1"]);
   const { kv, a, b } = await importedAndAgreed();
   const before = a.storage.getItem(SYNC_BASE_KEY);
-  for (const d of [a, b]) assert.equal(upgradeStorage(d.storage).status, "current");
+  for (const d of [a, b]) {
+    d.storage.setItem(SCHEMA_KEY, "1");
+    assert.equal(upgradeStorage(d.storage).status, "upgraded");
+  }
   assert.equal(a.storage.getItem(SYNC_BASE_KEY), before, "the startup upgrade rewrote the base");
   await settle(kv, a, b);
   for (const d of [a, b]) assert.equal(moveShape(favsOf(d.storage)).movedOnly, MOVED.length);

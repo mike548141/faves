@@ -52,24 +52,29 @@
 // (Within ONE recipe, two byte-identical lines already collapse to one, because
 // that is what `lineKey` does and what a reader would say.)
 //
-// ── WHERE IT LIVES: DEVICE-LEVEL, LIKE THE TALLY ──
+// ── WHERE IT LIVES: EACH PERSON'S, AND IT FOLLOWS THEM (250/120) ──
 //
-// Not per-profile. ADR 0012 put the order tally at device level because it is
-// "one order for the table"; a household shops once, and a shopping list split
-// three ways by whoever last tapped a name in Settings is a list that is
-// missing things. Same shelf, same reasoning. See ADR 0124 for the tables this
-// walked as a consequence.
+// Until 2026-12-20 this was device-level, like the tally: ADR 0124 §2 argued a
+// household shops once. The owner then ruled the list should follow you across
+// devices ("Yes, sync it", 2026-12-05), and sync's unit is a PERSON, so the list
+// moved into each person's profile (ADR 0178 supersedes 0124 §2). It reads
+// through `profileScopedStorage()` like favourites and saved orders, rides in
+// each profile of the sync copy and the backup as a named `shopping` field
+// (shopping-record.js holds its key and sanitiser), and the schema-2 upgrade
+// step (user-schema.js) moved each device's old list to whoever was active.
 
-import { safeStorage } from "./store.js";
+import { profiles, profileScopedStorage } from "./profiles.js";
 import { createOrder } from "./cart.js";
+import { SHOPPING_KEY } from "./shopping-record.js";
 import { dishId } from "./dish-id.js";
 import { ingredientBlocks } from "./ingredients.js";
 import { recipeId } from "./checklist.js";
 import { DEFAULT_SCALE, scaleFor, scaleLineStatus } from "./quantity.js";
 import { convertQuantities } from "./cooking-units.js";
 
-/** Device-level, like `faves.order.v1`. Never profile-scoped — see the header. */
-export const SHOPPING_KEY = "faves.shopping.v1";
+// The base key, scoped per person by `profileScopedStorage()` — see the header.
+// Re-exported from its pure module so there is one literal.
+export { SHOPPING_KEY };
 
 /**
  * What a recipe puts on the list, at a given scale.
@@ -162,5 +167,12 @@ export function removeRecipe(store, rid) {
 /** The recipe id a group is keyed on — re-exported so callers need one import. */
 export { recipeId };
 
-// The shared singleton every screen uses, on the device shelf beside the tally.
-export const shopping = createOrder(safeStorage(), SHOPPING_KEY);
+// The shared singleton every screen uses, per person over the same scoped
+// wrapper favourites use, so a profile switch plus reload() re-points it.
+export const shopping = createOrder(profileScopedStorage(), SHOPPING_KEY);
+
+// Follows the registry itself, as saved orders and cook ticks do: nothing
+// safety-critical repaints from a shopping line, so the load-bearing reload
+// ORDER `reloadProfileStores` exists for does not apply, and this is right on
+// every screen rather than only on the ones that remembered to pass it along.
+profiles.subscribe(() => shopping.reload());

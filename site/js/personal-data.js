@@ -67,6 +67,7 @@ import { RECIPES_KEY, sanitiseRecipes, sortedRecipes } from "./recipe-record.js"
 import { followMovesInProfile } from "./recipe-move.js";
 import { SAVED_ORDERS_KEY, sanitiseSavedOrders } from "./saved-orders.js";
 import { ACTIVITY_KEY, sanitiseActivity, mergeActivity } from "./activity.js";
+import { SHOPPING_KEY, sanitiseShopping, shoppingLineKey } from "./shopping-record.js";
 
 // Every settings field EXCEPT diet, which is handled just below by its own
 // safety-critical choice logic (keep/incoming/combine) rather than a plain
@@ -292,6 +293,11 @@ function excludedEntry(key) {
  *  cleaning the named `recipes` field gets, so parse refuses it (510/050). */
 const isRecipesKey = (k) => k === RECIPES_KEY || (k.startsWith("faves.p.") && k.endsWith(RECIPES_KEY.slice("faves".length)));
 
+/** A person's shopping-list key (250/120). The list is a named, cleaned field
+ *  now; a raw scoped copy in a file's `other` bag would bypass that and
+ *  overwrite it, so parse refuses it, as it refuses a cookbook's. */
+const isScopedShoppingKey = (k) => k.startsWith("faves.p.") && k.endsWith(SHOPPING_KEY.slice("faves".length));
+
 const isSavedOrdersKey = (k) =>
   k === SAVED_ORDERS_KEY || (k.startsWith("faves.p.") && k.endsWith(SAVED_ORDERS_KEY.slice("faves".length)));
 
@@ -377,6 +383,13 @@ export function collectPersonalData(storage, { exportedAt, localOnly = false } =
     const savedKey = scopeKey(p.id, SAVED_ORDERS_KEY);
     known.add(savedKey);
     entry.savedOrders = sanitiseSavedOrders(parse(storage.getItem(savedKey)));
+    // The shopping list (17e), per person and synced since 250/120 (ADR 0178):
+    // a named field like saved orders, cleaned by its own sanitiser, always
+    // collected. Until then it was a device-level store the `other` sweep below
+    // carried for the backup only, and sync never saw.
+    const shoppingKey = scopeKey(p.id, SHOPPING_KEY);
+    known.add(shoppingKey);
+    entry.shopping = sanitiseShopping(parse(storage.getItem(shoppingKey)));
     // The activity log (Theme 32a) is device-local in exactly the same way: a
     // named per-person field for the file the person asks for, never for sync.
     const activityKey = scopeKey(p.id, ACTIVITY_KEY);
@@ -646,6 +659,7 @@ function normaliseProfile(p) {
     recipes: sanitiseRecipes(p.recipes),
     savedOrders: sanitiseSavedOrders(p.savedOrders),
     activity: sanitiseActivity(p.activity),
+    shopping: sanitiseShopping(p.shopping),
     // Settings stay raw here; settings.js's own sanitiser is the single gate
     // they pass through on the way to storage, and `diet` has to survive
     // untouched until the comparison below can see whether it differs.
@@ -712,7 +726,7 @@ export function parsePersonalData(input) {
       // scoped tick keys will still be found.
       // The cookbook is a named field above, cleaned; a raw copy of its key in
       // the bag would bypass that and overwrite it.
-      if (!k.startsWith("faves.") || isExcludedKey(k) || isRecipesKey(k)) continue;
+      if (!k.startsWith("faves.") || isExcludedKey(k) || isRecipesKey(k) || isScopedShoppingKey(k)) continue;
       if (typeof v !== "string") continue;
       // A saved-orders key in the bag is what a build older than this one writes
       // into a backup (its catch-all sweep names a store it has never heard of).
@@ -811,6 +825,7 @@ export function planImport(storage, data, { mode = "merge", decisions = {} } = {
       recipes: Object.keys(p.recipes).length,
       savedOrders: p.savedOrders.length,
       activity: p.activity.length,
+      shopping: p.shopping.length,
       hasSettings: !!p.settings,
       match: mode === "replace" ? null : idMatch ? "id" : nameMatch ? "name" : null,
       collides: ambiguous,
@@ -855,6 +870,7 @@ export function planImport(storage, data, { mode = "merge", decisions = {} } = {
       recipes: clean.profiles.reduce((n, p) => n + Object.keys(p.recipes).length, 0),
       savedOrders: clean.profiles.reduce((n, p) => n + p.savedOrders.length, 0),
       activity: clean.profiles.reduce((n, p) => n + p.activity.length, 0),
+      shopping: clean.profiles.reduce((n, p) => n + p.shopping.length, 0),
       otherStores: Object.keys(clean.other).length,
     },
     entries,
@@ -917,6 +933,7 @@ function writeProfileStores(storage, id, p) {
   if (Object.keys(p.recipes).length) writeKey(storage, scopeKey(id, RECIPES_KEY), JSON.stringify(sortedRecipes(p.recipes)));
   if (p.savedOrders.length) writeKey(storage, scopeKey(id, SAVED_ORDERS_KEY), JSON.stringify(p.savedOrders));
   if (p.activity.length) writeKey(storage, scopeKey(id, ACTIVITY_KEY), JSON.stringify(p.activity));
+  if (p.shopping.length) writeKey(storage, scopeKey(id, SHOPPING_KEY), JSON.stringify(p.shopping));
   // Through the store, so the payload's settings pass settings.js's clamps.
   if (p.settings) createSettings(view).set(p.settings);
 }
@@ -965,6 +982,7 @@ export function applyPersonalData(storage, data, { mode = "merge", decisions = {
     recipesAdded: 0,
     savedOrdersAdded: 0,
     activityAdded: 0,
+    shoppingAdded: 0,
     otherRestored: 0,
   };
 
@@ -986,8 +1004,9 @@ export function applyPersonalData(storage, data, { mode = "merge", decisions = {
           PROFILES_KEY,
           ORDER_KEY,
           RECIPES_KEY,
+          SHOPPING_KEY, // the device-level key a schema-1 build wrote
           ...readRegistry(storage).profiles.flatMap((p) =>
-            [...SCOPED_BASE_KEYS, CHECKLIST_KEY, SAVED_ORDERS_KEY, ACTIVITY_KEY].map((b) => scopeKey(p.id, b))
+            [...SCOPED_BASE_KEYS, CHECKLIST_KEY, SAVED_ORDERS_KEY, ACTIVITY_KEY, SHOPPING_KEY].map((b) => scopeKey(p.id, b))
           ),
         ];
     for (const k of doomed) removeKey(storage, k);
@@ -1010,6 +1029,7 @@ export function applyPersonalData(storage, data, { mode = "merge", decisions = {
       report.recipesAdded += Object.keys(p.recipes).length;
       report.savedOrdersAdded += p.savedOrders.length;
       report.activityAdded += p.activity.length;
+      report.shoppingAdded += p.shopping.length;
       if (p.settings) report.settingsUpdated += 1;
       return;
     }
@@ -1080,6 +1100,16 @@ export function applyPersonalData(storage, data, { mode = "merge", decisions = {
     if (savedAdded) writeKey(storage, scopeKey(id, SAVED_ORDERS_KEY), JSON.stringify(sanitiseSavedOrders(mineSaved)));
     report.savedOrdersAdded += savedAdded;
     touched += savedAdded;
+
+    // The shopping list (250/120): add the lines this person lacks, after their
+    // own, and keep theirs where both hold one — yours win, as with notes, since
+    // a line you have ticked or re-scaled is the one you are shopping from.
+    const mineShopping = sanitiseShopping(parse(view.getItem(SHOPPING_KEY)));
+    const haveLines = new Set(mineShopping.map(shoppingLineKey));
+    const newLines = p.shopping.filter((l) => !haveLines.has(shoppingLineKey(l)));
+    if (newLines.length) writeKey(storage, scopeKey(id, SHOPPING_KEY), JSON.stringify(sanitiseShopping([...mineShopping, ...newLines])));
+    report.shoppingAdded += newLines.length;
+    touched += newLines.length;
 
     // The activity log (Theme 32a): the union, in time order, newest 500 kept.
     // Nothing "wins" — an entry is a fact that happened, not a judgement — and
@@ -1174,8 +1204,6 @@ export function applyPersonalData(storage, data, { mode = "merge", decisions = {
  */
 export const ERASE_KEEPS = Object.freeze(["faves.sync.v1", SCHEMA_KEY, PERSIST_ASKED_KEY, CONSENT_KEY]);
 
-/** A literal, as EXCLUDED does, for the one key whose module imports this one. */
-const SHOPPING_STORE_KEY = "faves.shopping.v1"; // shopping.js SHOPPING_KEY; tests/erase.test.js pins it
 
 /**
  * Delete every personal store on this device, every person's, and the profiles
@@ -1207,10 +1235,10 @@ export function eraseEverything(storage) {
         ...Object.keys(EXCLUDED).filter((k) => !keeps.has(k)),
         PROFILES_KEY,
         ORDER_KEY,
-        SHOPPING_STORE_KEY,
+        SHOPPING_KEY, // the device-level key a schema-1 build wrote (250/120)
         RECIPES_KEY,
         ...readRegistry(storage).profiles.flatMap((p) =>
-          [...SCOPED_BASE_KEYS, CHECKLIST_KEY, SAVED_ORDERS_KEY, ACTIVITY_KEY].map((b) => scopeKey(p.id, b))
+          [...SCOPED_BASE_KEYS, CHECKLIST_KEY, SAVED_ORDERS_KEY, ACTIVITY_KEY, SHOPPING_KEY].map((b) => scopeKey(p.id, b))
         ),
       ];
   for (const k of doomed) removeKey(storage, k);

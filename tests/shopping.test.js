@@ -235,23 +235,25 @@ test("parseRecipeId inverts recipeId, and refuses anything that is not a pair", 
 // twice (sync code leaked into the backup; the geo-consent flag did too, both
 // through this same sweep). So it is asserted here rather than reasoned about.
 
-test("the backup carries the shopping list, and an import puts it back", async () => {
+test("the backup carries each person's shopping list as a named field, and an import puts it back", async () => {
+  // Rewritten 2026-12-20 (roadmap 250/120, ADR 0178): until then the list was
+  // device-level and rode the catch-all `other` sweep. It is per person now,
+  // so it travels as `profiles[].shopping`, cleaned, and never in the bag.
   const { collectPersonalData, applyPersonalData } = await import("../site/js/personal-data.js");
+  const { scopeKey } = await import("../site/js/profiles.js");
+  const KEY = scopeKey("default", SHOPPING_KEY);
   const storage = fakeStorage();
   // localStorage's enumeration API, which `listStoredKeys` needs and the plain
   // fake above does not have.
   Object.defineProperty(storage, "length", { get: () => storage._map.size });
   storage.key = (i) => [...storage._map.keys()][i] ?? null;
 
-  const shop = createOrder(storage, SHOPPING_KEY);
+  const shop = createOrder(storage, KEY);
   putRecipe(shop, { rid: RID, name: RECIPE.name, lines: recipeLines(RECIPE, "one") });
 
   const data = collectPersonalData(storage, { exportedAt: "2026-09-24T00:00:00Z" });
-  // It rides the catch-all sweep rather than a named field — that sweep exists
-  // so "everything you put in" stays true without personal-data.js being
-  // edited for every new store, and this is a store it was written for.
-  assert.ok(data.other && data.other[SHOPPING_KEY], "the shopping list reached the backup");
-  assert.equal(JSON.parse(data.other[SHOPPING_KEY]).length, recipeLines(RECIPE, "one").length);
+  assert.equal(data.profiles[0].shopping.length, recipeLines(RECIPE, "one").length, "the list did not reach the backup");
+  assert.equal(Object.keys(data.other ?? {}).some((k) => k.includes("shopping")), false, "it also went into the bag");
   assert.equal(SHOPPING_KEY in (data.excluded || {}), false, "it is not on the refusal list");
 
   // A replace import wipes everything under `faves.` and then restores the
@@ -262,42 +264,42 @@ test("the backup carries the shopping list, and an import puts it back", async (
   fresh.key = (i) => [...fresh._map.keys()][i] ?? null;
   const out = applyPersonalData(fresh, data, { mode: "replace" });
   assert.equal(out.ok, true, out.error);
-  assert.equal(
-    createOrder(fresh, SHOPPING_KEY).items().length,
-    recipeLines(RECIPE, "one").length
-  );
+  assert.equal(createOrder(fresh, KEY).items().length, recipeLines(RECIPE, "one").length);
 });
 
-test("sync leaves the shopping list alone, exactly as it leaves the order tally", async () => {
+test("a pull writes the person's merged list, and leaves it alone when the copy carries none", async () => {
+  // This said "sync leaves the shopping list alone" until 250/120 (ADR 0178).
+  // The half that survives is the second: a copy written by a build that
+  // cannot name the list must not empty it (ADR 0177 §6's rule).
   const { writeSnapshot } = await import("../site/js/sync.js");
-  const { SCOPED_BASE_KEYS } = await import("../site/js/profiles.js");
-  // The shopping list is DEVICE-level (ADR 0012's reasoning for the tally), so
-  // it is not among the per-profile stores sync carries — and sync's own
-  // docstring says an unknown store is left exactly as it is.
-  assert.equal(SCOPED_BASE_KEYS.includes(SHOPPING_KEY), false);
-
+  const { scopeKey } = await import("../site/js/profiles.js");
+  const KEY = scopeKey("default", SHOPPING_KEY);
   const storage = fakeStorage();
-  const shop = createOrder(storage, SHOPPING_KEY);
+  const shop = createOrder(storage, KEY);
   putRecipe(shop, { rid: RID, name: RECIPE.name, lines: recipeLines(RECIPE, "one") });
-  const before = storage.getItem(SHOPPING_KEY);
+  const before = storage.getItem(KEY);
 
-  writeSnapshot(storage, {
-    profiles: [{ id: "default", name: "Me", favourites: [], ratings: {}, settings: {} }],
-  });
-  assert.equal(storage.getItem(SHOPPING_KEY), before, "a pull must not touch it");
+  writeSnapshot(storage, { profiles: [{ id: "default", name: "Me", favourites: [], ratings: {}, settings: {} }] });
+  assert.equal(storage.getItem(KEY), before, "a copy with no list touched it");
+  const one = shop.items().slice(0, 1);
+  writeSnapshot(storage, { profiles: [{ id: "default", name: "Me", favourites: [], ratings: {}, settings: {}, shopping: one }] });
+  assert.equal(JSON.parse(storage.getItem(KEY)).length, 1, "the merged list did not replace the stored one");
 });
 
-test("deleting a profile does not take the household's shopping list with it", async () => {
-  const { createProfiles } = await import("../site/js/profiles.js");
+test("deleting a profile takes that person's shopping list with them, and no one else's", async () => {
+  // The reverse of what this asserted until 250/120: the household's list was
+  // device-level then, and ADR 0124 held that one person leaving must not empty
+  // it. The list is each person's now (ADR 0178), so it goes with them.
+  const { createProfiles, scopeKey } = await import("../site/js/profiles.js");
   const storage = fakeStorage();
   const reg = createProfiles(storage);
+  const mine = createOrder(storage, scopeKey("default", SHOPPING_KEY));
+  putRecipe(mine, { rid: RID, name: RECIPE.name, lines: recipeLines(RECIPE, "one") });
   const id = reg.create("Alex");
-  const shop = createOrder(storage, SHOPPING_KEY);
-  putRecipe(shop, { rid: RID, name: RECIPE.name, lines: recipeLines(RECIPE, "one") });
+  const theirs = createOrder(storage, scopeKey(id, SHOPPING_KEY));
+  putRecipe(theirs, { rid: RID, name: RECIPE.name, lines: recipeLines(RECIPE, "one") });
 
   assert.equal(reg.remove(id), true);
-  // The purge walks the leaving profile's NAMESPACED keys. A device-level store
-  // has none, which is the whole reason "where it lives" was a decision: one
-  // person leaving must not empty the list the household shops from.
-  assert.equal(createOrder(storage, SHOPPING_KEY).items().length > 0, true);
+  assert.equal(storage.getItem(scopeKey(id, SHOPPING_KEY)), null, "Alex's list outlived Alex");
+  assert.equal(createOrder(storage, scopeKey("default", SHOPPING_KEY)).items().length > 0, true);
 });

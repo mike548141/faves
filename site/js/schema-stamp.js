@@ -10,7 +10,9 @@
 /** The shape of the whole personal layer (roadmap 510/040). Bump it only
  *  together with a step in user-schema.js `UPGRADE_STEPS` from the old number,
  *  and a fixture pair for the new one under tests/fixtures/. */
-export const USER_SCHEMA = 1;
+// 2 (roadmap 250/120, ADR 0178): the shopping list moved from the device shelf
+// into each person's profile, so it can sync. The first real step of the chain.
+export const USER_SCHEMA = 2;
 
 /** Where this device's local storage records the `USER_SCHEMA` its data is in. */
 export const SCHEMA_KEY = "faves.schema.v1";

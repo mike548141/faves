@@ -104,6 +104,7 @@ export function importReview({ data, sourceLine, onApplied }) {
     if (plan.totals.recipes) bits.push(plural(plan.totals.recipes, "recipe"));
     if (plan.totals.savedOrders) bits.push(plural(plan.totals.savedOrders, "saved order"));
     if (plan.totals.activity) bits.push(plural(plan.totals.activity, "activity entry", "activity entries"));
+    if (plan.totals.shopping) bits.push(plural(plan.totals.shopping, "shopping-list item"));
     const when = exportedOn(plan.exportedAt);
     summary.replaceChildren(
       el("p", { className: "settings-note", textContent: sourceLine + (when ? ` Saved ${when}.` : "") }),
@@ -242,6 +243,7 @@ export function importReview({ data, sourceLine, onApplied }) {
     if (result.recipesAdded) bits.push(`${plural(result.recipesAdded, "new recipe")}`);
     if (result.savedOrdersAdded) bits.push(`${plural(result.savedOrdersAdded, "saved order")}`);
     if (result.activityAdded) bits.push(`${plural(result.activityAdded, "activity entry", "activity entries")}`);
+    if (result.shoppingAdded) bits.push(`${plural(result.shoppingAdded, "shopping-list item")}`);
     if (result.dietChanged.length) bits.push(`food preferences changed for ${result.dietChanged.join(", ")}`);
     if (result.orderRestored) bits.push("order tally restored");
     status.textContent = bits.length ? `Done — ${bits.join(", ")}.` : "Done — nothing here was new.";

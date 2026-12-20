@@ -41,10 +41,12 @@ import {
   PURGED_BASE_KEYS,
   SAVED_ORDERS_BASE_KEY,
   SCOPED_BASE_KEYS,
+  SHOPPING_BASE_KEY,
   sanitiseRegistry,
   scopeKey,
 } from "./profiles.js";
 import { sanitiseSavedOrders } from "./saved-orders.js";
+import { sanitiseShopping } from "./shopping-record.js";
 import {
   mergePersonal,
   needsDecision,
@@ -184,7 +186,8 @@ export function upgradeSnapshot(snap) {
  * Saved orders (Theme 26b, ADR 0177) are written like the four above — replaced
  * with the merged list, sanitised on the way in — but ONLY when the snapshot
  * carries a list at all: a copy with none was written by a build that cannot
- * name the store, and "no list" is not "no orders".
+ * name the store, and "no list" is not "no orders". The shopping list (roadmap
+ * 250/120, ADR 0178) is written by exactly the same rule.
  *
  * Deliberately does not touch the order tally (not synced) or any `faves.` key
  * the merge does not know about: an unknown store is left exactly as it is,
@@ -225,6 +228,11 @@ export function writeSnapshot(storage, snapshot) {
       const orders = sanitiseSavedOrders(p.savedOrders);
       const key = scopeKey(id, SAVED_ORDERS_BASE_KEY);
       if (orders.length || storage.getItem(key) != null) put(SAVED_ORDERS_BASE_KEY, orders);
+    }
+    if (Array.isArray(p.shopping)) {
+      const lines = sanitiseShopping(p.shopping);
+      const key = scopeKey(id, SHOPPING_BASE_KEY);
+      if (lines.length || storage.getItem(key) != null) put(SHOPPING_BASE_KEY, lines);
     }
   }
 
@@ -310,7 +318,7 @@ export function recordingStorage(storage) {
   const unchanged = (profiles) => {
     const keys = [PROFILES_KEY];
     for (const p of Array.isArray(profiles) ? profiles : []) {
-      for (const base of [...SCOPED_BASE_KEYS, SAVED_ORDERS_BASE_KEY]) keys.push(scopeKey(String(p?.id ?? ""), base));
+      for (const base of [...SCOPED_BASE_KEYS, SAVED_ORDERS_BASE_KEY, SHOPPING_BASE_KEY]) keys.push(scopeKey(String(p?.id ?? ""), base));
     }
     return keys.every((k) => seen.has(k) && storage.getItem(k) === seen.get(k));
   };
@@ -357,6 +365,9 @@ export function sameSnapshot(a, b) {
           // absence the other stores have; an array is compared as it stands
           // (the merge already puts it in a fixed order).
           savedOrders: Array.isArray(p?.savedOrders) ? p.savedOrders : [],
+          // The shopping list (250/120), by the same rule. Order is compared
+          // too: it is the recipe's order, and the merge fixes it.
+          shopping: Array.isArray(p?.shopping) ? p.shopping : [],
         }))
       )
     );
@@ -834,8 +845,8 @@ export function createSync({
       //     cannot travel as a three-way merge — what another device added
       //     since the last agreement reads as an addition, and some stores
       //     never enter the snapshot at all (saved orders did not until 26b,
-      //     ADR 0177; the shopping list and cook ticks, among others, still
-      //     do not) — so it travels as an epoch. If
+      //     ADR 0177, nor the shopping list until 250/120, ADR 0178; cook
+      //     ticks, among others, still do not) — so it travels as an epoch. If
       //     this device's deletion stands, what the server holds is void; if
       //     the server carries one this device has not honoured, what this
       //     device holds is void. Either way the merge below is run against

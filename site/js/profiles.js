@@ -22,7 +22,9 @@
 //   • Shared (device-level, NOT namespaced) — the order tally
 //     (`faves.order.v1`: one order for the table) and the ephemeral Near-me
 //     origin (`faves.origin.v1`, sessionStorage). Theme follows the OS and is
-//     never stored.
+//     never stored. The shopping list was here too until roadmap 250/120
+//     (ADR 0178, superseding ADR 0124 §2): the owner ruled it should follow you
+//     across devices, sync's unit is a person, so it is now per-profile.
 //
 // STORAGE SHAPE. The registry lives at `faves.profiles.v1` (device-level):
 //   { v: 1, activeId, profiles: [{ id, name }] }
@@ -35,8 +37,13 @@
 
 import { safeStorage } from "./store.js";
 import { RECIPES_KEY } from "./recipe-record.js";
+import { DEFAULT_ID, PROFILES_KEY, defaultRegistry, sanitiseName, sanitiseRegistry, scopeKey } from "./profile-registry.js";
+import { SHOPPING_KEY } from "./shopping-record.js";
 
-export const PROFILES_KEY = "faves.profiles.v1";
+// The registry's pure half lives in profile-registry.js (roadmap 250/120): the
+// upgrade chain needs "who is active" and may not import this module, which
+// reads storage as it loads. Re-exported so every caller keeps importing here.
+export { PROFILES_KEY, sanitiseName, sanitiseRegistry, scopeKey };
 
 // The per-profile stores that TRAVEL by the generic route: `migrate` copies
 // these forward, the backup export writes one field per key per person
@@ -85,58 +92,30 @@ export const SAVED_ORDERS_BASE_KEY = "faves.savedorders.v1";
 // through its own named field (personal-data.js).
 export const ACTIVITY_BASE_KEY = "faves.activity.v1";
 
+// The shopping list's key (shopping.js, 17e), per-profile since roadmap 250/120
+// (ADR 0178): it moved out of the device shelf so it can follow its person to
+// their other devices. Like saved orders it sits BESIDE SCOPED_BASE_KEYS and
+// travels by a named per-person field (`shopping`, cleaned by
+// shopping-record.js's sanitiser) — the generic walk would carry the raw string.
+// The literal lives in shopping-record.js, which imports nothing, so the
+// upgrade step that moved the list can name it too.
+export const SHOPPING_BASE_KEY = SHOPPING_KEY;
+
 // What DELETING a profile has to remove: everything stored under that profile's
 // namespace, travelling or not. A store excluded from the export is still that
 // person's data sitting on the device after they are gone — and "make this
 // device look like the file" already treats it that way on a replace-import
 // (personal-data.js). Nothing but `remove` may use this list: it is deliberately
 // wider than what migrate copies and what the export carries.
-export const PURGED_BASE_KEYS = [...SCOPED_BASE_KEYS, CHECKLIST_BASE_KEY, SAVED_ORDERS_BASE_KEY, ACTIVITY_BASE_KEY];
-
-// The first profile's id is deterministic ("default") so two tabs migrating at
-// once converge on the same key instead of minting two rival profiles.
-const DEFAULT_ID = "default";
-const DEFAULT_NAME = "Me";
-const MAX_NAME = 24;
-
-/** Namespaced storage key for `baseKey` under profile `id`. The `faves.`
- *  prefix is stripped so the result reads `faves.p.<id>.favourites.v1`, not a
- *  doubled `faves.p.<id>.faves.favourites.v1`. */
-export function scopeKey(id, baseKey) {
-  const base = baseKey.startsWith("faves.") ? baseKey.slice("faves.".length) : baseKey;
-  return `faves.p.${id}.${base}`;
-}
-
-/** First name → trimmed, whitespace-collapsed, length-capped. Empty ⇒ "" (the
- *  caller rejects it). Never anything but a display name — no personal data. */
-export function sanitiseName(raw) {
-  return String(raw ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_NAME);
-}
-
-function defaultRegistry() {
-  return { v: 1, activeId: DEFAULT_ID, profiles: [{ id: DEFAULT_ID, name: DEFAULT_NAME }] };
-}
-
-/** Coerce any stored/incoming blob into a valid registry: ≥1 well-formed
- *  profile, unique ids, and an activeId that actually points at one. A
- *  hand-edited or corrupt value can never leave the app profile-less. */
-export function sanitiseRegistry(obj) {
-  const profiles = [];
-  const seen = new Set();
-  if (obj && Array.isArray(obj.profiles)) {
-    for (const p of obj.profiles) {
-      const id = typeof p?.id === "string" ? p.id : "";
-      const name = sanitiseName(p?.name);
-      if (id && name && !seen.has(id)) {
-        seen.add(id);
-        profiles.push({ id, name });
-      }
-    }
-  }
-  if (!profiles.length) return defaultRegistry();
-  const activeId = profiles.some((p) => p.id === obj?.activeId) ? obj.activeId : profiles[0].id;
-  return { v: 1, activeId, profiles };
-}
+export const PURGED_BASE_KEYS = [
+  ...SCOPED_BASE_KEYS,
+  CHECKLIST_BASE_KEY,
+  SAVED_ORDERS_BASE_KEY,
+  ACTIVITY_BASE_KEY,
+  // 250/120: a person's shopping list goes with them. Until then it was the
+  // household's, and ADR 0124 asserted that deleting one person must NOT empty it.
+  SHOPPING_BASE_KEY,
+];
 
 function newId() {
   return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);

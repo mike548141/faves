@@ -113,9 +113,11 @@ test("per-profile stores land on readable field names", () => {
     "recipes",
     "savedOrders",
     "settings",
+    "shopping",
   ]);
   assert.deepEqual(data.profiles[0].settings, { lang: "mi", farKm: 20 });
   assert.deepEqual(data.profiles[0].savedOrders, [], "no saved orders is an empty list, never null (26b)");
+  assert.deepEqual(data.profiles[0].shopping, [], "no shopping list is an empty list, never null (250/120)");
   assert.deepEqual(data.profiles[0].recipes, {}, "no recipes is an empty cookbook, never null");
 });
 
@@ -465,6 +467,7 @@ test("totals describe the payload, for the preview shown before anything happens
     recipes: 0,
     savedOrders: 0,
     activity: 0,
+    shopping: 0,
     otherStores: 0,
   });
   assert.equal(plan.exportedAt, AT);
