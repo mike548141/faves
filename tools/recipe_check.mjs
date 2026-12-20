@@ -104,7 +104,7 @@ import { slug } from "../site/js/slug.js";
 import { ingredientBlocks, ingredientCount, composeRecipe, noteText as ingredientNoteText } from "../site/js/ingredients.js";
 import {
   SCALES, ingredientName, scaleFor, scaleLineStatus,
-  scaleKeyFor, scaleForPeople, scaleLabel, peopleRange,
+  scaleKeyFor, scaleForPeople, scaleLabel, peopleRange, cleanerCounts,
 } from "../site/js/quantity.js";
 // …and the shopping list's own view of a recipe, for the same reason: an
 // expectation hand-typed here would only prove the tool and the page agreed on
@@ -140,7 +140,7 @@ const HEIGHT = 844;
 // summary line cannot be reached by a run that fell out of the middle: this
 // repo has shipped a wall of PASS lines followed by a harness error and no
 // verdict more than once (sync_check.mjs, still). Add an assertion, bump this.
-const EXPECTED_ASSERTIONS = 89;
+const EXPECTED_ASSERTIONS = 90; // +1 2026-12-20: the cleaner-counts hint (250/060 part 2)
 
 const HELP = `Faves recipe-page check — verify the ingredient list's layout in a real browser.
 
@@ -1070,6 +1070,7 @@ async function run(opts) {
       picker: document.querySelectorAll(".people-picker").length,
       row: document.querySelectorAll(".scale-row").length,
       count: document.querySelector(".people-count")?.textContent ?? null,
+      hint: document.querySelector(".scale-hint")?.textContent ?? null,
     })`);
     // Only press − if it is there: a vanished picker must fail THIS assertion by
     // name, not abort the run with a missing-element error.
@@ -1079,6 +1080,25 @@ async function run(opts) {
       "at a people count where no line can scale the controls stay, so the reader can step back",
       gone.picker === 1 && gone.row === 1 && gone.count === String(stuck.p) && walked === String(stuck.p - 1),
       `“${stuck.item.name}” at ${stuck.p} people: ${gone.picker} picker(s) · ${gone.row} scale row(s) · count ${gone.count} → back to ${walked}`
+    );
+    // …and at that count the page names the nearest counts that leave fewer
+    // lines as written (250/060 part 2), worked out here from the same pure
+    // function, so this asserts the WIRING: the right recipe lines, the right
+    // count, the words on screen. Its sentence is built the way recipe.js builds it.
+    const better = cleanerCounts(
+      ingredientBlocks(stuck.item.ingredients).flatMap((b) => b.lines.map((l) => l.text)),
+      stuck.item.serves,
+      stuck.p
+    );
+    const near = better ? [better.below, better.above].filter((n) => n !== null) : [];
+    const wantHint = near.length
+      ? `At ${near.join(" or ")} people, ` +
+        (better.best === 0 ? "no line is left as written." : `only ${better.best === 1 ? "1 line is" : `${better.best} lines are`} left as written.`)
+      : null;
+    report.check(
+      "at a count that leaves lines as written, the page names the nearest cleaner counts",
+      wantHint !== null && gone.hint === wantHint,
+      `“${stuck.item.name}” at ${stuck.p} people: page says ${JSON.stringify(gone.hint)}, expected ${JSON.stringify(wantHint)}`
     );
 
     // "Makes" is a second, labelled fact beside "Serves", and a yield (prose) cannot

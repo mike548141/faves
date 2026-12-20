@@ -11,6 +11,7 @@ import assert from "node:assert/strict";
 import {
   rational, readQuantity, formatRational, scaleLine, scaleLineStatus,
   servesAt, scaleKeyFor, scaleLabel, scaleForPeople, peopleRange, SCALES, scaleFor, DEFAULT_SCALE,
+  cleanerCounts,
 } from "../site/js/quantity.js";
 
 const HALF = rational(1, 2);
@@ -275,3 +276,34 @@ test("the offered scales are the ones the UI and the tests share", () => {
   assert.deepEqual(scaleFor("nonsense"), ONE); // unknown falls back to 1×, never throws
   assert.deepEqual(scaleFor("half"), HALF);
 });
+
+// --- 250/060 part 2: where the cleaner counts are ----------------------------
+
+test("cleanerCounts names the nearest counts below and above that mark fewer lines", () => {
+  // At 14 from 12: 7/6 of a tablespoon has no kitchen spelling (marked), while
+  // 2 cups × 7/6 is 2⅓ cups (scales). At 15, 5/4: 1¼ tbsp and 2½ cups, both
+  // written; 1× marks nothing.
+  const lines = ["1 tablespoon sugar", "2 cups flour"];
+  assert.deepEqual(cleanerCounts(lines, 12, 14), { below: 12, above: 15, best: 0, now: 1 });
+  // At a clean count there is nothing to say.
+  assert.equal(cleanerCounts(lines, 12, 18), null);
+  assert.equal(cleanerCounts(lines, 12, 12), null);
+  // Out of range, or not a whole count: no answer rather than a wrong one.
+  assert.equal(cleanerCounts(lines, 12, 49), null);
+  assert.equal(cleanerCounts(lines, 12, 13.5), null);
+  assert.equal(cleanerCounts(lines, 0, 2), null);
+  // Lines with no amount are never marked, so they cannot make a count look worse.
+  assert.equal(cleanerCounts(["Garlic", "Herbs"], 4, 5), null);
+});
+
+test("cleanerCounts on the recipe the item measured: Liège waffles at 14 people", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { ingredientBlocks } = await import("../site/js/ingredients.js");
+  const data = JSON.parse(readFileSync(new URL("../site/data/restaurants/cook-at-home.json", import.meta.url), "utf8"));
+  const waffles = data.menu.flatMap((s) => s.items || []).find((d) => d.name === "Liège Waffles");
+  assert.ok(waffles, "the Liège waffles are no longer in the corpus — pick another measured recipe");
+  const lines = ingredientBlocks(waffles.ingredients).flatMap((b) => b.lines.map((l) => l.text));
+  // Measured 2026-12-20: 7 lines marked at 14; none at 12 or 16.
+  assert.deepEqual(cleanerCounts(lines, waffles.serves, 14), { below: 12, above: 16, best: 0, now: 7 });
+});
+

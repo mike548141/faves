@@ -442,6 +442,43 @@ export function scaleForPeople(serves, people) {
 }
 
 /**
+ * The people counts nearest to `people` — one below, one above — at which a
+ * recipe written for `serves` leaves the FEWEST of its ingredient `lines` shown
+ * "as written" (roadmap 250/060 part 2). Measured 2026-10-18 on the Liège
+ * waffles: 14 people from a recipe for 12 leaves 7 of its 10 lines as written,
+ * because 7/6 of a tablespoon has no kitchen spelling, while 12 and 16 leave
+ * none. The page already says how many lines are marked; this is what lets it
+ * also say where the cleaner counts are, so a reader who picked 14 is not left
+ * to hunt for them one press at a time. It never moves the count itself: the
+ * reader's choice stands, and the answer is advice.
+ *
+ * A line counts as marked when the scaler refuses it, except at the recipe's
+ * own count, where nothing is marked (the page marks a refusal only off 1×).
+ * Returns `{ below, above, best, now }` — `below`/`above` the nearest counts
+ * that reach `best` (either may be null), `now` how many are marked at
+ * `people` — or null when `people` already marks no more than the best count
+ * does, or the counts are not whole numbers in `peopleRange`.
+ */
+export function cleanerCounts(lines, serves, people) {
+  const range = peopleRange(serves);
+  if (!range || !Number.isInteger(people) || people < range.min || people > range.max) return null;
+  const texts = Array.isArray(lines) ? lines.filter((t) => typeof t === "string") : [];
+  const marked = new Map();
+  for (let n = range.min; n <= range.max; n += 1) {
+    const scale = rational(n, serves);
+    marked.set(n, n === serves ? 0 : texts.filter((t) => scaleLineStatus(t, scale).status === "blocked").length);
+  }
+  const best = Math.min(...marked.values());
+  const now = marked.get(people);
+  if (now <= best) return null;
+  let below = null;
+  for (let n = people - 1; n >= range.min && below === null; n -= 1) if (marked.get(n) === best) below = n;
+  let above = null;
+  for (let n = people + 1; n <= range.max && above === null; n += 1) if (marked.get(n) === best) above = n;
+  return { below, above, best, now };
+}
+
+/**
  * `serves` at a scale, as text and as an exact amount. A recipe for 9 at ½× is
  * 4½ people, which is not a number of people: the text is then "4–5" - the two
  * whole numbers either side - rather than a false 4 or a half person.

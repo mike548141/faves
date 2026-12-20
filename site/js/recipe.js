@@ -37,7 +37,7 @@ import { notes } from "./notes.js";
 import { noteControl } from "./notes-ui.js";
 import { ingredientBlocks, noteText } from "./ingredients.js";
 import {
-  SCALES, DEFAULT_SCALE, scaleFor, scaleKeyFor, scaleLabel, scaleLineStatus,
+  SCALES, DEFAULT_SCALE, scaleFor, scaleKeyFor, scaleLabel, scaleLineStatus, cleanerCounts,
   scaleForPeople, peopleRange, servesAt,
 } from "./quantity.js";
 import { el } from "./dom.js";
@@ -394,6 +394,26 @@ function render(collection, item) {
               ? "1 line below is marked — it cannot be scaled, so it is shown as written."
               : `${blocked} lines below are marked — they cannot be scaled, so they are shown as written.`,
         }));
+        // …and where the cleaner counts are (250/060 part 2): a reader who
+        // picked 14 people for a recipe written for 12 gets 7 lines as written,
+        // and 12 or 16 would leave none. Said, never done: the count stays
+        // theirs. Only for a whole count of people, which is what the stepper
+        // offers; a multiplier that lands between two (4–5) has no count to
+        // compare.
+        const better = nowServes?.whole
+          ? cleanerCounts(blocks.flatMap((b) => b.lines.map((l) => l.text)), baseServes, nowServes.value.n)
+          : null;
+        const near = better ? [better.below, better.above].filter((n) => n !== null) : [];
+        if (near.length) {
+          listBody.push(el("p", {
+            className: "scale-note scale-hint",
+            textContent:
+              `At ${near.join(" or ")} people, ` +
+              (better.best === 0
+                ? "no line is left as written."
+                : `only ${better.best === 1 ? "1 line is" : `${better.best} lines are`} left as written.`),
+          }));
+        }
       }
     }
     // A second reason a line can be "as written", for a reader on US measures:
