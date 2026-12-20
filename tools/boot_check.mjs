@@ -252,7 +252,7 @@ const SETTINGS_DATA_SECTIONS = ["Bring data back in", "Sync across your devices"
 // block added here without a decision fails this list.
 const ABOUT_GROUPS = ["Private by design", "Works offline"];
 
-async function bootScreen(cdp, sessionId, driver, report, base, screen, venueId) {
+async function bootScreen(cdp, sessionId, driver, report, base, screen, venueId, { first = false } = {}) {
   const errors = [];
   const onError = (p) => errors.push(p.exceptionDetails?.exception?.description || p.exceptionDetails?.text);
   const onConsole = (p) => {
@@ -299,12 +299,30 @@ async function bootScreen(cdp, sessionId, driver, report, base, screen, venueId)
   // Every page runs the user-data upgrade chain before any store reads storage
   // (roadmap 510/040). On this fresh profile that stamps the current schema;
   // a page whose entry module skipped the upgrade would leave it unset.
+  //
+  // Only the FIRST screen meets a truly fresh device. Every later one meets the
+  // data the screens before it wrote with the stamp removed (above), and data
+  // with no stamp is schema 1 by the chain's own rule. While USER_SCHEMA was 1
+  // that was a no-op; since schema 2 (roadmap 250/120) it is a real upgrade,
+  // which leaves its pre-upgrade snapshot behind for one more load by design.
+  // So a later screen passes with no snapshot OR one this page's first render
+  // marked done (`ok: true`, for this schema) — which proves more, not less:
+  // the page ran the step and finished rendering on the upgraded data.
   const stamped = await driver
     .evalPage(`({ schema: localStorage.getItem(${JSON.stringify(SCHEMA_KEY)}), snapshot: localStorage.getItem(${JSON.stringify(UPGRADE_SNAPSHOT_KEY)}) })`)
     .catch((e) => ({ error: String(e) }));
+  let held = null;
+  try {
+    held = JSON.parse(stamped.snapshot ?? "null");
+  } catch {
+    held = { unreadable: true };
+  }
+  const snapshotOk = held === null || (!first && held.ok === true && held.to === USER_SCHEMA);
   report.check(
-    `${screen.name}: this device's data is stamped with user schema ${USER_SCHEMA}, no snapshot left over`,
-    !stamped.error && stamped.schema === String(USER_SCHEMA) && stamped.snapshot === null,
+    first
+      ? `${screen.name}: this device's data is stamped with user schema ${USER_SCHEMA}, no snapshot left over`
+      : `${screen.name}: this device's data is stamped with user schema ${USER_SCHEMA}, any upgrade marked done`,
+    !stamped.error && stamped.schema === String(USER_SCHEMA) && snapshotOk,
     JSON.stringify(stamped)
   );
 
@@ -350,8 +368,8 @@ async function run(opts) {
     );
     const driver = createDriver(cdp, sessionId, (m) => report.step(m));
 
-    for (const screen of SCREENS) {
-      await bootScreen(cdp, sessionId, driver, report, base, screen, venueId);
+    for (const [i, screen] of SCREENS.entries()) {
+      await bootScreen(cdp, sessionId, driver, report, base, screen, venueId, { first: i === 0 });
     }
 
     // The harness's colour scheme is its own, never the laptop's (roadmap

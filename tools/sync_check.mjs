@@ -7,9 +7,11 @@
 //     node tools/sync_check.mjs             # headless, exit 0 = pass
 //     node tools/sync_check.mjs --help
 //
-// CURRENT STATUS — the run reaches the end. 52 assertions (measured 2026-12-06,
-// `OK — 52 passed, 0 failed`; it was 47 before the five of section 5c2, saved
-// orders crossing, editing and deleting — Theme 26b, ADR 0177). The history below
+// CURRENT STATUS — the run reaches the end. 57 assertions (measured 2026-12-20,
+// `OK — 57 passed, 0 failed`; it was 52 before the five of section 5c3, the
+// shopping list crossing, ticking and losing a line — roadmap 250/120, ADR 0178;
+// and 47 before the five of section 5c2, saved orders crossing, editing and
+// deleting — Theme 26b, ADR 0177). The history below
 // is the older counts and is kept as the record of why each was added; what is
 // asserted now is what the run prints. Earlier: 40 assertions, all passing, in a
 // real two-browser run (2026-10-02: +8 for the banner while sync waits for an
@@ -22,7 +24,7 @@
 // not exit 1 (see "the verdict" in tools/lib/browser.mjs), so an abort leaves
 // the assertions after it ABSENT, not failed, and the run still looks orderly.
 // Trust nothing until the run has printed its own final "OK/FAILED — N passed,
-// N failed" summary line, and check that N is 52 — a *shrunken* N is the shape
+// N failed" summary line, and check that N is 57 — a *shrunken* N is the shape
 // this file failed in for however long nobody ran it.
 //
 // HOW THIS FILE WENT DECORATIVE, because the next refactor will try it again.
@@ -1244,6 +1246,99 @@ async function run(opts) {
       JSON.stringify(await soHeld(A.d)) === "[]" && JSON.stringify(await soHeld(B.d)) === "[]",
       `A: ${JSON.stringify(await soHeld(A.d))}, B: ${JSON.stringify(await soHeld(B.d))}`
     );
+
+    // --- 5c3. THE SHOPPING LIST CROSSES, TICKS AND LOSES A LINE (250/120, ADR 0178) ---
+    //
+    // The owner's pick (2026-12-05): "Yes, sync it". Until then the list lived on
+    // the DEVICE, outside sync entirely; it is each person's now and rides in
+    // their profile. Built as 5c2 was: SEEDED (adding a recipe needs the recipe
+    // page; that path is recipe_check's and tests/shopping.test.js's), then the
+    // three things only two real browsers can show — it ARRIVES in the recipe's
+    // order and B's own ⋯ menu counts it, a TICK made on B is a tick on A (a line
+    // is edited in place, so the merge must not keep "mine"), and a line taken
+    // off on A with the REAL ✕ on the shopping sheet is gone from B and stays
+    // gone. The Worker must hold none of it in the clear.
+    const SH_KEY = "faves.p.default.shopping.v1";
+    const SH_RID = "cook-at-home sync-check-loaf";
+    const shLine = (dishId, name, collected = false) => ({
+      venueId: SH_RID,
+      venueName: "Sync Check Loaf",
+      currency: "NZD",
+      phone: null,
+      name,
+      price: null,
+      options: [],
+      qty: 1,
+      collected,
+      dishId,
+    });
+    // Deliberately NOT in key order: a merge that sorted new lines would print
+    // "butter, flour, yeast" for a recipe that says flour first.
+    const SH_LIST = [shLine("flour", "500g strong flour"), shLine("yeast", "7g yeast"), shLine("butter", "25g butter")];
+    const shSeed = (d, list) => d.evalPage(`localStorage.setItem(${JSON.stringify(SH_KEY)}, ${JSON.stringify(JSON.stringify(list))})`);
+    const shHeld = (d) =>
+      d.evalPage(`JSON.parse(localStorage.getItem(${JSON.stringify(SH_KEY)}) || "[]").map((l) => l.dishId + (l.collected ? "+" : ""))`);
+    await shSeed(A.d, SH_LIST);
+    await A.d.reload("after seeding A's shopping list");
+    await syncNowAndWait(A.d);
+    await syncNowAndWait(B.d);
+    report.check(
+      "a shopping list made on A reaches B's store, in the recipe's order",
+      JSON.stringify(await shHeld(B.d)) === JSON.stringify(["flour", "yeast", "butter"]),
+      `B's list: ${JSON.stringify(await shHeld(B.d))}`
+    );
+    await B.d.reload("to count the synced shopping list");
+    const shCount = await B.d.evalPage(`(() => {
+      const b = document.getElementById("shopping-btn");
+      return { label: b?.getAttribute("aria-label") ?? "", badge: b?.querySelector(".shop-count")?.textContent ?? "" };
+    })()`);
+    report.check(
+      "B's own ⋯ menu counts the synced list",
+      shCount.badge === "3" && /3 things/.test(shCount.label),
+      JSON.stringify(shCount)
+    );
+    report.check(
+      "the Worker holds ciphertext only: no copy on the server carries a shopping line",
+      [...fakeBlobs.values()].every((v) => !v.body.includes(Buffer.from("strong flour"))),
+      "searched every stored copy's bytes for a line's text"
+    );
+    await shSeed(B.d, [shLine("flour", "500g strong flour", true), SH_LIST[1], SH_LIST[2]]);
+    await B.d.reload("after ticking flour on B");
+    await syncNowAndWait(B.d);
+    await syncNowAndWait(A.d);
+    report.check(
+      "a tick made on B reaches A — one line, ticked, not a second beside it",
+      JSON.stringify(await shHeld(A.d)) === JSON.stringify(["flour+", "yeast", "butter"]),
+      `A's list: ${JSON.stringify(await shHeld(A.d))}`
+    );
+    await A.d.reload("to open the shopping list for a removal");
+    await A.d.click("#overflow-btn");
+    await untilPresent(() => A.d.evalPage(`!!document.getElementById("shopping-btn")?.offsetParent`), {
+      label: "A's ⋯ menu to show the shopping list entry",
+      timeout: 15_000,
+    });
+    await A.d.click("#shopping-btn");
+    await untilPresent(() => A.d.evalPage(`document.querySelectorAll(".shop-sheet[open] .shop-remove").length === 3`), {
+      label: "A's shopping sheet to list three lines",
+      timeout: 15_000,
+    });
+    // The second ✕ is yeast's: the sheet draws the lines in the list's order.
+    await A.d.evalPage(`document.querySelectorAll(".shop-sheet[open] .shop-remove")[1].setAttribute("data-sync-check", "yeast")`);
+    await A.d.click('.shop-sheet[open] .shop-remove[data-sync-check="yeast"]');
+    await A.d.evalPage(`document.querySelector(".shop-sheet[open]")?.close()`);
+    await syncNowAndWait(A.d);
+    await syncNowAndWait(B.d);
+    await syncNowAndWait(A.d);
+    report.check(
+      "a line taken off on A with the real ✕ is gone from B after its next sync, and stays gone",
+      JSON.stringify(await shHeld(A.d)) === JSON.stringify(["flour+", "butter"]) &&
+        JSON.stringify(await shHeld(B.d)) === JSON.stringify(["flour+", "butter"]),
+      `A: ${JSON.stringify(await shHeld(A.d))}, B: ${JSON.stringify(await shHeld(B.d))}`
+    );
+    await shSeed(A.d, []);
+    await A.d.reload("after emptying A's shopping list");
+    await syncNowAndWait(A.d);
+    await syncNowAndWait(B.d);
 
     // --- 5d. THE SYNC LOG ON THE DEVICE (roadmap 510/380) ------------------
     // Every sync above went through the real panel, so A's log holds real

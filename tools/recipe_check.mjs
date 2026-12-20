@@ -1187,6 +1187,9 @@ async function run(opts) {
 
     // --- 7. The shopping list (17e, ADR 0124) -----------------------------
     //
+    // The list is read from `faves.p.default.shopping.v1`: it is per person
+    // since roadmap 250/120 (ADR 0178), and a fresh profile is "default".
+    //
     // Everything here is out of a unit test's reach, and three of them fail
     // SILENTLY: a control the reader cannot get to, a list that disagrees with
     // the page and says nothing, and a tick that is wrong rather than missing.
@@ -1225,7 +1228,7 @@ async function run(opts) {
     await settle();
     const added = await evalPage(`(() => {
       const btn = document.querySelector(".shop-add");
-      const list = JSON.parse(localStorage.getItem("faves.shopping.v1") || "[]");
+      const list = JSON.parse(localStorage.getItem("faves.p.default.shopping.v1") || "[]");
       return {
         n: list.length,
         names: list.map((i) => i.name),
@@ -1388,7 +1391,7 @@ async function run(opts) {
       emptied = await evalPage(`(() => ({
         rows: document.querySelectorAll(".shop-sheet .shop-line").length,
         empty: document.querySelector(".shop-sheet .order-empty")?.textContent ?? null,
-        stored: JSON.parse(localStorage.getItem("faves.shopping.v1") || "[]").length,
+        stored: JSON.parse(localStorage.getItem("faves.p.default.shopping.v1") || "[]").length,
         skipped: false,
       }))()`);
     }
@@ -1748,18 +1751,18 @@ async function run(opts) {
 
     // The shopping list is read in a shop, so it carries the reader's measures too.
     await goto(url(unitsFixture));
-    await evalPage(`localStorage.removeItem("faves.shopping.v1")`);
+    await evalPage(`localStorage.removeItem("faves.p.default.shopping.v1")`);
     await goto(url(unitsFixture));
     const wantShop = recipeLines(unitsFixture, "one", IMPERIAL_USAGE).map((l) => l.text);
     await click(".shop-add");
     await settle();
-    const shopped = await evalPage(`JSON.parse(localStorage.getItem("faves.shopping.v1") || "[]").map((i) => i.name)`);
+    const shopped = await evalPage(`JSON.parse(localStorage.getItem("faves.p.default.shopping.v1") || "[]").map((i) => i.name)`);
     report.check(
       "adding a recipe to the shopping list on US measures writes the US amounts",
       shopped.join("|") === wantShop.join("|") && wantShop.some((t, i) => t !== rawLines[i]),
       `${shopped.length} of ${wantShop.length} lines · first “${shopped[0]}”`
     );
-    await evalPage(`localStorage.removeItem("faves.shopping.v1")`);
+    await evalPage(`localStorage.removeItem("faves.p.default.shopping.v1")`);
 
     // A line with no honest US spelling: marked, in words, with its own count.
     const refused = unconvertedIn(unconvertedFixture);

@@ -188,7 +188,17 @@ Object.assign(BUDGETS, {
   // (by subtraction, not traced) is the same run's edits to existing modules
   // (recipe.js, cook-ui.js, menu.js, addons-ui.js) and the five recipes'
   // `vessels` data. Measured 1251; budget measured + 5 KB, as before.
-  coldReq: 316, coldGz: 1256, // 268 req, 1,072 KB
+  // coldReq 316 -> 320, coldGz 1256 -> 1263, updReq 135 -> 137 on 2026-12-20
+  // (work run 505cd8cd, roadmap 250/120, ADR 0178; measured 320 / 1258 / 137
+  // with it. main was NOT re-measured this session: the "before" is the
+  // 2026-12-05 budgets, which the run's first, failing pass sat 4 / 2 / 2 over,
+  // exactly the new files' count). Every request
+  // attributed: two SHELL entries (133 -> 135), js/profile-registry.js and
+  // js/shopping-record.js, both pure modules profiles.js imports — so each is
+  // one install request AND one home-page import (+4 cold, +2 update). Gzip-6:
+  // 1.4 + 1.5 KB for the two files; the rest is the edits to eight sync and
+  // shopping files. Budget measured + 5 KB, as before.
+  coldReq: 320, coldGz: 1263, // 268 req, 1,072 KB
   // The UPDATE install (510/270, ADR 0150), measured 2026-10-01 on 510-270:
   // deploy B changes js/app.js and SHELL_VERSION, nothing else. On "no-cache":
   // 114 req, 107 of them 304, 225 KB raw, 66 KB gzip — sw.js, app.js, the
@@ -199,7 +209,7 @@ Object.assign(BUDGETS, {
   // request; a 304 is what makes it cheap.
   // (The same day's HTML change to startPagesServer moved coldGz 1,072 → 1,085
   // KB: the install's index.html is now a 200, as on Pages.)
-  updReq: 135, updGz: 73, // 114 req, 66 KB (updReq 127 -> 132 -> 135: see coldReq)
+  updReq: 137, updGz: 73, // 114 req, 66 KB (updReq 127 -> 132 -> 135 -> 137: see coldReq)
   // warm/menu tightened 2026-10-01 with 510/180 (the data check's window
   // persisted, ~3 min): measured on 510-sw, 3 runs agreed. Was 2 req (catalogue
   // + the sw.js update check) and 1. On the no-store instrument the one request

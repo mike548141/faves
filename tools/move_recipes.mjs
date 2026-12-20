@@ -141,7 +141,11 @@ export function countOld(snapshot, moves) {
     }
     for (const k of Object.keys(isObj(p?.ratings) ? p.ratings : {})) if (k.startsWith("d:") && map.has(k.slice(2))) out.ratings += 1;
     for (const k of Object.keys(isObj(p?.notes) ? p.notes : {})) if (map.has(k)) out.notes += 1;
+    // Per person since roadmap 250/120 (ADR 0178): a schema-2 backup carries
+    // each person's list in their profile.
+    for (const l of Array.isArray(p?.shopping) ? p.shopping : []) if (map.has(l?.venueId)) out.shopping += 1;
   }
+  // …and a schema-1 backup carried the device's list in the raw `other` bag.
   let lines = [];
   try {
     lines = JSON.parse(snapshot?.other?.[SHOPPING_KEY] ?? "[]");
@@ -173,9 +177,10 @@ export function moveBackup(raw, plan, sources) {
   const ai = activeIndex(raw);
   const hadIds = new Set(Object.keys(isObj(raw.profiles[ai]?.recipes) ? raw.profiles[ai].recipes : {}));
   const data = moveSnapshot(raw, moves, recipes, { add: "all" });
-  // The shopping list is device-wide and travels in the raw `other` bag; it is
-  // the storage half's to move. No recipes passed, so no cookbook is added
-  // there — the cookbook goes in the named per-person field above.
+  // A schema-2 backup's shopping lists are per person and moveSnapshot moved
+  // them above. A schema-1 backup's list is device-wide in the raw `other` bag,
+  // and is the storage half's to move. No recipes passed, so no cookbook is
+  // added there — the cookbook goes in the named per-person field above.
   if (isObj(data.other)) data.other = moveStorageKeys(data.other, moves, {}, { add: "referenced" });
   const after = countOld(data, moves);
   const book = isObj(data.profiles[ai]?.recipes) ? data.profiles[ai].recipes : {};
