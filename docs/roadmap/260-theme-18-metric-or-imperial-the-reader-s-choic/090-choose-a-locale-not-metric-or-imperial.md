@@ -1,5 +1,8 @@
-- [ ] **Choose a locale, not "metric or imperial"** `[M][design][ux]` —
+- [~] **Choose a locale, not "metric or imperial"** `[M][design][ux]` —
       owner-raised 2026-12-05 (work run `1523cc47`'s close). Nothing built.
+
+  (claimed 2026-12-20-1432, session 505cd8cd, worktree work-faves-1-1333:
+  the design, as a proposed ADR for the owner to rule on; no build)
 
   **The ask (owner, spelling corrected):** *"From this and past sessions where
   we discuss units of measure like temp, length, volume etc we get in long
