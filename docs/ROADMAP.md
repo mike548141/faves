@@ -38,7 +38,7 @@ line, so they overlap Open and Claimed.
 | [Theme 26 — Saved orders: the usual (owner-raised 2026-08-16)](roadmap/220-theme-26-saved-orders-the-usual-owner-raised-2/README.md) | 1 | 0 | 0 | 1 |
 | [Theme 15 — UI consistency, navigation & layout (owner-raised 2026-08-09)](roadmap/230-theme-15-ui-consistency-navigation-layout-owne/README.md) | 3 | 0 | 0 | 0 |
 | ✅ [Theme 16 — Staying current: PWA updates & a manual refresh (owner-raised 2026-08-09)](roadmap/240-theme-16-staying-current-pwa-updates-a-manual/README.md) | 0 | 0 | 0 | 0 |
-| [Theme 17 — Cook mode: recipes you can actually cook from (owner-raised 2026-08-09)](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/README.md) | 7 | 0 | 1 | 1 |
+| [Theme 17 — Cook mode: recipes you can actually cook from (owner-raised 2026-08-09)](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/README.md) | 6 | 1 | 1 | 1 |
 | [Theme 18 — Metric or imperial, the reader's choice (owner-raised 2026-08-09)](roadmap/260-theme-18-metric-or-imperial-the-reader-s-choic/README.md) | 1 | 0 | 0 | 0 |
 | [Theme 19 — from the 2026-08-15 Johnsonville intake](roadmap/270-theme-19-from-the-2026-08-15-johnsonville-inta/README.md) | 2 | 0 | 0 | 0 |
 | ✅ [Automating the FX refresh — ✅ shipped 2026-08-16](roadmap/280-automating-the-fx-refresh-shipped-2026-08-16/README.md) | 0 | 0 | 0 | 0 |
@@ -59,7 +59,7 @@ line, so they overlap Open and Claimed.
 | ✅ [Owner rulings — 2026-08-16 (end of the branch-picker session)](roadmap/430-owner-rulings-2026-08-16-end-of-the-branch-pic/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Recommended sequence](roadmap/440-recommended-sequence/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 35 — the search box as a split-flap board (owner-raised 2026-08-16)](roadmap/450-theme-35-the-search-box-as-a-split-flap-board/README.md) | 0 | 0 | 0 | 0 |
-| [Theme 36 — cooking is not ordering (owner-raised 2026-08-16)](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/README.md) | 2 | 0 | 1 | 0 |
+| [Theme 36 — cooking is not ordering (owner-raised 2026-08-16)](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/README.md) | 2 | 0 | 0 | 0 |
 | [Theme 37 — cook mode and the recipe page, as the owner reads them (owner-raised 2026-08-16)](roadmap/470-theme-37-cook-mode-and-the-recipe-page-as-the/README.md) | 3 | 0 | 0 | 1 |
 | ✅ [What the owner wants moved next (asked and answered 2026-08-16) — ✅ BOTH DONE](roadmap/480-what-the-owner-wants-moved-next-asked-and-answ/README.md) | 0 | 0 | 0 | 0 |
 | [Theme 38 — a cold review of the data model AND the features, developed and planned (owner-raised 2026-09-07)](roadmap/490-cold-review-of-the-data-model-owner-raised-2026-09-07/README.md) | 5 | 0 | 5 | 0 |
@@ -68,7 +68,7 @@ line, so they overlap Open and Claimed.
 | [Theme 40 — mobile venues: food trucks, roadside stalls and market days (owner-raised 2026-11-14)](roadmap/520-theme-40-mobile-venues-food-trucks-roadside-stalls-and-market-days-owner-raised-2026-11-14/README.md) | 3 | 0 | 0 | 0 |
 | [Theme 41 — provider, branch and menu, each with a time dimension (owner-raised 2026-11-15)](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/README.md) | 4 | 0 | 1 | 0 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 91 | 0 | 17 | 9 |
+| **All sections** | 90 | 1 | 16 | 9 |
 
 ## 🎯 TWO STRUCTURAL OWNER RULINGS — 2026-08-16 23:15 UTC
 
@@ -158,7 +158,7 @@ line, so they overlap Open and Claimed.
 - [ ] 🎯 [17g — one control to scale a recipe, not two](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/080-17g-one-control-to-scale-a-recipe-not-two.md)
 - [ ] [17i — cooking times follow the scale, where it can be done safely](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/100-17i-cooking-times-follow-the-scale-where-it-is-safe.md)
 - [ ] ⏳ [Cold review owed: 17h's tin and dish suggestions (ADR 0175)](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/110-cold-review-owed-17h-tin-suggestions.md)
-- [ ] [The shopping list follows you across devices](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/120-should-the-shopping-list-follow-you-across-devices.md)
+- [~] [The shopping list follows you across devices](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/120-should-the-shopping-list-follow-you-across-devices.md)
 
 ## Theme 18 — Metric or imperial, the reader's choice (owner-raised 2026-08-09)
 
@@ -225,14 +225,14 @@ line, so they overlap Open and Claimed.
 
 - [ ] [33b — the reservation note, which is the actual feature](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/020-33b-the-reservation-note-which-is-the-actual-f.md)
 - [ ] [33c — several at once](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/030-33c-several-at-once-s-design-depends-on-33b.md)
-- [ ] 🛑 [33d — a real integration](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/040-33d-a-real-integration-xl-owner-gated-and-agai.md)
+- [ ] [33d — a real integration](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/040-33d-a-real-integration-xl-owner-gated-and-agai.md)
 - [ ] ⏳ [33e — booking links withheld at 33a, and why](roadmap/400-theme-33-reservations-owner-raised-2026-08-16/050-33e-booking-links-withheld.md)
 
 ## Theme 36 — cooking is not ordering (owner-raised 2026-08-16)
 
 *[Narrative](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/README.md)*
 
-- [ ] 🎯 [36b — the quantity used at this step](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/020-36b-the-quantity-used-at-this-step-l-schema-da.md)
+- [ ] [36b — the quantity used at this step](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/020-36b-the-quantity-used-at-this-step-l-schema-da.md)
 - [ ] [36e — one place to look, not two](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/050-36e-one-place-to-look-not-two-m-ux.md)
 
 ## Theme 37 — cook mode and the recipe page, as the owner reads them (owner-raised 2026-08-16)
