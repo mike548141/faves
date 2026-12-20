@@ -18,3 +18,18 @@
   reads the `food-truck` vibe today (`520/050`); once a branch carries
   `mobile`, the option reads the branch instead and the vibe can retire.
   Default when absent: permanent, so no current file changes.
+
+  🎯 **Owed ask, found 2026-12-20 (work run `505cd8cd`, which looked at
+  building this and stopped):** `mobile` cannot be built without settling
+  the shape [`520/010`](../520-theme-40-mobile-venues-food-trucks-roadside-stalls-and-market-days-owner-raised-2026-11-14/010-a-branch-that-moves-the-roaming-branch-and-its-dated-spots.md)
+  holds as *"⚑ Owner's call on the shape; nothing built until a real truck
+  is named"*. A `kind: "mobile"` on a branch that still carries a street
+  address picks between that item's options (a pitch as a branch, a roaming
+  branch with `spots[]`, a record kind) by the back door. What the owner is
+  asked, when this is next put to him: **should `kind` land now for
+  `temporary` and `permanent` only, with `mobile` waiting for 520/010's
+  shape, or wait whole?** Recommendation: wait whole. Today `kind` would change
+  nothing on screen (no venue in the data is a pop-up, and the eight trucks
+  already filter through the `food-truck` vibe), so an early field buys
+  only a decision made in the wrong item. Not put to him yet.
+
