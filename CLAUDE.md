@@ -847,6 +847,12 @@ python3 tools/check_records.py # data/images/ and data/withdrawn/ — the two re
                               # with no provenance row is a published image nobody
                               # can say where we got. --selftest breaks a good
                               # fixture 15 ways; all 15 must be caught. Now in CI
+python3 tools/check_substitutes.py # data/substitutes/ — the ingredient swaps
+                              # nothing renders yet (250/070). Every swap is
+                              # sourced, and its allergen half agrees with its
+                              # diet half; NOT whether either is true, which
+                              # takes a second reader. `--selftest` breaks it 23
+                              # ways. In CI
 python3 tools/test_split_data.py # history joins to a dish by ID, not by its name
                               # (ADR 0099). Each permitted-rename case is PAIRED
                               # with a break-probe that reverts the id-first line

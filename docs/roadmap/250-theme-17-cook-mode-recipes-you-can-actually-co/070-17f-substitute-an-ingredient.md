@@ -1,12 +1,23 @@
-- [~] **17f — substitute an ingredient, and carry the choice into the method**
+- [ ] **17f — substitute an ingredient, and carry the choice into the method**
       `[L][design][schema][safety]` — owner-raised 2026-12-03 (session
       `276ac42f`). Unclaimed. Takes over 17e's *Substitutions* bullet
       ([`040`](040-17e-the-rest-of-what-the-research-turned-up.md)), which was
       a one-line research note and is now pointed here.
 
-  (claimed 2026-12-27-1148 UTC, session 6440e5aa, worktree
-  faves-qr-6440-main: the second reading of the allergen and diet fields,
-  and the `check_substitutes.py` gate, only)
+  ✅ **The second reading and the gate landed 2026-12-27** (work run
+  `6440e5aa`; claim released, the build is still open). All 47 entries were
+  read by a session that wrote none of them. Ten were tightened, every one
+  from "safe" to "check the pack", among them the gluten-free flour blend,
+  which was recorded as *removing* gluten beside its own note that some blends
+  contain wheat starch. The list is in `data/substitutes/README.md` § *Second
+  reading*. `tools/check_substitutes.py` now refuses an entry whose allergen
+  half contradicts its diet half (24 self-test cases; run on the table as it
+  stood before the reading, it names that blend). In CI.
+  - Still open for the build: a coconut tag and a seed tag, whether to show a
+    range where sources disagree, and the owner's two undecided questions
+    below.
+  - review: not warranted, no code reads the store. The build that first reads
+    it carries the bar, this store and gate included.
 
   ✅ **§1's research pass landed 2026-12-05** (work run `1523cc47`; claim
   released, the build is still open). `data/substitutes/generic.json`: 47

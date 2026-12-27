@@ -30,7 +30,7 @@ the claim a reader can check against the page.
 | `ingredient`, `substitute` | what is replaced, what replaces it |
 | `ratio` | `for` (basis quantity), `use` (components), `text`, `status` |
 | `alternativeRatios` | other ratios sources gave, each with its sources |
-| `role` | what the original does: binder, leavener, thickener, fat, acid, moisture, sweetener, flavour, structure, aeration, liquid, tenderiser, coating |
+| `role` | what the original does; the closed list is `ROLES` in `tools/check_substitutes.py` |
 | `worksFor` / `failsFor` | where the swap is known to work or to fail |
 | `changes` | what changes in the result; "inferred" or "not assessed" where sources are silent |
 | `allergenEffect` | `adds`, `addsByVariant`, `removes`, `checkLabel` (below) |
@@ -53,7 +53,8 @@ source gives a ratio, so **none is offered**; a build must not invent one).
 *Tag vocabulary*): `contains-nuts`, `contains-peanuts`, `contains-egg`,
 `contains-dairy`, `contains-gluten`, `contains-soy`, `contains-sesame`,
 `contains-fish`, `contains-shellfish`, so a future build can compose them
-through `addons.js`'s union. `adds` is what the substitute **certainly** brings;
+through `addons.js`'s union. `adds` is what the substitute **certainly** brings that the original did not
+(milk for buttermilk adds nothing, because both are dairy);
 `addsByVariant` is what a named variant brings (almond milk is a tree nut, soy
 milk is soy); `removes` is what the original carried that the substitute does
 not; `checkLabel` is what depends on the product on the shelf. 🛑 **A removal
@@ -71,11 +72,26 @@ tagged (22e: an untagged part leaves a label unknown, never true). No
 substitute is called allergen-free unless that is inherent to it: buttermilk
 made from milk and lemon juice still contains milk.
 
-⚠️ **The allergen and diet fields are the compiler's classification of the
-plain ingredient, not claims read from the cited pages**, except where an
-entry's `says` text states them. They need a second reader before any build
-tags a dish from them. The ratios, the textures and the cautions are what the
+⚠️ **The allergen and diet fields are a classification of the plain
+ingredient, not claims read from the cited pages**, except where an entry's
+`says` text states them. The ratios, the textures and the cautions are what the
 pages say.
+
+**Second reading, 2026-12-27** (work run `6440e5aa`, which wrote none of the
+entries; all 47 read). It only ever tightened. Every change moves a claim from
+"safe" to "check the pack":
+
+| Entries | Was | Now, and why |
+|---|---|---|
+| `plain-flour-to-gluten-free-blend` | removed gluten; vegan and dairy free held | removes nothing: its own note said some blends contain wheat starch. Blends also vary in milk, egg, soy and nuts |
+| `dry-breadcrumbs-to-bread` | vegan and dairy free held | depends on the loaf, as its own safety note already said |
+| `egg-to-baking-powder-*` (2) | gluten free held | baking powder filled with wheat starch is not gluten free ([Coeliac NZ](https://issuu.com/coeliacnz/docs/5946_cl_autumn_40pp_hres-r/s/10548700)); malt vinegar is barley |
+| the four yoghurt swaps | vegetarian held | some yoghurt is set with gelatine (a [NZ yoghurt](https://www.anchorfoodprofessionals.com/nz/en/our-products/culinary/fresh-n-fruity-natural-1kg.html) range was found listing it, and calling itself not vegetarian) |
+| margarine, and the two vegetable-oil swaps | no soy note | margarine and "vegetable oil" may be soybean oil |
+
+The two outside facts come from search summaries of the linked pages, not from
+the pages read in full; both point the cautious way, so nothing rests on them
+being exact.
 
 **Confidence.** `high`: several independent sources agree, or a test kitchen
 tested it. `medium`: one or two sources, or a stated disagreement. `low`: one
@@ -96,13 +112,14 @@ cooperative extension), `test-kitchen`, `health-authority`, `manufacturer`,
 extension sheets are US pages and use US cups, US cream grades and US flour
 names; the entries say where that matters for NZ shelves.
 
-## What nothing checks yet
+## What checks it, and what cannot
 
-**No tool validates this file.** `tools/validate.py` and `tools/check_records.py`
-do not read it. It was parsed and cross-checked by hand at compile time:
-every `ref` resolves, every tag is in the vocabulary, every entry has a source
-and a role. A later build should add a gate (`tools/check_substitutes.py`) before
-anything renders it; until then an edit here can go wrong silently.
+`python3 tools/check_substitutes.py` (in CI, with `--selftest`) refuses a
+broken shape, an unsourced claim, and an entry whose allergen half contradicts
+its diet half: that last one is what the second reading found shipped. **It
+cannot tell whether a classification is true.** It passes "arrowroot is gluten
+free" because the fields agree, so a new or changed entry still needs a second
+reader who did not write it.
 
 ## Which of these ingredients the published recipes use
 
@@ -181,5 +198,5 @@ flour's baking powder).
 
 Fetch the page first; cite only what the page says; paraphrase it. Give the
 role, where it fails, the allergen and diet effect, and a `safety` line, even
-if it is "None." Re-run a JSON parse before committing. A source that cannot
-be fetched is not cited.
+if it is "None." Run `python3 tools/check_substitutes.py` before committing. A
+source that cannot be fetched is not cited.

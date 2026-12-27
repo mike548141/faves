@@ -577,10 +577,12 @@
         "adds": [],
         "addsByVariant": {},
         "removes": [],
-        "checkLabel": []
+        "checkLabel": [
+          "vegetarian: plain yoghurt can be set with gelatine, which is not vegetarian"
+        ]
       },
       "dietEffect": {
-        "v": "holds",
+        "v": "check-label",
         "vg": "breaks",
         "gf": "holds",
         "df": "breaks"
@@ -1092,11 +1094,12 @@
           "contains-egg"
         ],
         "checkLabel": [
-          "a plant yoghurt would be dairy-free; check its own label"
+          "a plant yoghurt would be dairy-free; check its own label",
+          "vegetarian: plain yoghurt can be set with gelatine, which is not vegetarian"
         ]
       },
       "dietEffect": {
-        "v": "holds",
+        "v": "check-label",
         "vg": "breaks",
         "gf": "holds",
         "df": "breaks"
@@ -1230,13 +1233,15 @@
           "contains-egg"
         ],
         "checkLabel": [
-          "peanut or sesame oil would add contains-peanuts or contains-sesame"
+          "peanut or sesame oil would add contains-peanuts or contains-sesame",
+          "contains-gluten if the baking powder is filled with wheat starch (Coeliac NZ): check the pack",
+          "a bottle sold as vegetable oil may be soybean oil: contains-soy"
         ]
       },
       "dietEffect": {
         "v": "holds",
         "vg": "holds",
-        "gf": "holds",
+        "gf": "check-label",
         "df": "holds"
       },
       "safety": "Baking use only.",
@@ -1300,12 +1305,15 @@
         "removes": [
           "contains-egg"
         ],
-        "checkLabel": []
+        "checkLabel": [
+          "contains-gluten if the baking powder is filled with wheat starch (Coeliac NZ): check the pack",
+          "contains-gluten if malt vinegar is used (barley): use white vinegar"
+        ]
       },
       "dietEffect": {
         "v": "holds",
         "vg": "holds",
-        "gf": "holds",
+        "gf": "check-label",
         "df": "holds"
       },
       "safety": "Baking use only.",
@@ -1862,10 +1870,12 @@
         "adds": [],
         "addsByVariant": {},
         "removes": [],
-        "checkLabel": []
+        "checkLabel": [
+          "vegetarian: plain yoghurt can be set with gelatine, which is not vegetarian"
+        ]
       },
       "dietEffect": {
-        "v": "holds",
+        "v": "check-label",
         "vg": "breaks",
         "gf": "holds",
         "df": "breaks"
@@ -1933,7 +1943,8 @@
         "addsByVariant": {},
         "removes": [],
         "checkLabel": [
-          "contains-dairy unless the pack says dairy free (some margarines contain milk)"
+          "contains-dairy unless the pack says dairy free (some margarines contain milk)",
+          "contains-soy by the brand (soybean oil or soy lecithin)"
         ]
       },
       "dietEffect": {
@@ -2022,7 +2033,8 @@
           "contains-dairy"
         ],
         "checkLabel": [
-          "peanut or sesame oil would add contains-peanuts or contains-sesame"
+          "peanut or sesame oil would add contains-peanuts or contains-sesame",
+          "a bottle sold as vegetable oil may be soybean oil: contains-soy"
         ]
       },
       "dietEffect": {
@@ -2752,10 +2764,12 @@
         ],
         "addsByVariant": {},
         "removes": [],
-        "checkLabel": []
+        "checkLabel": [
+          "vegetarian: plain yoghurt can be set with gelatine, which is not vegetarian"
+        ]
       },
       "dietEffect": {
-        "v": "holds",
+        "v": "check-label",
         "vg": "breaks",
         "gf": "holds",
         "df": "breaks"
@@ -2805,18 +2819,18 @@
       "allergenEffect": {
         "adds": [],
         "addsByVariant": {},
-        "removes": [
-          "contains-gluten"
-        ],
+        "removes": [],
         "checkLabel": [
-          "certified gluten free: 'wheat-free' does not mean gluten-free"
+          "certified gluten free: 'wheat-free' does not mean gluten-free",
+          "contains-gluten unless the pack says gluten free: some gluten-free flours are made from wheat starch, so a wheat allergy is not covered either",
+          "blends vary: contains-soy, contains-dairy, contains-egg or contains-nuts by brand"
         ]
       },
       "dietEffect": {
         "v": "holds",
-        "vg": "holds",
+        "vg": "check-label",
         "gf": "check-label",
-        "df": "holds"
+        "df": "check-label"
       },
       "safety": "A coeliac cook needs a certified gluten-free blend and clean equipment: separate sifter (Maine); barley and rye need not be labelled, so 'wheat-free' is not enough. Some gluten-free flours contain wheat starch and are not wheat-allergy safe (King Arthur).",
       "sources": [
@@ -2875,13 +2889,16 @@
         "adds": [],
         "addsByVariant": {},
         "removes": [],
-        "checkLabel": []
+        "checkLabel": [
+          "contains-dairy or contains-egg by the loaf",
+          "contains-soy or contains-sesame by the loaf"
+        ]
       },
       "dietEffect": {
         "v": "holds",
-        "vg": "holds",
+        "vg": "check-label",
         "gf": "breaks",
-        "df": "holds"
+        "df": "check-label"
       },
       "safety": "Bread contains gluten (and often milk and egg: check the loaf).",
       "sources": [

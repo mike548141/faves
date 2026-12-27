@@ -131,6 +131,7 @@ class is `check_images.py`, above, and is handled separately).
 | `gen_summaries.mjs --check` (+ `test_fetch_fx.py`'s breaker) | the home summary, search index and data FINGERPRINTS (catalogue + each summary `h`) match the tree — a stale fingerprint is a change no phone fetches (510/030) |
 | `split_data.py --check` (+ `test_split_data.py`) | a menu refresh appended history rather than destroying it, joined by id |
 | `check_records.py` (+ `--selftest`) | `data/images/` and `data/withdrawn/` — file→row provenance completeness |
+| `check_substitutes.py` (+ `--selftest`) | `data/substitutes/` — every swap is sourced, and its allergen half does not contradict its diet half (not whether either is true) |
 | `check_provenance.py` (+ `--selftest`) | a venue's `verified` date is not fresher than the evidence it was read from |
 | `products.py`, `products.py --coverage --probe`, `intake_index.py --check` | the packaged-product record store and intake coverage |
 | `recipe_estimates.py --check` | cook-mode countdowns line up with the recipes and name their source |

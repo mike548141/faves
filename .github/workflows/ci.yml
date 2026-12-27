@@ -249,6 +249,14 @@ jobs:
         run: python3 tools/check_records.py
       - name: Prove that record-store gate actually catches things
         run: python3 tools/check_records.py --selftest
+      # The ingredient-substitute table (roadmap 250/070). Nothing renders it yet,
+      # so a bad edit has no symptom until a build offers the swap to somebody
+      # with an allergy. An entry shipped saying "check the pack" in words while
+      # its fields said the gluten was gone.
+      - name: Assert the substitute table does not contradict itself
+        run: python3 tools/check_substitutes.py
+      - name: Prove that substitutes gate actually catches things
+        run: python3 tools/check_substitutes.py --selftest
       # The record store keyed history on section headings and dish names for
       # its whole life, while three documents said the id carried it. Every
       # permitted-rename case in here is paired with a break-probe that reverts
