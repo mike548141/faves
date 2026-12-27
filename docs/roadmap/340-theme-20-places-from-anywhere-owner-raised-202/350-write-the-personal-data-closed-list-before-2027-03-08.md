@@ -1,7 +1,11 @@
-- [ ] 🚩 **Write the closed list of this repo's personal-data exceptions
+- [~] 🚩 **Write the closed list of this repo's personal-data exceptions
       (`PERSONAL-DATA.md` under `docs/`), before atelier's `pdlistscan`
       blocks on 2027-03-08** `[M][docs]` — found 2026-11-13 by an estate
       health sweep session at the pin bump to `2a6d7a4`.
+
+  (claimed 2026-12-27-1148 UTC, session 6440e5aa, worktree
+  faves-qr-6440-main: begin the twelve fixture markers' reasons with
+  `invented`, atelier's answer to the hand-up)
 
   (released 2026-12-05-1401 by work run `1523cc47`, on the owner's pick
   below: claimed 2026-11-24-0947 by session f9ee6733, whose run closed the

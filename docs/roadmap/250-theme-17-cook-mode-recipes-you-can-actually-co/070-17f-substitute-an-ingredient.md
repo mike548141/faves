@@ -1,8 +1,12 @@
-- [ ] **17f — substitute an ingredient, and carry the choice into the method**
+- [~] **17f — substitute an ingredient, and carry the choice into the method**
       `[L][design][schema][safety]` — owner-raised 2026-12-03 (session
       `276ac42f`). Unclaimed. Takes over 17e's *Substitutions* bullet
       ([`040`](040-17e-the-rest-of-what-the-research-turned-up.md)), which was
       a one-line research note and is now pointed here.
+
+  (claimed 2026-12-27-1148 UTC, session 6440e5aa, worktree
+  faves-qr-6440-main: the second reading of the allergen and diet fields,
+  and the `check_substitutes.py` gate, only)
 
   ✅ **§1's research pass landed 2026-12-05** (work run `1523cc47`; claim
   released, the build is still open). `data/substitutes/generic.json`: 47
