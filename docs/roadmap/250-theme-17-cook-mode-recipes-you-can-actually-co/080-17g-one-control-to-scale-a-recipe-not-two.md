@@ -28,10 +28,17 @@
   with a new ADR (never an edit to 0162).
 
   **Facts any option has to answer (checked 2026-12-03):**
-  - **2 of the 20 published recipes have no whole `serves`** (BBQ Prawns,
-    Caramel Banana, deliberately) — the stepper is not shown there today, so a
-    servings-only page leaves them with **no control at all** unless they fall
-    back to the multiplier. A personal recipe (Theme 11) may also lack `serves`.
+  - ~~2 of the 20 published recipes have no whole `serves`, so a servings-only
+    page leaves them with no control at all.~~ **Corrected 2026-12-27:** those two
+    (BBQ Prawns, Caramel Banana) have no line that can scale, so they show no
+    control at all as shipped and would lose nothing. The fallback matters only
+    for a personal recipe (Theme 11) with no `serves`.
+  - **15 of the 18 serving counts are our own estimates** (measured 2026-12-27).
+    Only Liège Waffles, Tiramisu and the lava cakes state one. "Serve 6" often
+    rests on "about 4"; "double it" never does.
+  - At 2×, only three recipes have a line that cannot scale, one line each. Since
+    2026-12-20 the page also names the nearest people counts that scale cleanly
+    (`060` part 2).
   - The stepper is offered only within a quarter to four times the recipe, and
     odd counts leave many lines "as written" (`060` part 2: 14 people from a
     recipe for 12 left 7 lines unscaled). A multiplier only ever offers scales
@@ -43,21 +50,30 @@
     must take its assertions with it rather than leave them to fail or, worse,
     be deleted unread.
 
-  **The options, as he framed them (for the build to put properly, with a
-  mock-up; not asked now):**
-  1. **Servings only** (his lean), with the multiplier as the fallback where a
-     recipe states no `serves`. One control on most pages; the two outliers
-     keep "double it".
-  2. **A Settings preference** — servings or multiplier, one shown. Clean page,
-     but a setting most readers will never find, and the no-`serves` recipes
-     still need the multiplier.
-  3. **One "Adjust" control that opens both** — e.g. the page shows `Serves 8`
-     as a single tappable line; tapping opens a small sheet with the stepper and
-     the ½×/1×/2×/3× presets side by side. Uncluttered at rest, both mental
-     models available, nothing hidden in Settings. Costs a tap for every
-     adjustment.
-  A variant of 1 and 3 together: the stepper alone on the page, with the
-  presets reachable inside it ("×2" as a shortcut on the stepper).
+  **🎯 For the owner: when you want more or less of a recipe, what should the page
+  show?** Written 2026-12-27 (work run `6440e5aa`) from the options he framed above.
+  The screens are at 390 px, under the "Ingredients" heading. As shipped there are
+  three rows: `Serve [−] 8 [+] people`, then "Written for 8 people. Pick 2 to
+  32.", then the buttons `½× 1× 2× 3×`.
+  - **(a) Servings only.** One row, `Serve [−] 8 [+] people`, with the small line
+    under it. Doubling 8 takes eight taps. A recipe with no count shows the ×
+    buttons instead. `[S]`. Doubling gets slow, and the number is usually our
+    estimate.
+  - **(b) Servings, with doubling inside it.** The same row, and the small line
+    can be tapped: "Written for 8 · Halve · Double". Double takes the count to 16.
+    No row of × buttons. `[S]` to `[M]`. The 3× button goes; [+] still gets there.
+  - **(c) One line that opens a sheet.** The page shows only `Serves 8 · Change`.
+    Tapping opens a sheet with the stepper and the × buttons. `[M]`. The barest
+    page, but every change costs two more taps.
+  - **(d) A setting** that picks which control shows. `[M]`. Most readers never
+    find it, and it is one more setting to back up and sync.
+  - **Recommended: (b).** It follows his lean toward servings, keeps "double the
+    mix" to one tap, and leaves one control on the page. (c) if he wants the page
+    as bare as possible.
+
+  His answer unblocks the build at once: the recipe page, its browser check, and
+  an ADR replacing part of 0162. Cook mode and the shopping list read the scale,
+  not the control, so neither changes.
 
   **Surfaces:** the recipe page (`recipe.js`), cook mode (reads the scale key
   at the tap, `cook-ui.js` `openCookMode`; it has no scale control of its

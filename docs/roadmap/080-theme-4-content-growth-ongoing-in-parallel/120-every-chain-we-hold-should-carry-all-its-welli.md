@@ -131,10 +131,30 @@
   three of McDonald's six. It never set out to add branches. So the rest of the
   region for those two chains is owed here, by the standing instruction above, and
   nothing on the board said so.
-  - **We hold** 5 Subway and 6 McDonald's branches. How many the region has was
-    not counted: `mcdonalds.com` refuses automated reads (HTTP 403, `040/010`),
-    and `130` found both store finders need a person's clicks.
-  - 🎯 **Not put to the owner yet.** `130` read hours from Google Maps on his word,
-    for branches already held. Does that word stretch to finding and adding the
-    missing ones the same way? Recommended: yes, both chains, address and hours
-    from the listing and the pin from OSM as usual. Without a yes this waits.
+  - **We hold** 5 Subway and 6 McDonald's branches. OpenStreetMap, read
+    2026-12-27, lists **27 Subways and 16 McDonald's** in the region. It is
+    kept by volunteers, so it is a guide, not the chains' own count. It cannot
+    supply the branches by itself: a street and number on 10 of 27 and 6 of 16,
+    and hours on 8 and 6.
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** the question below used to say his
+  word on hours might simply stretch to this. It does not:
+  [ADR 0161](../../decisions/0161-google-maps-is-a-source-for-opening-hours-on-two-chains.md)
+  makes a Maps reading speak for opening hours only, *"Not phone, not
+  address"*. So a yes also needs a new ADR.
+
+  🎯 **One question.** May Claude use Google Maps, in his signed-in Chrome and
+  only reading, to find the McDonald's and Subway shops we are missing, and
+  take their address and hours from there (the pin from OSM as usual)?
+  - **Yes, both chains.** The nearest shop really is the nearest. Cost: a long
+    read-only browser job, and the app says where the details came from.
+  - **Yes, and Noodle Canteen's seven other shops too** (recommended). Its own
+    site gives no hours per shop, so it is stuck the same way.
+  - **Addresses only, from OSM.** No browser. Most shops would have no hours, so
+    the app could not say they are open.
+  - **Leave it.** The app keeps sending people to a further shop.
+
+  What he has picked before, each from options: Google Maps for these two
+  chains' hours (2026-10-02, session `6716bbef`), for closures (2026-10-03, same
+  session), and a read-only session in his Chrome for the ten branches then held
+  (2026-10-16, session `c3550459`).

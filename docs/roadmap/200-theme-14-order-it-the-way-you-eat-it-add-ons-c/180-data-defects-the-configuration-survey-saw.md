@@ -1,4 +1,4 @@
-- [ ] **Data defects the configuration survey saw in passing** `[S][data]` —
+- [~] **Data defects the configuration survey saw in passing** `[S][data]` —
   found by `200/100`'s survey and listed in full in
   [its review](../../reviews/2026-10-03-0759-dish-configuration-survey.md)
   § *Defects seen in passing*.
@@ -6,6 +6,28 @@
   observation of our record, and a correction overwrites while a venue's
   change appends (CLAUDE.md, *Refreshing a menu*). So open the intake for
   each one before touching it.
+
+  (claimed 2026-12-27-2254 UTC, session 6440e5aa, worktree
+  faves-qr-6440-allergens)
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** **no decision here is left for
+  the owner.** Three things came out of reading the 🎯 rows below again:
+  - **Sauces on Iskender: he had already said so**, in his words, before this
+    item existed (2026-08-16 04:31 UTC, session `abb55645`): *"a photo of the
+    sauces you can choose to add to a kebab, iskendar etc."*, and *"I want 2 of
+    the sauces … on my iskendar"*. The record is right to offer them.
+  - **Sauces missing from four sections is our gap, not a choice.** Shawarma
+    box, Greek pita, Turkish pita and Meat on chips (30 dishes) have no
+    `sauces` group, while the counter boards and the online menu both give
+    them sauce. **Ready to build:** open the board photos first, then add the
+    group.
+  - **Extras on Iskender and the pitas, and add-ons that differ by channel**,
+    stay as they are. The counter card limits neither, and no screen would
+    show a per-channel difference.
+
+  Left after that: **a photo of Sprig & Fern Tawa's menu**, for its gluten free
+  toast. The record holds both prices, $2 as a swap and $6 as a side, and both
+  can be true. The 🎯 marks further down are history.
 
   Contents:
   - four prices that look mistyped: Noodle Canteen Sambal chicken $13.50

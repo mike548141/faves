@@ -535,12 +535,11 @@ def main() -> int:
           f"{sum(1 for v in verdicts if v['status'] == 'ok')} evidenced, "
           f"{sum(1 for v in verdicts if v['status'] == 'skipped')} not locally evidenced, "
           f"{len(bad)} refused.")
-    # Stated every run, not only when it changes: nothing has decided the size
-    # rule or the strip-or-refuse rule yet (roadmap 340/250), and until both
-    # exist no image may be committed. Reporting the count is what keeps that
-    # from being a sentence in a document nobody opens.
-    print(f"{with_gps} of {total} recorded file(s) carried GPS. No image is committed by this "
-          "repo; do not start before the strip-or-refuse rule exists.")
+    # Stated every run, not only when it changes: these files stay out of the
+    # repo, and an image that does go in passes strip_exif.py and
+    # check_images.py first (ADR 0128).
+    print(f"{with_gps} of {total} recorded file(s) carried GPS. They stay out of the "
+          "repo; an image that goes in is stripped first (ADR 0128).")
     for d in drift:
         print(f"DRIFT  {d}")
 

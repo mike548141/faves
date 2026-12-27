@@ -1,10 +1,18 @@
-- [ ] 🚩 **List every tracked binary in `.leakscanbinaries` before leakscan
+- [x] 🚩 **List every tracked binary in `.leakscanbinaries` before leakscan
       starts blocking on 2026-11-18** `[M][tools]` — found 2026-10-26
       (session `6cdb3fe0`) reading the atelier delta at the pin bump to
       `0a2b7a7`.
 
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** **closed, profiles
+  kept.** The question left here was whether stripping the 42 colour profiles
+  would shift colours. Measured: all 42 images carry the **same 456-byte plain
+  sRGB profile**. Browsers treat an untagged image as sRGB, so stripping should
+  change nothing on screen (reasoned, not compared by eye). It would save 19 KB
+  across all 42 and re-issue 42 files. They are listed with a reason, so nothing
+  blocks. This is a session's call on evidence, not an owner ruling.
+
   **2026-11-13: the listing half is done** under `340`, which superseded this
-  item. What remains here is only the 🎯 at the end: strip the 42 `icc`
+  item. What remained was the question at the end: strip the 42 `icc`
   profiles, or keep them. They are kept today, listed with a reason.
 
   **What changed upstream.** atelier `020/150` (CHANGELOG, *Added
@@ -35,7 +43,8 @@
      shipped shell, so it bumps `SHELL_VERSION` (lockstep rule) and wants
      `check_precache.py` and `check_images.py` green.
 
-  🎯 **One call the item cannot take alone:** whether to strip the 42 `icc`
+  ~~🎯~~ **One call the item could not take alone (closed, see the top):**
+  whether to strip the 42 `icc`
   colour profiles or keep them with a reason. Stripping is the smaller
   record and usually renders the same for sRGB images; keeping avoids any
   colour shift on wide-gamut screens. Look at a stripped copy beside the

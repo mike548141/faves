@@ -881,11 +881,10 @@ node tools/focus_check.mjs    # the menu's filters and the search suggestions (A
                               # REFUSES to run against a dish with no chips — the
                               # first version picked one with none, compared [] to []
                               # and would have passed with the feature deleted. Also
-                              # pins that a dish configured out of a filter DIMS
-                              # rather than vanishing (which found ADR 0048 §3
-                              # documented and never wired), and that the price on a
-                              # row is the COUNTER price with the delivery one
-                              # subordinate to it
+                              # pins that no dish row shows a second, per-channel
+                              # price. It does NOT check what a dish configured out
+                              # of a filter does: that assertion was retired (28s),
+                              # and no browser check covers it
 node tools/picks_check.mjs    # where the "If it's your first time, try…" block sits,
                               # and its ✕. TWO claims a unit test cannot see: an
                               # ORDER between two elements built in different halves
@@ -1177,9 +1176,10 @@ paragraph starts being disbelieved. On this repo's
 normal path a direct push to `main` **is** the Cloudflare Pages deploy, so the
 sequence is still **push → deploy → CI goes red afterwards**.
 🔑 **So the resting state is REQUIRED-BUT-BYPASSABLE, which is better than
-advisory and is not the same as enforced.** The requirement takes effect the
-moment the bypass is narrowed — a decision the owner holds separately and has
-not taken. Until then, what the automation buys is that these checks *run*
+advisory and is not the same as enforced.** The requirement would
+take effect if the bypass were narrowed, but that would end direct pushes to
+`main`, and on 2026-09-06 the owner picked leaving it as it is (roadmap
+`340/180`). So what the automation buys is that these checks *run*
 without anyone remembering to type them. That is worth having, and it is a much
 weaker claim than "the push will fail".
 🔑 **And the WHY, measured 2026-09-06 from the API's own detail field rather
@@ -1399,14 +1399,16 @@ build-less static site. See `CONTRIBUTING.md` for the fuller version.
   rule** — `.claude/settings.local.json` here already allows `Bash` outright, so <!-- pathscan:allow: gitignored, never present in a clean tree -->
   no allow-list entry was ever in the way. Diagnosing it as a permission problem
   would have produced a fix that changed nothing. **The machine-side half of the
-  owner's ruling therefore lives in `autoMode`, not `permissions`**: the
+  owner's ruling was written as `autoMode` rules in that file, and it is NOT IN
+  FORCE**: Claude Code reads `autoMode` only from the user-level settings (checked
+  2026-12-27 with `claude auto-mode config`, which lists none of ours). As
+  written, the
   `--force-with-lease` form is allowed to a non-`main` branch (it refuses to run
   if the remote moved, so it cannot silently destroy a peer's work), and *any*
   force-push to `main` by *any* syntax is hard-denied, as is re-running a refused
-  command under a different spelling. ⚠️ **That file is gitignored, so it does
-  NOT travel** — a fresh clone has none of it, and this paragraph is the only
-  record a future session will find. Re-apply it if you are setting this machine
-  up again.
+  command under a different spelling. ⚠️ Do not re-apply it to the
+  project file, where it does nothing. Whether it moves to the user-level file is
+  the owner's call, on roadmap `340/270`.
 - **Comments say _why_, not _what_** — constraints, platform quirks,
   non-obvious reasons; never a restatement of the code.
 - **TODO markers:** `#!#` in any language; more `#` = higher priority

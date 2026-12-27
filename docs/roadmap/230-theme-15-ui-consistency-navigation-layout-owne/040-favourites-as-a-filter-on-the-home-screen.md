@@ -34,10 +34,27 @@
     MARKED rather than dropped (ADR 0020, the comment above `wireFavourites`).
     A filter over the venue list has no card for a venue that is gone; that
     promise must survive the move.
-  - How the filter combines with the others: a favourite beyond the distance
-    limit (ADR 0091), closed when Open now is on, or outside the cuisine
-    picked. Decide whether Favourites overrides them or narrows with them.
   - Your own recipes sit under Cook at Home in favourites (`510/290`); they
     must still appear under its card.
   - Retiring "Share these" retires its `reo.js` string (`fav.share`) and any
     check that drives it.
+  - Links already sent by "Share these" should still open after it goes.
+  - **An earlier ruling to replace, not contradict quietly:** on 2026-08-17 he
+    ruled the Favourites screen and the "one model for a person's data" work a
+    single job, and rejected fixing Favourites first ([Theme 22
+    README](../350-theme-22-the-personal-layer-holistically-owner/README.md)).
+    This later ask picks the "filter, not a destination" shape listed there.
+    Record his yes as replacing that ruling.
+
+  🎯 **For the owner** (written 2026-12-27, work run `6440e5aa`; the page and
+  "Share these" still ship as described). He has designed this already. What is
+  missing is his go and one rule: **with Favourites on, should it show every
+  favourite, even one that is closed or too far away?**
+  - **(a) Every favourite, ignoring only the distance limit.** Open now and
+    cuisine still narrow it if you turn them on. Nothing you saved goes missing
+    unexplained.
+  - **(b) Obey every filter.** The simplest rule, but a saved place in another
+    city vanishes with no reason given.
+  - **(c) Ignore every other filter.** Then Open now does nothing while Favourites
+    is on.
+  - **Recommended: (a).** His yes unblocks the build, at the large end of `[M]`.

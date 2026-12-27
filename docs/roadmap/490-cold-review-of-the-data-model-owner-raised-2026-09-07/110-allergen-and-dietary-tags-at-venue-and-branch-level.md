@@ -1,8 +1,44 @@
-- [ ] 🎯 **Allergen and dietary tags at venue and branch level, the way dishes
-      carry them** `[M][schema][design]` — **owner-raised 2026-09-08**, in his
+- [ ] 🎯 **Where should a kitchen's statement about all its food go? (and tags
+      for a whole venue or branch)** `[M][schema][design]` — **owner-raised 2026-09-08**, in his
       answer to the venue-note question (`070`): *"perhaps we should consider
       having allergen and dietary tags at a per restaurant and per branch level
       like how we have them on dishes"*.
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`).** His words above are
+  confirmed (session `a7a8d169`, 2026-09-07 23:51 UTC), typed beside his pick
+  "Yes, but design it wider first" for a venue note. That note's question now
+  lives here too, because one answer settles both. What changed underneath:
+
+  - **Simmer's statement cannot be a tag.** "All of our dishes may contain
+    allergens" names no allergen. A read of the section notes at `72cd7235`
+    found none that names one allergen for a whole kitchen.
+  - **Statements that are there, all as section notes:** Simmer (allergens, and
+    no swaps), Garage Project ("Our fryer is gluten free"), Sprig & Fern
+    Berhampore (one shared fryer), Garuda (a banner with four claims and no
+    word on which dishes). ADR 0040 also records a pub legend, "our kitchen is
+    not a gluten-free zone", which the data does not hold.
+  - **Hard question 2 below is answered.** "May contain" is a tier of its own:
+    a chip only for a reader who flagged that allergen (ADR 0136).
+  - **Question 3's precondition is met.** Branches have ids (`060`).
+
+  🎯 **For the owner: some kitchens say one thing about all their food. It sits
+  under whichever section it was filed on, so at Simmer only a reader of
+  Breakfast sees it. Where should it go?**
+  1. **One short statement at the top of the menu, in the venue's words.**
+     Small to medium. No chip or filter changes.
+  2. **Tags for the whole venue**, raising a "may contain" chip on every dish
+     for readers who flagged that allergen. Medium to large, and no statement
+     found so far could use it.
+  3. **Leave it on the section.** Free; dinner readers still miss it.
+
+  **Recommended: 1 now, and 2 when a menu names an allergen for its whole
+  kitchen.** When asking, say plainly that "designing it twice" was a session's
+  line and not his (see `070`). Whoever builds separate menus (`530/070`) should
+  leave room for a statement on a venue, a branch or a menu.
+
+  ---
+
+  **History, as filed.**
 
   🔑 **This is a different mechanism from `070`'s prose note, aimed at the same
   evidence, and it is the stronger of the two.** A note is words a reader must
@@ -15,8 +51,9 @@
   statements true of its whole kitchen — *"All of our dishes may contain
   allergens…"* and *"we are unable to swap one ingredient for another"*. Sprig
   & Fern Berhampore parks a pizza-base dairy statement on a section note.
-  `080/200` is the item where these were found with nowhere to live. That is a
-  venue-level claim in the corpus now, not a hypothetical.
+  `080/200` is the item where these were found with nowhere to live. ~~That is a
+  venue-level claim in the corpus now, not a hypothetical.~~ *(As prose, yes; as
+  a tag, no: see the block at the top.)*
 
   🛑 **Three hard questions before any of it is built, because a wrong answer
   here degrades every dish in the venue.**

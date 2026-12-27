@@ -1,8 +1,17 @@
 - [ ] **Occasional sellers: roadside tables, tents and market pitches**
       `[M][schema][content][constraint]` — owner-raised 2026-11-14: *"a chef
       that sells food on the side of the road from a table/tent in the
-      afternoon on occasion or farmers markets."* ⚑ One owner call (is a
+      afternoon on occasion or farmers markets."* One owner call (is a
       market a place?) and one rule this item carries absolutely.
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** still open, and **not ready to
+  ask**: no market and no roadside seller is in the data. The nearest case is
+  eight food trucks at one park, each on its own card.
+
+  🎯 **One question, for when he names a market.** Should a market get its own
+  page listing its stalls, or should each stall just show the market's address?
+  - **The address only** (recommended). Works now with no build.
+  - **Its own page.** Answers "what's on this Sunday"; a new kind of record.
 
   **Two shapes hide in this sentence, and they pull apart.**
 
@@ -10,8 +19,8 @@
   weekly rhythm (Sunday 7:30–13:00), so a seller who is there every market
   day is `010`'s option 1 today, with no schema change: a branch at the
   market's address, hours on the market day, `[]` elsewhere, and
-  `detailsVerifiedBy` naming where we read it. ⚑ **The question for the
-  owner is whether the market is itself a *place***: a venue-shaped record
+  `detailsVerifiedBy` naming where we read it. **The question is
+  whether the market is itself a *place***: a venue-shaped record
   whose "menu" is its stalls (each stall then a dish-like line pointing at
   its own record if it has one), or only ever a shared pitch that several
   sellers' branches happen to carry the address of. The first makes "what's
@@ -50,9 +59,9 @@
      check is the guard and this line is where it is written down.
 
   **Naming the seller.** A venue named for a person ("Ana's roadside
-  dumplings") is a name, which Exception 1 already allows for recipe
-  attributions at the owner's discretion; it is still the person's choice to
-  trade under it publicly that makes it recordable. Phone and contact go in
+  dumplings") is a name. What makes it recordable is the person's own choice
+  to trade under it publicly. (Exception 1 in `CLAUDE.md` does not cover this:
+  it was narrowed on 2026-11-24 and allows no new attribution.) Phone and contact go in
   `data/` only, under ADR 0046's provenance rule, and only if `given`.
 
   **What ships first, when the owner names one seller:** the record, as

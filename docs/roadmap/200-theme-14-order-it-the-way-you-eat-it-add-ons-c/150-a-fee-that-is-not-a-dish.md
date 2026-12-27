@@ -24,3 +24,7 @@
     price for each coffee, which is Theme 30's `30d` channel dimension.
 
   The sheet has no takeaway/dine-in state today, so (a) needs one.
+
+  📌 **Carried here 2026-12-27 from `370/010` (closed):** a delivery fee on a
+  whole order, if a menu ever states an amount, belongs to this item. The two
+  venues that charge more online do it by dish, which is `490/030`'s.

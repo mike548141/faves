@@ -21,31 +21,30 @@
   verdict does not depend on the thing it guards** ([ADR 0072]): the sentence
   reads identically whether the condition holds or not.
 
-  🎯 **What is owed to the owner is one decision — how we will KNOW.** Options,
-  each with a real cost, none chosen:
-  - **A date he sets** — crude, needs no measurement, and is wrong in whichever
-    direction reality moves.
-  - **A signal he already has** — Cloudflare Pages' own request analytics are
-    outside the app and cost nothing to look at, but they are a dashboard nobody
-    is required to open.
-  - **A ratchet on the artefact instead of the audience** — declare the URL
-    contract frozen the moment the site is linked from anywhere he does not
-    control (a menu QR code, a shared guidebook, a search result). Measurable by
-    him, not by the site, and it moves the test from *how many people* to *who
-    can reach it* — which is the thing that actually makes a broken link cost
-    something.
+  🎯 **One question, low value, not put to him.** How will we know Faves has
+  enough users that old links must keep working? Options:
+  - **A date he sets.** Needs no measuring, and is wrong whichever way
+    reality goes.
+  - **The day he shares the site publicly.** The real trigger, but it relies on
+    him telling a session.
+  - **Check the visitor log when a change would break a link** (recommended).
+    If anyone outside the household has visited in the log's 31 days, the old
+    link keeps working. Nobody has to remember to flip anything.
 
-  📎 **2026-09-28 — the premise above changed; the ruling is still open.**
+    📎 **2026-09-28 — the premise above changed; the ruling is still open.**
   *"This repo measures no users at all"* was not true of the live site:
   Cloudflare Web Analytics has been injected zone-wide on `myspot.nz` since
   2025-10-20, and the owner ruled to keep and disclose it ([ADR 0134]). The
   edge request logs (31 days, per IP and browser) are the usable signal; that
-  day they showed no visitor from outside the household in the window. So the
-  second option is now concrete — but it is still a dashboard nobody is
-  required to open, and choosing it is still his.
+  day they showed no visitor from outside the household in the window.
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** the question is still open and
+  nothing has answered it. The visitor log was not re-read, so the
+  2026-09-28 reading is the latest there is.
 
   ⚠️ **Until he rules, treat the permission as live but SAY SO at every use.**
-  Any commit retiring a URL key must name this item, so the change is
+  Read the visitor log first (a session's working rule, not his ruling). Any
+  commit retiring a URL key must name this item, so the change is
   attributable to a permission with a stated expiry rather than to nobody's
   decision. Two places already do: `filters.js`'s `orderModeFromQuery` note and
   `010`'s record of the rename.

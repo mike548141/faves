@@ -1,4 +1,16 @@
-- ⏳ **WAITING ON THE OWNER — (a) is shipped, (b) is his alone.** Marked
+- [x] **Two CI jobs ran on every push and could not block one: both parts
+      settled** `[S][owner]`
+      **Re-checked 2026-12-27 (work run `6440e5aa`):** closed. (a), making
+      the two jobs required, was done 2026-08-16. (b), whether an admin may
+      still bypass the checks, was **answered 2026-09-06** (15:22 UTC, session
+      `ef64aea9`): told that narrowing it would end direct pushes to `main`, he
+      picked *"Leave it as-is (Recommended for now)"*. The reasoning is in
+      [`180`](180-a-direct-push-to-main-can-never-satisfy-a-required-check.md).
+      The live ruleset agrees: six required checks, bypass unchanged; GitHub
+      returned 10 results for `main`, 9 bypassed and 1 passed. Everything below
+      is history, and where it says (b) is undecided it is out of date.
+
+      ~~⏳ **WAITING ON THE OWNER — (a) is shipped, (b) is his alone.**~~ Marked
       2026-08-17 by a board sweep; the first use of the legend's ⏳ state on this
       board. (a) *promote the two advisory jobs to required* was **ruled and done
       2026-08-16**, required checks 4 → 6, verified against the ruleset API. (b)
@@ -73,8 +85,8 @@
       `SHELL_VERSION` shipped stale files to his own phone is the specific one
       that cannot stop it happening again*, on a repo where a push is a deploy.
       **A named past incident beat a principle.**
-      ⏳ **(b) Decide whether admin bypass should stay `always`** — deliberately
-      deferred by the owner, not overlooked. It is defensible
+      ✅ **(b) Decide whether admin bypass should stay `always`** — answered
+      2026-09-06, see the top; deferred when this was written. It is defensible
       — a solo owner locking himself out of his own default branch is a real
       cost, and the doctrine floor names lockout-class changes as
       stop-and-confirm. But while it stands, *every* required check on this repo
@@ -157,7 +169,8 @@
       and is preserved here rather than smoothed into a win. 🔑 The resting
       state is now **required-but-bypassable** — better than advisory, not the
       same as enforced, and it takes effect the moment the bypass is narrowed.
-      🎯 **Narrowing the bypass is a separate owner decision he has NOT taken**;
+      ~~**Narrowing the bypass is a separate owner decision he has NOT taken**~~
+      (he has, 2026-09-06: leave it);
       the peer recommended leaving it for now. Do not treat this item as
       protected by the requirement.
       🚩 **A near-miss worth more than the finding it came from:** a peer nearly

@@ -19,17 +19,17 @@
   `mobile`, the option reads the branch instead and the vibe can retire.
   Default when absent: permanent, so no current file changes.
 
-  🎯 **Owed ask, found 2026-12-20 (work run `505cd8cd`, which looked at
-  building this and stopped):** `mobile` cannot be built without settling
-  the shape [`520/010`](../520-theme-40-mobile-venues-food-trucks-roadside-stalls-and-market-days-owner-raised-2026-11-14/010-a-branch-that-moves-the-roaming-branch-and-its-dated-spots.md)
-  holds as *"⚑ Owner's call on the shape; nothing built until a real truck
-  is named"*. A `kind: "mobile"` on a branch that still carries a street
-  address picks between that item's options (a pitch as a branch, a roaming
-  branch with `spots[]`, a record kind) by the back door. What the owner is
-  asked, when this is next put to him: **should `kind` land now for
-  `temporary` and `permanent` only, with `mobile` waiting for 520/010's
-  shape, or wait whole?** Recommendation: wait whole. Today `kind` would change
-  nothing on screen (no venue in the data is a pop-up, and the eight trucks
-  already filter through the `food-truck` vibe), so an early field buys
-  only a decision made in the wrong item. Not put to him yet.
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** **nothing here is a question
+  for the owner.** The 2026-12-20 note that stood here held this back because
+  `mobile` seemed to need a shape `520/010` had not settled.
+  [ADR 0169](../../decisions/0169-provider-branch-and-menu-are-three-independent-objects.md),
+  written on his *"yes"* (2026-11-15 11:04 UTC, session `1bdd7eb4`), had already
+  settled it: a branch is permanent, temporary or mobile; absent means
+  permanent; and a mobile branch's place comes from where it is seen or
+  announced, *"not from an address"*.
 
+  What is left is build order. ADR 0169 proposes it second, after
+  [`070`](070-stage-1-a-branch-can-serve-its-own-menu.md). On its own it changes
+  nothing on screen, since no place in the data is a pop-up and the trucks
+  already filter by their vibe. So build it with `520/010`'s sightings, the
+  first thing to read it.

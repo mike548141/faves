@@ -1,9 +1,20 @@
-- [ ] 🎯 **One shape for "a dish with choices" — variants, sizes, proteins and
+- [x] **One shape for "a dish with choices" — variants, sizes, proteins and
       pick-a-kebab combos are modelled four ways** `[L][schema][design]` — Theme
       38 review (`../../reviews/2026-09-07-1216-theme-38-cold-review.md` §6 C1,
-      C2, §7 D2). Owner's decision on the shape; a recommendation is given.
+      C2, §7 D2).
 
-  ⏳ **OWNER LEANING, NOT YET A RULING (2026-09-08).** Asked to choose, he said:
+  ✅ **Closed 2026-12-27 (work run `6440e5aa`): answered, and carried by its
+  parts.** He picked "One dish, chosen at order time" from options a session
+  wrote (session `9758e7c0`, 2026-09-08 22:59 UTC); the ruling is further down.
+  Of the twelve parts it was split into, ten are closed. `310/060` (28i) and
+  `310/130` (28p) are open and are items of their own. 86 "choose which one"
+  groups are live on 17 venues (counted at `72cd7235`). Combos stay with
+  `200/020`, and a size and a protein together on one dish with `310/130`.
+
+  The rest is history, and its counts are superseded.
+
+  ~~**OWNER LEANING, NOT YET A RULING (2026-09-08).**~~ *(Superseded by his
+  pick the following day.)* Asked to choose, he said:
   *"I'm not sure - I'm leaning toward your recommendation"* — which is option
   (a), one group type that either **adds** to the plate or **selects** a
   variant.
@@ -13,7 +24,7 @@
   toward"* is not *"do it"*, and this item is `[L]` and touches the shape four
   accepted records already disagree about — the cost of guessing his intent
   wrong here is a schema migration, not an edit.
-  🎯 **What would turn the lean into a decision**, and it is a fair thing to
+  **What would have turned the lean into a decision**, and it is a fair thing to
   bring him: the sub-question the recommendation itself flagged as his —
   **whether a size or a protein is ever "one dish"** for hearts, ratings and
   links. Under (a) the id belongs to the base dish and the choice lives on the
@@ -62,7 +73,7 @@
   - **(c) `menus[]` and price-as-context** per ADR 0080. The industry's answer,
     held by ADR 0080 D4 until a venue exercises the container.
 
-  🎯 **Recommendation: (a)**, as an engineering reading of his own ruling. What
+  **Recommendation then: (a)**, as an engineering reading of his own ruling. What
   stays his: whether a size or a protein is ever "one dish" for hearts, ratings
   and links — because under (a) the id belongs to the base dish and the choice
   lives on the line, which is the opposite of 28a's premise.
@@ -96,14 +107,14 @@
   is about to stop being a dish, so each is a separate migration question —
   ADR 0099 made history join by dish **id**, which is exactly the id that
   moves. Nothing here should start as one piece of work.
-  🎯 **Owed before build: a decomposition into parts**, and a statement of
+  **Owed before build (since done): a decomposition into parts**, and a statement of
   what happens to an existing heart on "Large Butter Chicken" the day the
   shape changes. Do not migrate data until that is written down.
 
   ---
 
   ✅ **DECOMPOSED 2026-09-09 (session faves-3b-sizes-plan). Written down, not
-  started** — this item stays `- [ ]`, and no byte of `site/data/`, `data/` or
+  started** — and no byte of `site/data/`, `data/` or
   `site/js/` moved. The twelve parts are `28h`–`28s` in
   [Theme 28](../310-theme-28-one-dish-or-three-sizes-portions-and/), which is
   the theme that owns the shape:
@@ -111,8 +122,8 @@
   | part | what | effort |
   |---|---|---|
   | `310/050` **28h** | the variant enumerator — nothing else can be sized without it | `[M]` |
-  | `310/060` **28i** | 🎯 a `selects` option must be able to **add** a dietary claim, and ADR 0048 forbids it | `[design]` |
-  | `310/070` **28j** | 🎯 what happens to an existing heart | `[design]` |
+  | `310/060` **28i** | a `selects` option must be able to **add** a dietary claim, and ADR 0048 forbids it | `[design]` |
+  | `310/070` **28j** | what happens to an existing heart | `[design]` |
   | `310/080` **28k** | `kind: selects` in the schema, no data migrated | `[M]` |
   | `310/090` **28l** | the absorption mechanics and the gate, before any row moves | `[M]` |
   | `310/100` **28m** | render a `selects` group | `[M]` |

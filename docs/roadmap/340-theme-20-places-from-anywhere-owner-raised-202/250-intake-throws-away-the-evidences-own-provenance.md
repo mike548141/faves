@@ -1,5 +1,6 @@
-- [ ] 🛑 **Intake throws away the evidence's own provenance, and the first
-      record to prove it overstates its freshness by thirteen days**
+- [x] **Intake provenance: settled and built**
+      (filed as 🛑 *Intake throws away the evidence's own provenance, and the
+      first record to prove it overstates its freshness by thirteen days*)
       `[M][tools][schema]` — owner-raised 2026-09-07, minutes after the Simmer
       intake landed: *"When you pulled in the Simmer menus you don't appear to
       have used things like the EXIF data for when the photos were taken, where
@@ -7,6 +8,23 @@
       dishes, menus, restaurants, recipes, ingredients etc. Do we need a tool or
       guard or something to ensure all the relevant data is harvested,
       provenance recorded, historical data kept etc?"*
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** **no question here is
+  waiting on the owner, and no photo is to be imported.** He settled both:
+  - All three measures, tool then guard then a provenance block (picks,
+    2026-09-07 03:56 UTC, session `5629d02b`).
+  - The photos: *"C: fingerprints + private backup (Recommended)"* (a pick,
+    2026-09-28 03:41 UTC, session `40d6dea4`), built and closed as
+    [`310`](310-evidence-by-fingerprint-originals-backed-up-privately.md).
+
+  ✅ **Closed 2026-12-27 (work run `6440e5aa`).** The one leftover, the message in
+  `tools/check_provenance.py` saying the strip-or-refuse rule did not exist yet, is
+  corrected (that rule is ADR 0128).
+
+  The third measure mostly exists already, in
+  `data/intake/menu-sources.json`: capture date, device and fingerprint for 107
+  files, 103 of which carry GPS. If a session finds something it lacks, that is
+  its own item. Everything below is history.
+
   ✅ **PARTS (1)–(3) DONE 2026-09-28 (session `40d6dea4`, PR #46, `7a0a647`,
   ADR 0128); claim released.** `tools/strip_exif.py` strips to an allowlist and
   proves each output from the written bytes or refuses it; `tools/check_images.py`
@@ -21,10 +39,11 @@
   impact analysis the owner ruled option C, fingerprints in the public
   record and originals backed up privately to Google Drive. That work is
   `310`. The reply noted below is kept for the record only.
-  🎯 **OWNER REPLY 2026-09-28, re-briefed on the 1.84 GB:** *"I've already
+  ~~🎯~~ **OWNER REPLY 2026-09-28, re-briefed on the 1.84 GB:** *"I've already
   answered this question."* Read as: the 2026-09-09 ruling stands, commit
-  ALL 404 stripped files, now informed of the size. **Confirm that reading
-  in one line before executing** — it is irreversible on a public repo, and
+  ALL 404 stripped files, now informed of the size. ~~**Confirm that reading
+  in one line before executing**~~ (superseded: do not
+  import) — it is irreversible on a public repo, and
   the reply could also mean his earlier "help me understand" answer.
   The stripped copies wait in the gitignored `evidence-stripped/` (406
   files, 1.7 GB), kept OUT of `intake/` so the intake tools do not read

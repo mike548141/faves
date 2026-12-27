@@ -93,18 +93,18 @@
      row. ADR 0087 and 0170 record his "no setting per kind of measure"; this
      keeps it, and the row names say what each one changes, so a mismatch is
      visible rather than a matrix.
-  4. **Currency's Local follows the chosen region** instead of the device:
-     pick United Kingdom and leave currency on Local, and prices read in GBP.
-     A chosen currency still wins. Language stays its own choice (he wrote
-     "Language and locale": two things).
+  4. ~~**Currency's Local follows the chosen region** instead of the device.~~
+     **No longer recommended (2026-12-27); see question 2 below.** Language stays
+     its own choice (he wrote "Language and locale": two things).
   5. **Storage: the same field, a wider vocabulary, no migration.** `units`
      keeps `local`, `metric` and `imperial` with today's meaning (metric is the
      metric row, imperial the US row), and gains region codes (`GB` first). No
      stored value changes, so backup, import and sync need no step.
      `STORE_SCHEMA.settings` goes 1 → 2, because a build that cannot read `GB`
      resets it to `local` and would sync that back (the same reason 0177 and
-     0178 bumped). The pause costs nothing extra: every copy written since
-     2026-12-20 already pauses builds older than that (`profiles: 2`).
+     0178 bumped). ~~The pause costs nothing extra.~~ That held only on
+     2026-12-20: a device updated since then would pause once more, until it
+     updates again.
   6. **Rows to start with: the three the table already knows** (metric, GB,
      US). Canada and Ireland stay on the metric row until somebody checks them
      (`020` names both as untested); adding a row later is one line and a test.
@@ -116,12 +116,40 @@
   (an older build carries it unread while changing `units`, and the two
   silently disagree).
 
-  🎯 **Owed asks, not put to him yet (headless run):**
-  - **A. The design above, as a whole:** region instead of units, one table,
-    a new kind decided once per row. Recommended: yes.
-  - **B. Per-kind override** (a British reader who wants °F): recommended no,
-    as he ruled before; a yes needs its own Settings design.
-  - **C. Currency's Local follows the chosen region**: recommended yes.
-  - **D. The pause** (`settings: 2`, older builds show "Update Faves"):
-    recommended yes; free after tonight's `profiles: 2`.
+  ## 🎯 Two questions for the owner
 
+  **Re-checked 2026-12-27 (work run `6440e5aa`); not put to him yet.** The code
+  still matches the finding above.
+
+  **1. In Settings, should "Units" become "Region", so you pick a country and get
+  what people there use?**
+  - **(a) Yes:** *Local*; *New Zealand, Australia and most of the world (km, °C,
+    grams)*; *United Kingdom (miles, °C, grams)*; *United States (miles, °F,
+    cups)*. `[M]` plus an ADR.
+  - **(b) No.** A reader whose country is guessed wrong still cannot choose
+    Britain's mix.
+  - **Recommended: (a).** The larger gain is behind it: each new kind of measure
+    is decided once per region, in one table, which ends the repeat questions he
+    describes.
+  - 🚩 **Tell him that (a) reverses something he agreed to.** On 2026-08-17 he said
+    *"I agree"* to a shape that included "UK an outcome and never a choice"
+    ([`030`](030-18d-units-resolve-as-region-usage-not-one-word.md)). His ask
+    above invites the change, but he should know. It also settles the unactioned
+    2026-09-09 pick on
+    [`020`](020-gb-imperial-rewrites-oven-temperatures-to-f.md), which was given
+    on a wrong brief.
+
+  **2. If you pick United Kingdom for the miles while standing in Wellington,
+  should menu prices turn into pounds?**
+  - **(a) Yes, prices follow the chosen region.** What the proposal first
+    recommended.
+  - **(b) No, currency stays "where I am" unless you choose one.** No work.
+  - **Recommended: (b).** The code defines Local as *wherever I am right now*, so
+    a traveller sees the money the till takes. Tying it to a choice about units
+    would convert prices nobody asked to convert.
+
+  **Not questions:**
+  - One setting per kind of measure is already ruled out (ADR 0087, *"no setting
+    per kind of measure"*). Do not re-ask it.
+  - The sync pause (`settings: 2`) is a consequence to tell him about, not a
+    choice.

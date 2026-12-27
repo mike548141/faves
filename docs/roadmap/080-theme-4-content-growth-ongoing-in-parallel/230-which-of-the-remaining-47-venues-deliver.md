@@ -1,53 +1,43 @@
-- [ ] 🎯 **Which of the remaining 47 venues deliver?**
+- [ ] 🎯 **Which of the other 55 places deliver?**
       `[S][data][owner-input]` — opened 2026-09-09 by the Delivery filter
       ([ADR 0117](../../decisions/0117-a-door-is-declared-never-derived.md)),
       which shipped the option the owner asked for and can only answer for the
-      venues the corpus can evidence.
+      places the corpus can evidence.
 
-      **Where it stands: 10 of 57 venues declare the door.** Each was read once
-      from an `ordering` link in its own record naming a courier — Uber Eats,
-      DoorDash, Delivereasy, Easy Eats, or Pizza Hut's own delivery page.
+      **Re-checked 2026-12-27 (work run `6440e5aa`):** this said 10 of 57 and
+      47 silent. It is **10 of 65 marked, 55 silent**: 8 food trucks, 10 places
+      with no menu yet, and 37 others. The nine with an *"order on our site"*
+      link are all still unmarked.
 
-      🛑 **The other 47 are SILENCE, not a no.** The filter treats them as
-      not-delivering because that is the only safe reading, and being told a
-      place delivers when it does not is the expensive direction to be wrong —
-      a reader rings a shop and is told no. But silence is what the record
-      holds, so nothing here is a finding about those venues.
+      🛑 **The 55 are SILENCE, not a no.** The filter treats them as
+      not-delivering because the other mistake is worse: a reader rings a shop
+      and is told no. Nothing here is a finding about those places.
 
-      They split into two groups that want different answers:
+      🎯 **One question.** The Delivery filter finds 10 places. May Claude read
+      the other places' own websites and mark the ones that say they deliver?
+      - **Yes, every place with its own website** (39, trucks left out;
+        recommended). Marked only where the site says so, and silence stays
+        unmarked, so it should not produce a false yes. Some deliver and don't
+        say.
+      - **Only the nine with an online-ordering link:** `crepes-a-go-go` ·
+        `dragonfly` · `gong-cha` · `pandan-asian-cuisine` ·
+        `rock-yard-restaurant` · `rs-satay-noodle-house` ·
+        `satay-kingdom-cafe` · `sushi-bi` · `the-catch-sushi-bar`. Quicker, and
+        leaves most of the gap.
+      - **Leave it.** Someone choosing Delivery keeps seeing 10 places.
 
-      **1. Nine venues whose ordering link is ambiguous** — `crepes-a-go-go` ·
-      `dragonfly` · `gong-cha` · `pandan-asian-cuisine` · `rock-yard-restaurant`
-      · `rs-satay-noodle-house` · `satay-kingdom-cafe` · `sushi-bi` ·
-      `the-catch-sushi-bar`. Every one says *"Order on our site"*, *"Order
-      direct"* or the shop's own storefront name, and **nothing in the record
-      says whether that order arrives at your door or waits on the counter.**
-      These are the cheap ones: each is one page-load to settle, and the page is
-      already linked from the record. `rock-yard-restaurant`'s URL ends
-      `/order-pickup`, which is suggestive and is **not** on its own proof that
-      the venue never delivers — a shop can take pickup orders online and
-      deliveries by phone.
+      It is his to say because menu content is owner-supplied or owner-directed
+      (`CLAUDE.md`). His words on this filter (2026-09-09, session `7c08e642`)
+      asked for the option, not for how to fill it.
 
-      **2. Thirty-eight venues with no ordering link at all.** No evidence
-      either way. Several are obvious noes by kind — a brewery taproom, the
-      Sprig + Fern chain — and several are likely yeses that simply have never
-      been recorded.
-
-      🎯 **THE OWNER CALL, and it is why this is not just a fetch item.** Menu
-      content here is owner-supplied or owner-directed and never harvested on a
-      hunch (CLAUDE.md). Reading nine links already in the record is arguably
-      inside that, since we put them there. Going out and establishing 38
-      venues' delivery arrangements is **not**, and it is not this item's to
-      start. Three shapes he could pick:
-      - **direct the nine** — settle the ambiguous links only, no new fetching;
-      - **direct a sweep** — name the venues, or say "all of them", and it
-        becomes an ordinary content-growth fetch;
-      - **leave it** — the filter answers for 10 places and grows as venues
-        arrive, which is honest and is the resting state.
+      🔎 **One needs no answer.** Abrakebabra's own home page, saved 2026-10-16
+      on his direction for `200/180`, says *"We now have delivery and online
+      ordering options available"* and names Uber Eats, Delivereasy and
+      DoorDash. A session can mark it from the saved page. The saved pages for
+      The Catch and Satay Kingdom do not settle those two.
 
       ⚠️ **Do not "fix" this by deriving the answer.** ADR 0117 §2 rejects
       deriving delivery from a dish's `prices.delivery` and from the raw
-      `ordering` list, and the second is the one that will look tempting to a
-      session reading this item: `ordering` is right there and it is already
-      structured. It mixes couriers with pickup links, which is the whole reason
-      group 1 exists.
+      `ordering` list. The second will look tempting: it is right there and
+      already structured. It mixes couriers with pickup links, which is why the
+      nine above are unmarked.

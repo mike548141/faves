@@ -3,7 +3,8 @@
   own NZ product photography, ADR 0053, provenance in `data/images/`; **c/d stay
   open**: the record still has no allergen or dietary tags and no prices) —
   added 2026-07-23 as
-  a 5-branch listing with the enduring menu (items only; **prices "varies"** —
+  a 5-branch listing (6 since 2026-10-17, `080/130`) with
+  the enduring menu (items only; **prices "varies"** —
   not published per-store, so null, no fabrication). Remaining, all content (no
   code): (a) ✅ **dev-time geocode the branches** — **done 2026-08-09**
   (wt: faves-coord-audit), so it now shows in Near-me **and the contact card
@@ -45,9 +46,19 @@
   dishes were read, and nothing was tagged or inferred from a dish's name
   (*"not stated" ≠ free-of*). Search snippets, unverified, say it marks
   **P** (present) and **M** (may be present).
-  🎯 **Owner ask:** save that PDF from a normal browser into
-  `intake/menus/` in the primary checkout. A session can then read each of
-  the 41 rows, tag the *present* allergens only, and cite the document and
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** still true. The PDF answers an
+  automated request with HTTP 403, and no copy is in the intake folder.
+
+  🎯 **An errand, not a decision.** McDonald's publishes a sheet of what is in
+  each item but blocks Claude from opening it. Any one of:
+  - **Save the PDF** from a normal browser into `intake/menus/` in the primary
+    checkout.
+  - **Say yes to a session opening that one page** in the Claude browser
+    window, read only.
+  - **Leave it**, and 41 dishes keep showing no allergen information.
+
+  Recommended: either of the first two. A session can then read each of the 41
+  rows, tag the *present* allergens only, and cite the document and
   its date. *May be present* rows go in the dish's `trace` list with
   `traceSource` naming the matrix (ADR 0136), never as a tag.
 

@@ -1,12 +1,35 @@
-- [ ] **36b — the quantity used at this step** `[L][schema][data]` 🎯
+- [~] **36b — the quantity used at this step** `[L][schema][data]`
+
+(claimed 2026-12-27-2254 UTC, session 6440e5aa, worktree
+faves-qr-6440-allergens)
+
+**Re-checked 2026-12-27 (work run `6440e5aa`): the question is answered by
+measurement, and nothing is left to ask the owner.** The question left was whether
+a hand pass over the recipes is worth it for lines split across two steps.
+- All 20 published recipes were read (100 steps, 165 ingredient lines). **Exactly
+  one splits a measured ingredient across steps:** Liège Waffles, 2¾ cups flour,
+  "1 cup of flour" in step 1 and "the remaining flour" in step 2.
+- Near misses that need nothing: the hotcakes (extra butter for frying, no amount
+  given), the tiramisu (biscuits in two layers), and the orange and plum cakes,
+  which split inside one step ("half", "a third").
+- **The fix is one sentence, not a schema.** If step 2 says "the remaining 1¾ cups
+  of flour", the shipped code (ADR 0179) scales it: 3½ cups at 2×, ⅞ cup at ½×.
+  Tried in the module on 2026-12-27, not in a browser. The amounts fixture has to
+  change with it.
+- A schema (`steps[].uses`) would be `[L]` for that one sentence. Reopen the idea
+  only if a recipe arrives that words cannot handle.
+
+Everything below is the history. Its counts ("23 recipes", "184 lines") and its
+"shipped" paragraph are from before 17c.
 
 The owner's example: *"lets say a recipe called for 2 cups of sugar in total,
 but only 1 cup is used at this step… show just the 1 cup."*
 
-Shipped today: the step shows the lines it names, at the recipe's **stated**
-quantity. Correct whenever an ingredient is used all at once — which is every
-case in the current corpus — and an overstatement when a recipe splits one line
-across two steps.
+~~Shipped today: the step shows the lines it names, at the recipe's **stated**
+quantity.~~ Superseded 2026-12-27 by 17c (ADR 0179): a step carries the amount of
+an ingredient the recipe uses once, at the reader's scale, and says nothing where
+a line is split. ~~Every case in the current corpus uses an ingredient all at
+once.~~ One does not (above).
 
 **Not shipped, because it does not exist.** `ingredients` is a flat list of
 free-text lines; `steps` is a flat list of sentences; nothing links the two and
@@ -60,14 +83,15 @@ would also be wrong. Hence both, said here.
 
 🛑 **The bracket stays `- [ ]`** — nothing in 36b is built, and the `[L]` data
 pass over all 23 recipes with a method is untouched.
-🎯 **The 🎯 on the title line is left standing deliberately.** This item has
-never been ruled on: it proposes a schema change (`steps[].uses`) plus a hand
-pass over the whole recipe corpus, and that is a genuine owner call that nobody
-has put to him. This pass verified the item's facts; it did not answer its
-question.
+~~**The 🎯 on the title line is left standing deliberately.**~~ Retired 2026-12-27
+(see the top). As it stood on 2026-09-09: this item has never been ruled on. It
+proposes a schema change (`steps[].uses`) plus a hand pass over the whole recipe
+corpus, and that is a genuine owner call that nobody has put to him.
+This pass verified the item's facts; it did not answer its question.
 
 📎 **2026-12-27 (work run `6440e5aa`).** 17c shipped without this schema (ADR 0179):
 a step now carries the amount of an ingredient the recipe uses once. What is left
 for 36b is exactly the owner's example, one line split across two steps, where the
-page deliberately says nothing today. The question to him is therefore smaller than
-it was: is a hand pass over the recipes worth it for the split lines alone?
+page deliberately says nothing today. ~~The question to him is therefore smaller than
+it was: is a hand pass over the recipes worth it for the split lines alone?~~
+Measured since: one line in one recipe, so no (see the top).

@@ -2,8 +2,24 @@
       `[L][constraint][design][js]` — owner-raised 2026-11-14: *"This might be
       a feature that drives user notifications eg the food truck has just
       announced it's going to be at location ____ from 11am until 3pm today."*
-      ⚑ Two owner rulings inside it, one of them a floor-level confirm.
+      One owner question inside it, and a floor-level confirm if he says yes.
       <!-- datescan:allow: the owner's verbatim example of the feature — quoted product vocabulary, not a dated claim -->
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** still open, and **not ready to
+  ask**: no truck in the data has given us an announcement or a schedule, so
+  there is nothing to send. One fact below has moved: since 2026-10-02 the sync
+  Worker keeps its copies in a Durable Object, with KV as a mirror
+  (`510/410`).
+
+  🎯 **One question, for when a truck really announces something.** Should Faves
+  send a notification to phones that are not open? That needs a server holding a
+  list of phones, which Faves has avoided.
+  - **Show it in the app only** (recommended). No permission, no server; reaches
+    only people who open the app.
+  - **Send every announcement to every phone**, and let the phone filter. The
+    server never learns who follows what; every phone wakes for every truck.
+  - **Let a phone follow a truck.** Fewer wake-ups; the server learns which
+    trucks each phone follows.
 
   **Split the ask in two, because the halves have different bars.**
   *Carrying* the announcement — the truck's spot for today is in its record
