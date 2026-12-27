@@ -80,7 +80,7 @@ test("isAnywhere: every near miss is NOT the wildcard", () => {
 test("isAnywhereBranch: the raw declaration and its normalised form both read as anywhere", () => {
   assert.equal(isAnywhereBranch({ address: WILDCARD() }), true);
   assert.equal(isAnywhereBranch({ address: null, anywhere: true }), true);
-  assert.equal(isAnywhereBranch({ address: "1 High St" }), false); // leakscan:allow:nz-address: synthetic fixture; no such venue
+  assert.equal(isAnywhereBranch({ address: "1 High St" }), false); // leakscan:allow:nz-address: invented, no such venue
   assert.equal(isAnywhereBranch({ address: null }), false, "null is 'not captured', never 'anywhere'");
   assert.equal(isAnywhereBranch(null), false);
 });
@@ -94,7 +94,7 @@ test("normaliseBranch: the wildcard becomes no address + the flag, and the input
 });
 
 test("normaliseBranch: an ordinary branch comes back as the SAME object", () => {
-  const b = { label: "Melling", id: "melling", address: "1 Melling Rd", lat: -41.2, lng: 174.9 }; // leakscan:allow:nz-address: synthetic fixture; no such venue
+  const b = { label: "Melling", id: "melling", address: "1 Melling Rd", lat: -41.2, lng: 174.9 }; // leakscan:allow:nz-address: invented, no such venue
   assert.equal(normaliseBranch(b), b);
 });
 
@@ -156,7 +156,7 @@ test("summary: the thinned branch keeps the flag (so home can tell anywhere from
     label: "Anywhere",
     anywhere: true,
   });
-  assert.deepEqual(thinBranch({ label: "Melling", address: "1 Melling Rd", lat: 1, lng: 2 }), { // leakscan:allow:nz-address: synthetic fixture; no such venue
+  assert.deepEqual(thinBranch({ label: "Melling", address: "1 Melling Rd", lat: 1, lng: 2 }), { // leakscan:allow:nz-address: invented, no such venue
     label: "Melling",
     lat: 1,
     lng: 2,

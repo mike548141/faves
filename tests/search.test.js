@@ -170,8 +170,8 @@ const WIDE = [
     area: "Tawa",
     city: "Wellington",
     cuisine: ["Cafe"],
-    address: "5 Cuba Street, Tawa", // leakscan:allow:nz-address: synthetic fixture; no such venue
-    phone: "04 232 1234", // leakscan:allow:nz-phone: synthetic test fixture, not a real line
+    address: "5 Cuba Street, Tawa", // leakscan:allow:nz-address: invented, no such venue
+    phone: "04 232 1234", // leakscan:allow:nz-phone: invented, not a real line
     orderMode: ["takeaway", "dine-in"],
     menu: [
       {
@@ -198,9 +198,9 @@ test("finds a place by city", () => {
 });
 
 test("finds a place by phone number, however it is punctuated", () => {
-  assert.equal(hit("232 1234").places.total, 1, "as written"); // leakscan:allow:nz-phone: synthetic fixture
-  assert.equal(hit("042321234").places.total, 1, "run together"); // leakscan:allow:nz-phone: synthetic fixture
-  assert.equal(hit("04-232-1234").places.total, 1, "hyphenated"); // leakscan:allow:nz-phone: synthetic fixture
+  assert.equal(hit("232 1234").places.total, 1, "as written"); // leakscan:allow:nz-phone: invented
+  assert.equal(hit("042321234").places.total, 1, "run together"); // leakscan:allow:nz-phone: invented
+  assert.equal(hit("04-232-1234").places.total, 1, "hyphenated"); // leakscan:allow:nz-phone: invented
 });
 
 test("finds a place by service", () => {
@@ -373,7 +373,7 @@ test("says a place hit found by city has no visible field to highlight", () => {
 });
 
 test("says a place hit found by phone has no visible field to highlight", () => {
-  const [hitPhone] = hit("232 1234").places.items; // leakscan:allow:nz-phone: synthetic fixture, not a real line
+  const [hitPhone] = hit("232 1234").places.items; // leakscan:allow:nz-phone: invented, not a real line
   assert.equal(hitPhone.matchField, "phone");
   assert.equal(hitPhone.matchText, null);
 });

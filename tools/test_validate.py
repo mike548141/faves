@@ -1887,14 +1887,14 @@ SOURCE_CASES = {
             "error", r"locations\[0\]: a branch that is anywhere cannot also have lat",
         ),
         "the wildcard branch with a phone": (
-            lambda s: s.replace(_ANYWHERE, _ANYWHERE + ',\n      "phone": "+64 4 000 0000"', 1),  # leakscan:allow:nz-phone: synthetic fixture, not a real line
+            lambda s: s.replace(_ANYWHERE, _ANYWHERE + ',\n      "phone": "+64 4 000 0000"', 1),  # leakscan:allow:nz-phone: invented, not a real line
             "error", r"locations\[0\]: a branch that is anywhere cannot also have phone",
         ),
         # The hard rule: no home address of a person, anywhere. A recipe
         # collection's branches are houses; a shipped one is precached onto
         # every phone. A REAL-looking address is refused, not just odd ones.
         "a real street address on a recipe collection's branch": (
-            lambda s: s.replace(_ANYWHERE, '      "address": "1 Example Street, Exampletown"', 1),  # leakscan:allow:nz-address: synthetic fixture; no such street
+            lambda s: s.replace(_ANYWHERE, '      "address": "1 Example Street, Exampletown"', 1),  # leakscan:allow:nz-address: invented, no such street
             "error", r"locations\[0\]: a recipe collection's shipped branch must be \{\"anywhere\": true\}",
         ),
         "the branch's address removed — absence is not the wildcard": (
@@ -1996,7 +1996,9 @@ SOURCE_CASES = {
         # branch declaring it would read as "we have no address" in a voice
         # that hides the gap.
         "the wildcard on a restaurant's branch": (
-            lambda s: s.replace('"address": "5 Melling Road, Lower Hutt 5010",', '"address": {"anywhere": true},', 1),  # leakscan:allow:nz-address: a public venue's shop address, already in its record
+            # Matched by shape, not by its text: the address is a real shop's, so
+            # quoting it here would need a personal-data marker (340/350).
+            lambda s: re.sub(r'"address": "[^"]*Lower Hutt[^"]*",', '"address": {"anywhere": true},', s, count=1),
             "error", r"locations\[0\]: address \{\"anywhere\": true\} is only for a recipe collection",
         ),
         "a branch with no id at all": (

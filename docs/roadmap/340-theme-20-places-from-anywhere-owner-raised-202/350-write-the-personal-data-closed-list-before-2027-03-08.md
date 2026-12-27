@@ -1,11 +1,21 @@
-- [~] 🚩 **Write the closed list of this repo's personal-data exceptions
+- [x] 🚩 **Write the closed list of this repo's personal-data exceptions
       (`PERSONAL-DATA.md` under `docs/`), before atelier's `pdlistscan`
       blocks on 2027-03-08** `[M][docs]` — found 2026-11-13 by an estate
       health sweep session at the pin bump to `2a6d7a4`.
 
-  (claimed 2026-12-27-1148 UTC, session 6440e5aa, worktree
-  faves-qr-6440-main: begin the twelve fixture markers' reasons with
-  `invented`, atelier's answer to the hand-up)
+  ✅ **Done 2026-12-27 (work run `6440e5aa`).** Atelier answered the hand-up
+  (its `320/1020`, 2026-12-13): in a test file, a marker whose reason begins
+  with the word `invented` is counted and is not a finding. Eleven of the
+  twelve now begin that way. The twelfth was not invented: it quoted a real
+  shop's address to edit that record in a mutation test, so
+  `tools/test_validate.py` now finds the line by its shape and quotes nothing.
+  `pdlistscan` reads clean (0 findings, 11 invented markers), well before
+  2027-03-08.
+  - Beside it: `.leakscanbinaries`' 93 short digests were widened to the whole
+    SHA-256, each checked against the old prefix, because a short one stops
+    being accepted on 2027-03-15.
+  - Still the owner's, and not blocking: the hosting account name (below) has
+    no entry in this repo's list.
 
   (released 2026-12-05-1401 by work run `1523cc47`, on the owner's pick
   below: claimed 2026-11-24-0947 by session f9ee6733, whose run closed the
