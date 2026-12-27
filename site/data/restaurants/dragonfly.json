@@ -92,7 +92,8 @@
           "price": 22.5,
           "tags": [
             "contains-soy",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-soy": "The menu says “soy”.", "contains-egg": "The menu says “mayo” — an egg emulsion."}
         },
@@ -208,7 +209,8 @@
           "tags": [
             "v",
             "vg",
-            "contains-soy"
+            "contains-soy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-soy": "The menu says “miso”."}
         },
@@ -264,7 +266,8 @@
           "desc": "Slow roasted with black vinegar, chilli, sweet soy, shredded bok choy, daikon, and candied coconut.",
           "price": 48,
           "tags": [
-            "contains-soy"
+            "contains-soy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-soy": "The menu says “soy”."}
         },
@@ -371,9 +374,10 @@
           "tags": [
             "v",
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-sesame"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Donuts” — a wheat bakery item.", "contains-soy": "The menu says “miso”."}
+          "tagNotes": {"contains-gluten": "The menu says “Donuts” — a wheat bakery item.", "contains-soy": "The menu says “miso”.", "contains-sesame": "The menu says “furikake” — furikake is a seaweed and sesame seasoning."}
         },
         {
           "name": "Dark Chocolate + Vietnamese Coffee Mousse",
@@ -384,7 +388,8 @@
             "gf",
             "v",
             "contains-egg",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy"
           ]
         }
       ]

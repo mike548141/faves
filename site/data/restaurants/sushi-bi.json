@@ -181,7 +181,9 @@
           "dishId": "crispy-chicken-maki",
           "desc": "Crispy chicken with carrot and lettuce.",
           "price": 1.8,
-          "tags": []
+          "tags": [
+            "contains-gluten"
+          ]
         },
         {
           "name": "Avocado + Mixed Vegetables Maki",
@@ -233,7 +235,8 @@
           "desc": "Seaweed salad with mixed vegetables.",
           "price": 1.8,
           "tags": [
-            "v"
+            "v",
+            "contains-sesame"
           ]
         },
         {
@@ -277,7 +280,8 @@
           "price": 1.8,
           "tags": [
             "contains-shellfish",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Prawn”.", "contains-dairy": "The menu says “Cream”."}
         }
@@ -315,7 +319,8 @@
           "price": 2.5,
           "tags": [
             "spicy-1",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion."}
         },
@@ -450,8 +455,10 @@
           "desc": "Bean curd pocket filled with sushi rice.",
           "price": 2.4,
           "tags": [
-            "v"
-          ]
+            "v",
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “Inari”."}
         },
         {
           "name": "Gluten Free Inari",
@@ -460,8 +467,10 @@
           "price": 2.4,
           "tags": [
             "v",
-            "gf"
-          ]
+            "gf",
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “Inari”."}
         },
         {
           "name": "Inari Boat with Kanikama and Tobiko",
@@ -508,8 +517,12 @@
           "desc": "Hand made octopus balls — Willis Street store only.",
           "price": 1.5,
           "tags": [
-            "contains-shellfish"
-          ]
+            "contains-shellfish",
+            "contains-gluten",
+            "contains-fish",
+            "contains-egg"
+          ],
+          "tagNotes": {"contains-shellfish": "The menu says “Takoyaki”.", "contains-gluten": "The menu says “Takoyaki” — cooked in a wheat-flour batter.", "contains-fish": "The menu says “Takoyaki” — miso soup and agedashi are made on dashi, a bonito stock."}
         }
       ]
     },
@@ -545,7 +558,8 @@
           "desc": "3 crispy prawn, 4 prawn maki with avocado topping, 11 nigiri of your choice, 3 prawn nigiri.",
           "price": 90.0,
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “prawn”."}
         },
@@ -580,9 +594,11 @@
           "desc": "2 inari boats, 2 avocado nigiri, 22 assorted maki, 2 inari, 8 pieces of prawn.",
           "price": 85.0,
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-soy",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “prawn”."}
+          "tagNotes": {"contains-shellfish": "The menu says “prawn”.", "contains-soy": "The menu says “inari”."}
         }
       ]
     }

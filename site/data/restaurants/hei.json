@@ -350,7 +350,8 @@
           "price": 18,
           "tags": [
             "gf",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."}
         },
@@ -416,9 +417,11 @@
           "price": 17,
           "tags": [
             "v",
-            "contains-egg"
+            "contains-egg",
+            "contains-soy",
+            "contains-sesame"
           ],
-          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion."}
+          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-soy": "The menu says “ponzu” — the sauce is soy-based.", "contains-sesame": "The menu says “furikake” — furikake is a seaweed and sesame seasoning."}
         },
         {
           "name": "Assam Fish",
@@ -437,7 +440,10 @@
           "dishId": "galbi-beef-short-ribs",
           "desc": "12 hour slow cooked beef short ribs, finished on the grill",
           "price": 27,
-          "tags": []
+          "tags": [
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “Galbi” — the sauce is soy-based."}
         },
         {
           "name": "XO Eggplant",
@@ -469,8 +475,10 @@
           "price": 25,
           "tags": [
             "gf",
-            "vg"
-          ]
+            "vg",
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “bean curd”."}
         },
         {
           "name": "Kung Pao Tofu",
@@ -491,7 +499,8 @@
           "desc": "Stir-fried sirloin, onion, celery, zucchini, mushroom with spicy & tangy Yuxiang sauce",
           "price": 29,
           "tags": [
-            "spicy-1"
+            "spicy-1",
+            "contains-soy"
           ]
         },
         {
@@ -533,9 +542,10 @@
             "vg-option",
             "contains-shellfish",
             "contains-pork",
-            "contains-soy"
+            "contains-soy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “oyster”.", "contains-pork": "The menu says “char siu”.", "contains-soy": "The menu says “soy”."}
+          "tagNotes": {"contains-shellfish": "The menu says “oyster”.", "contains-pork": "The menu says “char siu”.", "contains-soy": "The menu says “soy”.", "contains-gluten": "The menu says “Shanghai Noodles” — a wheat noodle."}
         },
         {
           "name": "Peking Duck",
@@ -576,7 +586,8 @@
           "price": 13,
           "tags": [
             "contains-egg",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-sesame": "The menu says “sesame”."}
         },
@@ -588,7 +599,8 @@
           "tags": [
             "contains-fish",
             "contains-egg",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-fish": "The menu says “fish”.", "contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-sesame": "The menu says “sesame”."}
         },
@@ -598,9 +610,10 @@
           "desc": "Eggplant & tofu, pickles with vegan mayo and salad on a pumpkin bao",
           "price": 13,
           "tags": [
-            "contains-soy"
+            "contains-soy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-soy": "The menu says “tofu”."}
+          "tagNotes": {"contains-soy": "The menu says “tofu”.", "contains-gluten": "The menu says “bao”."}
         }
       ]
     },
@@ -617,7 +630,8 @@
           "tags": [
             "gf-option",
             "contains-peanuts",
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-fish"
           ],
           "tagNotes": {"contains-peanuts": "The menu says “peanuts”.", "contains-shellfish": "The menu says “Prawn”."}
         },
@@ -639,9 +653,10 @@
           "price": 27,
           "tags": [
             "gf",
-            "contains-pork"
+            "contains-pork",
+            "contains-shellfish"
           ],
-          "tagNotes": {"contains-pork": "The menu says “Pork”."}
+          "tagNotes": {"contains-pork": "The menu says “Pork”.", "contains-shellfish": "The menu says “krupuk” — krupuk are prawn crackers."}
         }
       ]
     },
@@ -668,7 +683,8 @@
           "price": 14,
           "tags": [
             "contains-nuts",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-nuts": "The menu says “almond”.", "contains-dairy": "The menu says “Panna Cotta” — the sauce is cream- or butter-based."}
         },
@@ -719,8 +735,10 @@
           "desc": "With ponzu mayo",
           "price": 4,
           "tags": [
-            "vg"
-          ]
+            "vg",
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “ponzu” — the sauce is soy-based."}
         },
         {
           "name": "Fried Mantou (Buns)",
@@ -766,7 +784,15 @@
           "dishId": "weekly-special-c",
           "desc": "With cauli crunch and Sichuan spicy won tons",
           "price": 20,
-          "tags": []
+          "tags": [
+            "contains-gluten",
+            "contains-pork",
+            "contains-shellfish",
+            "contains-soy",
+            "contains-egg",
+            "contains-sesame"
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “won tons” — won ton wrappers are wheat."}
         },
         {
           "name": "Weekly Special D",
@@ -774,7 +800,9 @@
           "desc": "With spring roll & won ton soup",
           "price": 20,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-pork",
+            "contains-shellfish"
           ],
           "tagNotes": {"contains-gluten": "The menu says “spring roll” — a wheat-flour wrapper."}
         }
@@ -805,9 +833,10 @@
             "vg-option",
             "contains-shellfish",
             "contains-pork",
-            "contains-soy"
+            "contains-soy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “oyster”.", "contains-pork": "The menu says “char siu”.", "contains-soy": "The menu says “soy”."},
+          "tagNotes": {"contains-shellfish": "The menu says “oyster”.", "contains-pork": "The menu says “char siu”.", "contains-soy": "The menu says “soy”.", "contains-gluten": "The menu says “Shanghai Noodles” — a wheat noodle."},
           "dishId": "shanghai-noodles-lunch"
         },
         {
@@ -818,9 +847,10 @@
           "tags": [
             "contains-shellfish",
             "contains-pork",
-            "contains-soy"
+            "contains-soy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “oyster”.", "contains-pork": "The menu says “Char Siu”.", "contains-soy": "The menu says “soy”."}
+          "tagNotes": {"contains-shellfish": "The menu says “oyster”.", "contains-pork": "The menu says “Char Siu”.", "contains-soy": "The menu says “soy”.", "contains-gluten": "The menu says “Won Ton” — won ton wrappers are wheat."}
         },
         {
           "name": "Singapore Fried Noodles",
@@ -830,9 +860,10 @@
           "tags": [
             "contains-shellfish",
             "contains-pork",
-            "contains-egg"
+            "contains-egg",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “shrimp”.", "contains-pork": "The menu says “char siu”.", "contains-egg": "The menu says “egg”."}
+          "tagNotes": {"contains-shellfish": "The menu says “shrimp”.", "contains-pork": "The menu says “char siu”.", "contains-egg": "The menu says “egg”.", "contains-soy": "The menu says “char siu” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Pad Thai",
@@ -857,9 +888,10 @@
             "vg-option",
             "contains-shellfish",
             "contains-pork",
-            "contains-egg"
+            "contains-egg",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “shrimp”.", "contains-pork": "The menu says “char siu”.", "contains-egg": "The menu says “eggs”."}
+          "tagNotes": {"contains-shellfish": "The menu says “shrimp”.", "contains-pork": "The menu says “char siu”.", "contains-egg": "The menu says “eggs”.", "contains-soy": "The menu says “char siu” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Char Siu Rice",
@@ -984,9 +1016,11 @@
           "price": 15,
           "tags": [
             "v",
-            "contains-egg"
+            "contains-egg",
+            "contains-soy",
+            "contains-sesame"
           ],
-          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion."},
+          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-soy": "The menu says “ponzu” — the sauce is soy-based.", "contains-sesame": "The menu says “furikake” — furikake is a seaweed and sesame seasoning."},
           "dishId": "cauli-crunch-lunch"
         },
         {
@@ -1021,7 +1055,8 @@
           "price": 17,
           "tags": [
             "gf",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."},
           "dishId": "typhoon-pork-ribs-lunch"
@@ -1043,8 +1078,10 @@
           "price": 10,
           "tags": [
             "vg",
-            "spicy-1"
+            "spicy-1",
+            "contains-soy"
           ],
+          "tagNotes": {"contains-soy": "The menu says “ponzu” — the sauce is soy-based."},
           "dishId": "mala-fries-lunch"
         }
       ]
@@ -1074,7 +1111,8 @@
           "price": 12,
           "tags": [
             "contains-egg",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-sesame": "The menu says “sesame”."},
           "dishId": "heihei-lunch"
@@ -1086,7 +1124,8 @@
           "tags": [
             "contains-fish",
             "contains-egg",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-fish": "The menu says “fish”.", "contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-sesame": "The menu says “sesame”."},
           "dishId": "fresh-catch-lunch"
@@ -1096,9 +1135,10 @@
           "desc": "Eggplant & tofu, pickles with vegan mayo and salad on a pumpkin bao",
           "price": 12,
           "tags": [
-            "contains-soy"
+            "contains-soy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-soy": "The menu says “tofu”."},
+          "tagNotes": {"contains-soy": "The menu says “tofu”.", "contains-gluten": "The menu says “bao”."},
           "dishId": "vegan-lunch"
         }
       ]
@@ -1125,7 +1165,8 @@
           "price": 13,
           "tags": [
             "contains-nuts",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-nuts": "The menu says “almond”.", "contains-dairy": "The menu says “Panna Cotta” — the sauce is cream- or butter-based."},
           "dishId": "white-chocolate-panna-cotta-lunch"
@@ -1530,7 +1571,8 @@
           "desc": "Espresso, Soy Milk, Sweetened Condensed Milk",
           "price": 14,
           "tags": [
-            "contains-soy"
+            "contains-soy",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-soy": "The menu says “Soy”."}
         },
@@ -1655,7 +1697,10 @@
           "name": "Mochaccino",
           "dishId": "mochaccino",
           "price": 6,
-          "tags": [],
+          "tags": [
+            "contains-dairy"
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Mochaccino” — an espresso milk drink."},
           "addOns": [
             "milk"
           ]
@@ -1664,7 +1709,10 @@
           "name": "Hot Chocolate",
           "dishId": "hot-chocolate",
           "price": 6,
-          "tags": [],
+          "tags": [
+            "contains-dairy"
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Hot Chocolate” — made with milk, cream or butter."},
           "addOns": [
             "milk"
           ]

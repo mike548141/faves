@@ -269,9 +269,11 @@
             "spicy-1",
             "contains-egg",
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-nuts",
+            "contains-sesame"
           ],
-          "tagNotes": {"contains-egg": "The menu says “Eggs”.", "contains-dairy": "The menu says “ricotta”."}
+          "tagNotes": {"contains-egg": "The menu says “Eggs”.", "contains-gluten": "The menu says “ciabatta”.", "contains-dairy": "The menu says “ricotta”.", "contains-nuts": "The menu says “dukkah” — dukkah is ground nuts, seeds and spice.", "contains-sesame": "The menu says “dukkah” — dukkah is ground nuts, seeds and spice."}
         },
         {
           "name": "Winter Porridge",
@@ -337,7 +339,9 @@
           "dishId": "fried-chicken-chop",
           "desc": "Crispy fried whole chicken thigh, Japanese-style potato salad, grilled tomato.",
           "price": 24.0,
-          "tags": []
+          "tags": [
+            "contains-egg"
+          ]
         },
         {
           "name": "Curly Fries",
@@ -481,7 +485,8 @@
             "gf-option",
             "contains-shellfish",
             "contains-dairy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-fish"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid.", "contains-dairy": "The menu says “butter”.", "contains-gluten": "The menu says “bread”."}
         }
@@ -498,8 +503,10 @@
           "price": 14.0,
           "tags": [
             "v",
-            "gf"
-          ]
+            "gf",
+            "contains-egg"
+          ],
+          "tagNotes": {"contains-egg": "The menu says “Corn Fritter” — egg is in the batter, sponge or pastry."}
         },
         {
           "name": "Mixed Vegetable Cheese Frittata",
@@ -523,7 +530,7 @@
             "contains-dairy",
             "contains-pork"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “Brie”.", "contains-pork": "The menu says “Ham”."}
+          "tagNotes": {"contains-gluten": "The menu says “Panini”.", "contains-dairy": "The menu says “Brie”.", "contains-pork": "The menu says “Ham”."}
         },
         {
           "name": "Beef Pastrami Pita Pocket",
@@ -577,7 +584,8 @@
           "price": 15.0,
           "tags": [
             "contains-gluten"
-          ]
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “Focaccia”."}
         },
         {
           "name": "Bacon Turkish",
@@ -605,7 +613,8 @@
           "dishId": "falafel-wrap",
           "price": null,
           "tags": [
-            "v"
+            "v",
+            "contains-gluten"
           ],
           "needs": [
             {
@@ -667,7 +676,8 @@
             "v",
             "contains-nuts",
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
           "tagNotes": {"contains-nuts": "The menu says “Almond”.", "contains-gluten": "The menu says “Croissant”."}
         },
@@ -710,9 +720,10 @@
           "price": 5.8,
           "tags": [
             "v",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Muffin” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “Muffin” — a wheat bakery item.", "contains-egg": "The menu says “Muffin” — a cake batter is made with egg."}
         },
         {
           "name": "Raspberry Vegan Muffin",
@@ -732,9 +743,10 @@
           "price": 5.8,
           "tags": [
             "v",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Muffin” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “Muffin” — a wheat bakery item.", "contains-egg": "The menu says “Muffin” — a cake batter is made with egg."}
         },
         {
           "name": "Vegetarian Savoury Brioche",
@@ -785,8 +797,10 @@
           "price": 6.5,
           "tags": [
             "v",
-            "contains-gluten"
-          ]
+            "contains-gluten",
+            "contains-egg"
+          ],
+          "tagNotes": {"contains-egg": "The menu says “Lemon Loaf” — a cake batter is made with egg."}
         },
         {
           "name": "Banana & Walnut Loaf",
@@ -795,7 +809,8 @@
           "tags": [
             "v",
             "contains-nuts",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
           "tagNotes": {"contains-nuts": "The menu says “Walnut”."}
         }
@@ -825,9 +840,10 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “Tiramisu” — the sauce is cream- or butter-based.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base."}
+          "tagNotes": {"contains-dairy": "The menu says “Tiramisu” — the sauce is cream- or butter-based.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base.", "contains-gluten": "The menu says “Tiramisu” — made on a wheat sponge or sponge fingers."}
         },
         {
           "name": "Milk Pudding",
@@ -877,9 +893,10 @@
           "price": 5.5,
           "tags": [
             "v",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-dairy": "The menu says “Lolly Cake” — made with milk, cream or butter."}
         },
         {
           "name": "Custard Slice",
@@ -891,7 +908,7 @@
             "contains-gluten",
             "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Slice” — a wheat bakery item.", "contains-egg": "The menu says “Custard” — an egg emulsion."}
+          "tagNotes": {"contains-dairy": "The menu says “Custard” — made with milk, cream or butter.", "contains-gluten": "The menu says “Slice” — a wheat bakery item.", "contains-egg": "The menu says “Custard” — an egg emulsion."}
         },
         {
           "name": "Cookie Caramel Slice",
@@ -899,9 +916,10 @@
           "price": 5.5,
           "tags": [
             "v",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Cookie” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “Cookie” — a wheat bakery item.", "contains-dairy": "The menu says “Caramel Slice” — made with milk, cream or butter."}
         },
         {
           "name": "Carrot Cake",
@@ -910,8 +928,10 @@
           "price": 7.5,
           "tags": [
             "v",
-            "gf"
-          ]
+            "gf",
+            "contains-egg"
+          ],
+          "tagNotes": {"contains-egg": "The menu says “Carrot Cake” — a cake batter is made with egg."}
         },
         {
           "name": "Choco Fudge Brownie",
@@ -920,7 +940,8 @@
           "price": 6.0,
           "tags": [
             "v",
-            "gf"
+            "gf",
+            "contains-egg"
           ]
         },
         {
@@ -930,8 +951,10 @@
           "price": 6.0,
           "tags": [
             "v",
-            "gf"
-          ]
+            "gf",
+            "contains-dairy"
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Caramel Slice” — made with milk, cream or butter."}
         },
         {
           "name": "Salted Caramel Cookie",
@@ -1068,13 +1091,19 @@
           "name": "Piccolo",
           "dishId": "piccolo",
           "price": 5.2,
-          "tags": []
+          "tags": [
+            "contains-dairy"
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Piccolo” — made with milk, cream or butter."}
         },
         {
           "name": "Con Panna",
           "dishId": "con-panna",
           "price": 5.7,
-          "tags": []
+          "tags": [
+            "contains-dairy"
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Con Panna” — made with milk, cream or butter."}
         }
       ]
     },
@@ -1178,7 +1207,8 @@
           "price": 5.7,
           "tags": [
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Hot Chocolate” — made with milk, cream or butter."}
         },
         {
           "name": "Hot Chocolate - Large",
@@ -1186,7 +1216,8 @@
           "price": 6.5,
           "tags": [
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Hot Chocolate” — made with milk, cream or butter."}
         }
       ]
     },

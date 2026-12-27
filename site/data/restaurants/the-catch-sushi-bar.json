@@ -106,7 +106,8 @@
           "price": 23.0,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ]
         },
         {
@@ -116,7 +117,8 @@
           "price": 23.0,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ]
         },
         {
@@ -126,7 +128,8 @@
           "price": 20.7,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ]
         },
         {
@@ -137,7 +140,8 @@
           "tags": [
             "contains-gluten",
             "contains-soy",
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-fish"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid."}
         },
@@ -149,7 +153,8 @@
           "tags": [
             "contains-gluten",
             "contains-soy",
-            "contains-egg"
+            "contains-egg",
+            "contains-fish"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Tempura” — battered/crumbed coatings are wheat flour.", "contains-egg": "The menu says “Tempura” — egg is in the batter or base."}
         },
@@ -161,7 +166,9 @@
           "tags": [
             "contains-gluten",
             "contains-soy",
-            "contains-egg"
+            "contains-egg",
+            "contains-fish",
+            "contains-shellfish"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Tempura” — battered/crumbed coatings are wheat flour.", "contains-egg": "The menu says “Tempura” — egg is in the batter or base."}
         }
@@ -178,7 +185,8 @@
           "price": 23.0,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Udon” — a wheat noodle."}
         },
@@ -189,7 +197,8 @@
           "price": 23.0,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Udon” — a wheat noodle."}
         },
@@ -200,7 +209,8 @@
           "price": 20.7,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Udon” — a wheat noodle."}
         },
@@ -212,7 +222,8 @@
           "tags": [
             "contains-gluten",
             "contains-soy",
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-fish"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Udon” — a wheat noodle.", "contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid."}
         },
@@ -224,7 +235,8 @@
           "tags": [
             "contains-gluten",
             "contains-soy",
-            "contains-egg"
+            "contains-egg",
+            "contains-fish"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Tempura” — battered/crumbed coatings are wheat flour.", "contains-egg": "The menu says “Tempura” — egg is in the batter or base."}
         },
@@ -236,7 +248,9 @@
           "tags": [
             "contains-gluten",
             "contains-soy",
-            "contains-egg"
+            "contains-egg",
+            "contains-fish",
+            "contains-shellfish"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Tempura” — battered/crumbed coatings are wheat flour.", "contains-egg": "The menu says “Tempura” — egg is in the batter or base."}
         }
@@ -458,7 +472,8 @@
             "contains-shellfish",
             "contains-egg",
             "contains-soy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-fish"
           ],
           "tagNotes": {"contains-soy": "The menu says “soya”.", "contains-gluten": "The menu says “soya sauce” — soy sauce is brewed with wheat."}
         },
@@ -471,7 +486,8 @@
             "contains-shellfish",
             "contains-egg",
             "contains-soy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-fish"
           ],
           "tagNotes": {"contains-soy": "The menu says “soya”.", "contains-gluten": "The menu says “soya sauce” — soy sauce is brewed with wheat."}
         },
@@ -590,7 +606,8 @@
           "desc": null,
           "price": 4.0,
           "tags": [
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
           "tagNotes": {"contains-soy": "The menu says “Miso”."}
         },
@@ -736,9 +753,10 @@
           "price": 6.9,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Battered” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “Tofu”."}
+          "tagNotes": {"contains-gluten": "The menu says “Battered” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “Tofu”.", "contains-fish": "The menu says “Agedashi” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Edamame Soy Beans",
@@ -762,7 +780,7 @@
             "contains-soy",
             "contains-fish"
           ],
-          "tagNotes": {"contains-fish": "The menu says “bonito”."}
+          "tagNotes": {"contains-shellfish": "The menu says “Takoyaki”.", "contains-gluten": "The menu says “Takoyaki” — cooked in a wheat-flour batter.", "contains-fish": "The menu says “bonito”."}
         },
         {
           "name": "Shrimp Cocktail",
@@ -770,7 +788,8 @@
           "desc": null,
           "price": 8.6,
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-egg"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Shrimp”."}
         },
@@ -918,7 +937,8 @@
           "tags": [
             "contains-soy",
             "contains-gluten",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-fish"
           ],
           "tagNotes": {"contains-soy": "The menu says “miso”.", "contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat."}
         },
@@ -930,7 +950,8 @@
           "tags": [
             "contains-soy",
             "contains-gluten",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-fish"
           ],
           "tagNotes": {"contains-soy": "The menu says “miso”.", "contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat."}
         },
@@ -955,7 +976,8 @@
           "tags": [
             "contains-soy",
             "contains-gluten",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-fish"
           ],
           "tagNotes": {"contains-soy": "The menu says “Tofu”.", "contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat."}
         },

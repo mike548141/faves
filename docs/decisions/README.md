@@ -2074,3 +2074,12 @@ deliberation those compact docs omit.
   the scaler will not scale). A step's own "1 cup of flour" now follows the scale,
   closing 0172 §7. Every amount in the published recipes was read by a person. 36b's
   `steps[].uses` stays the owner's call, for the split it alone can record.
+- [0181](0181-a-dish-takes-the-allergens-its-name-settles-and-no-guess-beyond.md)
+  —
+  **A dish takes the allergens its name settles, and no guess beyond** (`080/310`).
+  Every dish was read once, by readers and not by patterns: 738 findings, each judged
+  by someone who did not find it. One step from the name is tagged (tabouli is wheat),
+  two is refused (the wheat in the soy in a marinade nobody named). A described dish is
+  what it says. A definition becomes a rule; one venue's wording is tagged by hand.
+  Where a menu contradicts its own diet claim, the warning goes on and the claim waits
+  for the owner.

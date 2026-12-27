@@ -310,9 +310,10 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “mascarpone”.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base."}
+          "tagNotes": {"contains-dairy": "The menu says “mascarpone”.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base.", "contains-gluten": "The menu says “Tiramisu” — made on a wheat sponge or sponge fingers."}
         },
         {
           "name": "Lemon Cake",
@@ -322,7 +323,8 @@
           "tags": [
             "v",
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-dairy": "The menu says “cream”."}
         },

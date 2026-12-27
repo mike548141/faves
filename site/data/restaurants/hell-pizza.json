@@ -866,7 +866,9 @@
           "price": 23.5,
           "desc": "5-pepper pepperoni, salami, ham, bacon and chorizo. Free-range.",
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-pork": "The menu says “ham”."}
         },
@@ -877,7 +879,8 @@
           "desc": "Double ham, double pineapple and double cheese. Free-range.",
           "tags": [
             "contains-dairy",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “cheese”.", "contains-pork": "The menu says “ham”."}
         },
@@ -887,7 +890,8 @@
           "price": 23.5,
           "desc": "Build your own with up to 8 toppings — tomato base and mozzarella, plus 1 meat, 1 vegetable and 1 sauce. Extra toppings priced individually.",
           "tags": [
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “mozzarella”."}
         },
@@ -897,7 +901,9 @@
           "price": 23.5,
           "desc": "Mushrooms, capsicum, tomatoes, pineapple, onions and black pepper.",
           "tags": [
-            "v"
+            "v",
+            "contains-gluten",
+            "contains-dairy"
           ]
         },
         {
@@ -907,7 +913,9 @@
           "desc": "5-pepper pepperoni, onion, capsicum, tomatoes, chilli and black pepper. Free-range.",
           "tags": [
             "spicy-1",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-pork": "The menu says “pepperoni” — is usually pork in NZ unless the menu names another meat."}
         },
@@ -917,7 +925,9 @@
           "price": 23.5,
           "desc": "Salami, ham, onions, mushrooms, pineapple and bacon. Free-range.",
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-pork": "The menu says “ham”."}
         },
@@ -927,7 +937,9 @@
           "price": 23.5,
           "desc": "Onion, garlic, salami, ham, mushroom, pineapple, capsicum, tomato, bacon and black pepper. Free-range.",
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-pork": "The menu says “ham”."}
         }
@@ -960,7 +972,7 @@
             "contains-dairy",
             "contains-pork"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Pizza” — a wheat bakery item.", "contains-egg": "The menu says “hollandaise” — an egg emulsion.", "contains-pork": "The menu says “ham”."}
+          "tagNotes": {"contains-gluten": "The menu says “Pizza” — a wheat bakery item.", "contains-egg": "The menu says “hollandaise” — an egg emulsion.", "contains-dairy": "The menu says “hollandaise” — the sauce is made with butter.", "contains-pork": "The menu says “ham”."}
         },
         {
           "name": "Mordor",
@@ -969,7 +981,8 @@
           "desc": "Smokey BBQ sauce, free-range chicken, 5-pepper pepperoni, onions, capsicum and bacon.",
           "tags": [
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-pork": "The menu says “bacon”."}
         },
@@ -1052,7 +1065,8 @@
           "tags": [
             "contains-peanuts",
             "contains-soy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-peanuts": "The menu says “Peanut”.", "contains-soy": "The menu says “satay” — the sauce is soy-based."}
         },
@@ -1064,7 +1078,8 @@
           "tags": [
             "spicy-1",
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Chorizo”."}
         },
@@ -1130,9 +1145,11 @@
           "desc": "Marinated steak, 5-pepper pepperoni, salami, ham, bacon, smoked chorizo, black pepper and béarnaise. Free-range.",
           "tags": [
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-pork": "The menu says “ham”."}
+          "tagNotes": {"contains-pork": "The menu says “ham”.", "contains-egg": "The menu says “béarnaise” — bearnaise is egg yolk and butter.", "contains-dairy": "The menu says “béarnaise” — the sauce is made with butter."}
         },
         {
           "name": "Serpent",
@@ -1210,7 +1227,8 @@
             "v",
             "contains-egg",
             "spicy-1",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-egg": "The menu says “egg”."}
         },
@@ -1222,7 +1240,8 @@
           "tags": [
             "v",
             "spicy-1",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ]
         },
         {
@@ -1262,7 +1281,8 @@
             "contains-egg",
             "contains-peanuts",
             "contains-soy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-egg": "The menu says “egg”.", "contains-peanuts": "The menu says “peanut”.", "contains-soy": "The menu says “satay” — the sauce is soy-based."}
         },
@@ -1492,7 +1512,8 @@
           "price": 37.5,
           "desc": "Broken Wings 6 pack, prawn horns, onion rings, cajun wedges and a selection of dips.",
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “prawn”."}
         },
@@ -1812,7 +1833,8 @@
           "tags": [
             "v",
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Brownie” — a wheat bakery item.", "contains-dairy": "The menu says “ganache” — the sauce is cream- or butter-based."}
         },
@@ -1823,9 +1845,11 @@
           "desc": "Banana, blueberries, chocolate, white chocolate and custard on a snack base.",
           "tags": [
             "v",
-            "contains-egg"
+            "contains-egg",
+            "contains-dairy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-egg": "The menu says “custard” — an egg emulsion."}
+          "tagNotes": {"contains-egg": "The menu says “custard” — an egg emulsion.", "contains-dairy": "The menu says “custard” — made with milk, cream or butter."}
         }
       ]
     },

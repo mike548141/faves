@@ -147,7 +147,8 @@
           "id": "hollandaise",
           "price": 2.0,
           "tags": [
-            "contains-egg"
+            "contains-egg",
+            "contains-dairy"
           ]
         },
         {
@@ -424,7 +425,8 @@
           "desc": "What it says above.",
           "price": 12.0,
           "tags": [
-            "v"
+            "v",
+            "contains-dairy"
           ]
         },
         {
@@ -436,9 +438,10 @@
             "v",
             "contains-nuts",
             "contains-dairy",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-nuts": "The menu says “pesto” — pesto is made with pine nuts.", "contains-dairy": "The menu says “mozzarella”.", "contains-egg": "The menu says “mayo” — an egg emulsion."}
+          "tagNotes": {"contains-nuts": "The menu says “pesto” — pesto is made with pine nuts.", "contains-dairy": "The menu says “mozzarella”.", "contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-gluten": "The menu says “Arancini” — arancini are rolled in breadcrumbs."}
         },
         {
           "name": "Southern Fried Cauliflower Bites",
@@ -470,7 +473,8 @@
           "price": 15.0,
           "tags": [
             "v",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “butter”."}
         },
@@ -494,9 +498,11 @@
           "desc": "Cured salmon, cherry tomatoes, pickled cucumber and whipped raita.",
           "price": 26.0,
           "tags": [
-            "contains-fish"
+            "contains-fish",
+            "contains-dairy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-fish": "The menu says “Salmon”."}
+          "tagNotes": {"contains-fish": "The menu says “Salmon”.", "contains-dairy": "The menu says “raita” — made with yoghurt.", "contains-gluten": "The menu says “Bruschetta”."}
         },
         {
           "name": "Garden Salad",
@@ -574,9 +580,10 @@
           "tags": [
             "v",
             "gf",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “feta”."}
+          "tagNotes": {"contains-dairy": "The menu says “feta”.", "contains-egg": "The menu says “Corn Fritters” — egg is in the batter, sponge or pastry."}
         },
         {
           "name": "Cheeseburger",
@@ -600,9 +607,10 @@
           "desc": "Roasted pork loin served with gnocchi, ratatouille, frisée lettuce and mustard gravy.",
           "price": 33.0,
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-pork": "The menu says “Pork”."}
+          "tagNotes": {"contains-pork": "The menu says “Pork”.", "contains-gluten": "The menu says “gnocchi”."}
         },
         {
           "name": "Scallop Risotto",
@@ -612,7 +620,8 @@
           "tags": [
             "gf",
             "contains-nuts",
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-nuts": "The menu says “hazelnuts”.", "contains-shellfish": "The menu says “Scallop”."}
         },
@@ -763,9 +772,11 @@
           "desc": "Served with bananas and caramel sauce.",
           "price": 21.0,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Waffles” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “Waffles” — a wheat bakery item.", "contains-egg": "The menu says “Waffles” — egg is in the batter, sponge or pastry."}
         },
         {
           "name": "Fern Benedict",
@@ -787,9 +798,10 @@
           "tags": [
             "contains-egg",
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “Eggs”.", "contains-gluten": "The menu says “sourdough”.", "contains-pork": "The menu says “bacon”."}
+          "tagNotes": {"contains-egg": "The menu says “Eggs”.", "contains-gluten": "The menu says “sourdough”.", "contains-pork": "The menu says “bacon”.", "contains-dairy": "The menu says “hollandaise” — the sauce is made with butter."}
         },
         {
           "name": "The Vegetarian Breakfast",
@@ -896,9 +908,10 @@
           "desc": null,
           "price": 2.0,
           "tags": [
-            "contains-egg"
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “Hollandaise” — an egg emulsion."}
+          "tagNotes": {"contains-egg": "The menu says “Hollandaise” — an egg emulsion.", "contains-dairy": "The menu says “Hollandaise” — the sauce is made with butter."}
         },
         {
           "name": "Potato Rosti",
@@ -959,9 +972,10 @@
           "price": 14.0,
           "tags": [
             "contains-dairy",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “Tiramisu” — the sauce is cream- or butter-based.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base."}
+          "tagNotes": {"contains-dairy": "The menu says “Tiramisu” — the sauce is cream- or butter-based.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base.", "contains-gluten": "The menu says “Tiramisu” — made on a wheat sponge or sponge fingers."}
         },
         {
           "name": "Pistachio Cake",
@@ -971,7 +985,8 @@
           "tags": [
             "contains-nuts",
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
           "tagNotes": {"contains-nuts": "The menu says “Pistachio”.", "contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-dairy": "The menu says “cream”."}
         },
@@ -1149,7 +1164,8 @@
           "dishId": "corn-fritters-gold-card",
           "desc": "Gold Card portion.",
           "price": 21.0,
-          "tags": ["v", "gf", "contains-dairy"]
+          "tags": ["v", "gf", "contains-dairy", "contains-egg"],
+          "tagNotes": {"contains-egg": "The menu says “Corn Fritters” — egg is in the batter, sponge or pastry."}
         },
         {
           "name": "Cheeseburger",
@@ -1168,7 +1184,8 @@
           "desc": "Gold Card portion.",
           "price": 26.0,
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."}
         },

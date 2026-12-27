@@ -571,7 +571,7 @@
             "contains-nuts",
             "contains-fish"
           ],
-          "tagNotes": {"contains-egg": "The menu says “hollandaise” — an egg emulsion.", "contains-nuts": "The menu says “pesto” — pesto is made with pine nuts.", "contains-fish": "The menu says “Salmon”."}
+          "tagNotes": {"contains-egg": "The menu says “hollandaise” — an egg emulsion.", "contains-dairy": "The menu says “hollandaise” — the sauce is made with butter.", "contains-nuts": "The menu says “pesto” — pesto is made with pine nuts.", "contains-fish": "The menu says “Salmon”."}
         },
         {
           "name": "The Broadmeadow Beef Salad",
@@ -701,7 +701,7 @@
             "contains-gluten",
             "contains-pork"
           ],
-          "tagNotes": {"contains-egg": "The menu says “eggs”.", "contains-pork": "The menu says “bacon”."}
+          "tagNotes": {"contains-egg": "The menu says “eggs”.", "contains-gluten": "The menu says “ciabatta”.", "contains-pork": "The menu says “bacon”."}
         },
         {
           "name": "The Works",
@@ -718,7 +718,7 @@
             "contains-gluten",
             "contains-pork"
           ],
-          "tagNotes": {"contains-egg": "The menu says “eggs”.", "contains-pork": "The menu says “bacon”."}
+          "tagNotes": {"contains-egg": "The menu says “eggs”.", "contains-gluten": "The menu says “ciabatta”.", "contains-pork": "The menu says “bacon”."}
         },
         {
           "name": "Veg Brekkie",
@@ -735,7 +735,7 @@
             "contains-egg",
             "contains-gluten"
           ],
-          "tagNotes": {"contains-egg": "The menu says “eggs”."}
+          "tagNotes": {"contains-egg": "The menu says “eggs”.", "contains-gluten": "The menu says “ciabatta”."}
         },
         {
           "name": "Eggs Benedict",
@@ -752,7 +752,7 @@
             "contains-dairy",
             "contains-pork"
           ],
-          "tagNotes": {"contains-egg": "The menu says “Eggs”.", "contains-pork": "The menu says “bacon”."}
+          "tagNotes": {"contains-egg": "The menu says “Eggs”.", "contains-dairy": "The menu says “hollandaise” — the sauce is made with butter.", "contains-pork": "The menu says “bacon”."}
         },
         {
           "name": "Caesar",
@@ -786,7 +786,8 @@
             "contains-gluten",
             "contains-egg",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-egg": "The menu says “bearnaise” — bearnaise is egg yolk and butter.", "contains-dairy": "The menu says “bearnaise” — the sauce is made with butter."}
         },
         {
           "name": "Creamy Mushrooms",
@@ -821,7 +822,7 @@
             "contains-dairy",
             "contains-pork"
           ],
-          "tagNotes": {"contains-egg": "The menu says “egg”.", "contains-pork": "The menu says “bacon”."}
+          "tagNotes": {"contains-egg": "The menu says “egg”.", "contains-dairy": "The menu says “hollandaise” — the sauce is made with butter.", "contains-pork": "The menu says “bacon”."}
         },
         {
           "name": "Fish",
@@ -950,7 +951,7 @@
             "contains-gluten",
             "contains-egg"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cream”."}
+          "tagNotes": {"contains-dairy": "The menu says “cream”.", "contains-gluten": "The menu says “Sticky Date Pudding” — a sponge pudding made with wheat flour."}
         },
         {
           "name": "Chocolate Tart",
@@ -965,7 +966,8 @@
           "tags": [
             "v",
             "df",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Tart” — a wheat bakery item."}
         }
@@ -1031,7 +1033,9 @@
               "recorded": "2025-03-27"
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-dairy"
+          ]
         },
         {
           "name": "Pork Sausage (1) / Bacon (2)",

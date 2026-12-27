@@ -175,7 +175,8 @@
           "id": "b-chamel",
           "price": 2,
           "tags": [
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ]
         },
         {
@@ -230,7 +231,9 @@
           "id": "chocolate-or-nutella",
           "price": 4,
           "tags": [
-            "contains-nuts"
+            "contains-nuts",
+            "contains-dairy",
+            "contains-soy"
           ]
         },
         {
@@ -283,7 +286,11 @@
           "name": "Plain crepe base",
           "id": "plain-crepe-base",
           "price": 6,
-          "tags": []
+          "tags": [
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
+          ]
         }
       ]
     }
@@ -479,7 +486,9 @@
             "gf-option",
             "df-option",
             "vg-option",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
           ]
         },
         {
@@ -490,7 +499,8 @@
           "tags": [
             "gf-option",
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Butter”."}
         },
@@ -501,7 +511,9 @@
           "price": 9,
           "tags": [
             "gf-option",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
           ]
         },
         {
@@ -513,7 +525,8 @@
             "gf-option",
             "vg-option",
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
           "tagNotes": {"contains-dairy": "The menu says “butter”."}
         },
@@ -525,9 +538,12 @@
           "tags": [
             "gf-option",
             "contains-gluten",
-            "contains-nuts"
+            "contains-nuts",
+            "contains-soy",
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-nuts": "The menu says “Nutella” — Nutella is a hazelnut spread."}
+          "tagNotes": {"contains-nuts": "The menu says “Nutella” — Nutella is a hazelnut spread.", "contains-soy": "The menu says “Nutella” — Nutella is made with soy lecithin."}
         },
         {
           "name": "Canadian Delight",
@@ -539,7 +555,9 @@
             "df-option",
             "vg-option",
             "contains-gluten",
-            "contains-nuts"
+            "contains-nuts",
+            "contains-egg",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-nuts": "The menu says “almonds”."}
         },
@@ -551,7 +569,9 @@
           "tags": [
             "gf-option",
             "df-option",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
           ]
         },
         {
@@ -563,9 +583,12 @@
             "gf-option",
             "contains-gluten",
             "contains-peanuts",
-            "contains-nuts"
+            "contains-nuts",
+            "contains-soy",
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-peanuts": "The menu says “peanut”.", "contains-nuts": "The menu says “Nutella” — Nutella is a hazelnut spread."}
+          "tagNotes": {"contains-peanuts": "The menu says “peanut”.", "contains-nuts": "The menu says “Nutella” — Nutella is a hazelnut spread.", "contains-soy": "The menu says “Nutella” — Nutella is made with soy lecithin."}
         },
         {
           "name": "White Forrest",
@@ -574,7 +597,9 @@
           "price": 12,
           "tags": [
             "gf-option",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
           ]
         },
         {
@@ -584,7 +609,9 @@
           "price": 12,
           "tags": [
             "gf-option",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
           ]
         },
         {
@@ -595,7 +622,9 @@
           "tags": [
             "gf-option",
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “cookie” — a wheat bakery item.", "contains-dairy": "The menu says “Cream”."}
         },
@@ -607,7 +636,9 @@
           "tags": [
             "gf-option",
             "contains-gluten",
-            "contains-peanuts"
+            "contains-peanuts",
+            "contains-egg",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-peanuts": "The menu says “peanuts”."}
         },
@@ -619,9 +650,12 @@
           "tags": [
             "gf-option",
             "contains-gluten",
-            "contains-nuts"
+            "contains-nuts",
+            "contains-soy",
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-nuts": "The menu says “Nutella” — Nutella is a hazelnut spread."}
+          "tagNotes": {"contains-nuts": "The menu says “Nutella” — Nutella is a hazelnut spread.", "contains-soy": "The menu says “Nutella” — Nutella is made with soy lecithin."}
         },
         {
           "name": "Choco Almonds",
@@ -631,7 +665,9 @@
           "tags": [
             "gf-option",
             "contains-gluten",
-            "contains-nuts"
+            "contains-nuts",
+            "contains-egg",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-nuts": "The menu says “Almonds”."}
         },
@@ -643,7 +679,8 @@
           "tags": [
             "gf-option",
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
           "tagNotes": {"contains-dairy": "The menu says “cream”."}
         },
@@ -655,7 +692,8 @@
           "tags": [
             "gf-option",
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
           "tagNotes": {"contains-dairy": "The menu says “cream”."}
         },
@@ -667,9 +705,12 @@
           "tags": [
             "gf-option",
             "contains-gluten",
-            "contains-nuts"
+            "contains-nuts",
+            "contains-soy",
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-nuts": "The menu says “almonds”."}
+          "tagNotes": {"contains-nuts": "The menu says “almonds”.", "contains-soy": "The menu says “Nutella” — Nutella is made with soy lecithin."}
         }
       ]
     }

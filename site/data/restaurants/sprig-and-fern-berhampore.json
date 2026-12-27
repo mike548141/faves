@@ -284,8 +284,10 @@
           "tags": [
             "vg",
             "df",
-            "gf"
+            "gf",
+            "contains-egg"
           ],
+          "tagNotes": {"contains-egg": "The menu says “aioli” — an egg emulsion."},
           "addOns": [
             "side-gravy"
           ]
@@ -315,7 +317,7 @@
             "contains-dairy",
             "contains-soy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Spring Rolls” — a wheat-flour wrapper.", "contains-dairy": "The menu says “Cheeseburger”."},
+          "tagNotes": {"contains-gluten": "The menu says “Spring Rolls” — a wheat-flour wrapper.", "contains-dairy": "The menu says “Cheeseburger”.", "contains-soy": "The menu says “Korean BBQ sauce” — the sauce is soy-based."},
           "addOns": [
             "side-gravy"
           ]

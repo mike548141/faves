@@ -608,7 +608,8 @@
           "desc": "Grass fed beef, cheddar, pickles, BurgerFuel Mustard. Does not include salad.",
           "price": 15,
           "tags": [
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “cheddar”."},
           "addOns": [
@@ -621,7 +622,8 @@
           "desc": "Grass fed beef, cheddar, truffle mascarpone, parmesan.",
           "price": 16.7,
           "tags": [
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Cheese”."}
         },
@@ -631,7 +633,8 @@
           "desc": "Grass fed beef, egg, grated beetroot with chia.",
           "price": 17.3,
           "tags": [
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “egg”."}
         },
@@ -641,7 +644,8 @@
           "desc": "Grass fed beef, bacon, avocado.",
           "price": 17,
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-pork": "The menu says “bacon”."}
         },
@@ -652,7 +656,8 @@
           "price": 16.5,
           "tags": [
             "contains-peanuts",
-            "contains-soy"
+            "contains-soy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-peanuts": "The menu says “Peanut”.", "contains-soy": "The menu says “satay” — the sauce is soy-based."}
         },
@@ -664,7 +669,8 @@
           "tags": [
             "spicy-2",
             "contains-egg",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “Aioli” — an egg emulsion.", "contains-pork": "The menu says “bacon”."}
         },
@@ -687,7 +693,8 @@
           "price": 20.9,
           "tags": [
             "contains-dairy",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “cheddar”.", "contains-pork": "The menu says “bacon”."}
         }
@@ -703,7 +710,8 @@
           "desc": "BurgerFuel Fried Chicken, pickles, BurgerFuel Mustard and BurgerFuel Aioli. Does not include salad or relish.",
           "price": 17.9,
           "tags": [
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “Aioli” — an egg emulsion."}
         },
@@ -714,7 +722,8 @@
           "price": 17.9,
           "tags": [
             "contains-dairy",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “brie”.", "contains-pork": "The menu says “Bacon”."}
         },
@@ -726,7 +735,8 @@
           "tags": [
             "contains-dairy",
             "contains-egg",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Blue Cheese”.", "contains-egg": "The menu says “Aioli” — an egg emulsion.", "contains-pork": "The menu says “bacon”."}
         },
@@ -737,7 +747,8 @@
           "price": 18.7,
           "tags": [
             "spicy-2",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “Aioli” — an egg emulsion."}
         },
@@ -748,7 +759,8 @@
           "price": 18.3,
           "tags": [
             "spicy-2",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “Aioli” — an egg emulsion."}
         }
@@ -765,7 +777,8 @@
           "price": 17.9,
           "tags": [
             "v",
-            "vg"
+            "vg",
+            "contains-gluten"
           ]
         },
         {
@@ -776,7 +789,8 @@
           "tags": [
             "v",
             "contains-dairy",
-            "vg-option"
+            "vg-option",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “mascarpone”."}
         }
@@ -846,7 +860,8 @@
           "tags": [
             "v",
             "contains-dairy",
-            "vg-option"
+            "vg-option",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “mascarpone”."}
         }
@@ -865,7 +880,8 @@
           "tags": [
             "contains-dairy",
             "contains-egg",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “cheddar”.", "contains-egg": "The menu says “Aioli” — an egg emulsion.", "contains-pork": "The menu says “bacon”."}
         },
@@ -875,7 +891,8 @@
           "desc": "Beef, avocado, BurgerFuel Blue Cheese Sauce.",
           "price": 16.5,
           "tags": [
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Blue Cheese”."}
         },
@@ -919,7 +936,9 @@
           "dishId": "teeny-choppers-meal",
           "desc": "Small choppers, spud fries and small juice.",
           "price": 13.9,
-          "tags": []
+          "tags": [
+            "contains-gluten"
+          ]
         }
       ]
     },
@@ -978,7 +997,8 @@
           "desc": "Southern fried chicken pieces with a drizzle of BurgerFuel Aioli.",
           "price": 13.5,
           "tags": [
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “Aioli” — an egg emulsion."},
           "addOns": [

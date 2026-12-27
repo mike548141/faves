@@ -104,7 +104,8 @@
           "desc": "Tender chicken and mushrooms in a rich creamy filling.",
           "price": 9.8,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Pie” — a wheat bakery item."}
         },
@@ -231,7 +232,8 @@
           "price": 12.8,
           "tags": [
             "contains-dairy",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Cheese”.", "contains-pork": "The menu says “Ham”."}
         }
@@ -308,7 +310,7 @@
             "contains-egg",
             "contains-pork"
           ],
-          "tagNotes": {"contains-egg": "The menu says “Egg”.", "contains-pork": "The menu says “Bacon”."}
+          "tagNotes": {"contains-gluten": "The menu says “Ficelle”.", "contains-egg": "The menu says “Egg”.", "contains-pork": "The menu says “Bacon”."}
         },
         {
           "name": "Chicken, Basil, Garlic Pesto and Brie Ficelle",
@@ -331,7 +333,7 @@
             "contains-gluten",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “Brie”."}
+          "tagNotes": {"contains-gluten": "The menu says “Ficelle”.", "contains-dairy": "The menu says “Brie”."}
         }
       ]
     },
@@ -412,7 +414,8 @@
             }
           ],
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ]
         },
         {
@@ -442,9 +445,10 @@
           "desc": "Rich, decadent chocolate cake with a dense, fudgy centre.",
           "price": 6.8,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-egg": "The menu says “Mud Cake” — a cake batter is made with egg."}
         },
         {
           "name": "Custard Square",
@@ -453,9 +457,10 @@
           "price": 9.2,
           "tags": [
             "contains-gluten",
-            "contains-egg"
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “pastry”.", "contains-egg": "The menu says “Custard” — an egg emulsion."}
+          "tagNotes": {"contains-gluten": "The menu says “pastry”.", "contains-egg": "The menu says “Custard” — an egg emulsion.", "contains-dairy": "The menu says “Custard” — made with milk, cream or butter."}
         },
         {
           "name": "Chocolate and Oreo Cream Donut",
@@ -464,7 +469,8 @@
           "price": 6.9,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Donut” — a wheat bakery item.", "contains-dairy": "The menu says “Cream”."}
         },
@@ -475,9 +481,10 @@
           "price": 5.5,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-dairy": "The menu says “Cream”."}
+          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-dairy": "The menu says “Cream”.", "contains-egg": "The menu says “Lamington” — a cake batter is made with egg."}
         },
         {
           "name": "Chocolate Cream Lamington Cake",
@@ -486,9 +493,10 @@
           "price": 5.5,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-dairy": "The menu says “Cream”."}
+          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-dairy": "The menu says “Cream”.", "contains-egg": "The menu says “Lamington” — a cake batter is made with egg."}
         },
         {
           "name": "Blueberry Muffin",
@@ -496,9 +504,10 @@
           "desc": "Sweet and fruity treat filled with blueberries.",
           "price": 6.8,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Muffin” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “Muffin” — a wheat bakery item.", "contains-egg": "The menu says “Muffin” — a cake batter is made with egg."}
         },
         {
           "name": "Cream Banana Cake",
@@ -507,9 +516,10 @@
           "price": 5.5,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-dairy": "The menu says “Cream”."}
+          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-dairy": "The menu says “Cream”.", "contains-egg": "The menu says “Banana Cake” — a cake batter is made with egg."}
         },
         {
           "name": "Caramel Slice",
@@ -517,9 +527,10 @@
           "desc": "Rich, sweet caramel on a buttery base.",
           "price": 5.0,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Slice” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “Slice” — a wheat bakery item.", "contains-dairy": "The menu says “Caramel Slice” — made with milk, cream or butter."}
         },
         {
           "name": "Chocolate Caramel Crunch",
@@ -534,9 +545,10 @@
           "desc": "Rich, gooey caramel and velvety mud cake, a decadent treat.",
           "price": 6.8,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-egg": "The menu says “Mud Cake” — a cake batter is made with egg."}
         },
         {
           "name": "Gourmet Carrot Cake",
@@ -544,9 +556,10 @@
           "desc": "Moist and flavourful cake made with carrots.",
           "price": 6.8,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “Cake” — a wheat bakery item.", "contains-egg": "The menu says “Carrot Cake” — a cake batter is made with egg."}
         },
         {
           "name": "Apple Slice",
@@ -565,9 +578,10 @@
           "price": 7.8,
           "tags": [
             "contains-gluten",
-            "contains-egg"
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “pastry”.", "contains-egg": "The menu says “Custard” — an egg emulsion."}
+          "tagNotes": {"contains-gluten": "The menu says “pastry”.", "contains-egg": "The menu says “Custard” — an egg emulsion.", "contains-dairy": "The menu says “Custard” — made with milk, cream or butter."}
         },
         {
           "name": "Neenish Tarts",

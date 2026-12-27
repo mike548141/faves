@@ -47,7 +47,11 @@
           "name": "Chicken Tikka Wrap",
           "dishId": "chicken-tikka-wrap",
           "price": null,
-          "tags": [],
+          "tags": [
+            "contains-dairy",
+            "contains-gluten"
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Tikka” — made with yoghurt."},
           "needs": [
             {
               "what": "price",
@@ -61,7 +65,8 @@
           "dishId": "paneer-tikka-wrap",
           "price": 18,
           "tags": [
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Paneer”."}
         },

@@ -509,7 +509,9 @@
             "Add the potatoes, carrots, onion, garlic, stock, soup and chicken thighs to the slow cooker and cook until tender.",
             "Once cooked and ready to serve, cook the noodles and add them into the soup."
           ],
-          "tags": []
+          "tags": [
+            "contains-gluten"
+          ]
         },
         {
           "name": "Mussels",

@@ -109,7 +109,9 @@
         {
           "name": "Potato croquette",
           "id": "potato-croquette",
-          "tags": []
+          "tags": [
+            "contains-gluten"
+          ]
         },
         {
           "name": "Ebi",
@@ -150,7 +152,8 @@
           "name": "Marinated tofu",
           "id": "marinated-tofu",
           "tags": [
-            "contains-soy"
+            "contains-soy",
+            "contains-gluten"
           ]
         }
       ]
@@ -215,9 +218,10 @@
           "desc": "Japanese fried chicken with kewpie mayo.",
           "price": 12,
           "tags": [
-            "contains-egg"
+            "contains-egg",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion."}
+          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-soy": "The menu says “Karaage” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Takoyaki",
@@ -226,9 +230,11 @@
           "price": 10,
           "tags": [
             "contains-egg",
-            "contains-fish"
+            "contains-fish",
+            "contains-gluten",
+            "contains-shellfish"
           ],
-          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-fish": "The menu says “katsuobushi”."}
+          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-fish": "The menu says “katsuobushi”.", "contains-gluten": "The menu says “Takoyaki” — cooked in a wheat-flour batter.", "contains-shellfish": "The menu says “Takoyaki”."}
         },
         {
           "name": "Ebi katsu",
@@ -261,7 +267,8 @@
           "price": 12,
           "tags": [
             "v",
-            "vg"
+            "vg",
+            "contains-gluten"
           ]
         },
         {
@@ -355,9 +362,10 @@
           "desc": "Karaage chicken and mayo topped with mesclun.",
           "price": 21,
           "tags": [
-            "contains-egg"
+            "contains-egg",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion."}
+          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-soy": "The menu says “Karaage” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Curry rice bowl",
@@ -365,7 +373,8 @@
           "desc": "Curry sauce, potatoes, carrots and onions topped with spring onion and sesame.",
           "price": 21,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-sesame": "The menu says “sesame”."},
           "addOns": [
@@ -391,9 +400,10 @@
           "price": 21,
           "tags": [
             "contains-egg",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “egg”.", "contains-sesame": "The menu says “sesame”."}
+          "tagNotes": {"contains-egg": "The menu says “egg”.", "contains-sesame": "The menu says “sesame”.", "contains-soy": "The menu says “Yakiniku” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Tofu rice bowl",
@@ -420,7 +430,8 @@
           "desc": "Pork broth, double pork belly, sprouts, nori, corn, pickled cucumber and fried onion.",
           "price": 22,
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-pork": "The menu says “Tonkotsu”."}
         },
@@ -432,7 +443,8 @@
           "tags": [
             "contains-egg",
             "spicy-2",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “egg”.", "contains-pork": "The menu says “tonkotsu”."}
         },
@@ -442,7 +454,8 @@
           "desc": "Pork broth, double pork belly, bamboo shoots, black fungus, spring onion, fried garlic and mayu.",
           "price": 22,
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-pork": "The menu says “tonkotsu”."}
         },
@@ -463,7 +476,8 @@
           "desc": "Chicken broth, spicy chicken mince, spring onion, corn, capsicum and coriander.",
           "price": 22,
           "tags": [
-            "spicy-2"
+            "spicy-2",
+            "contains-gluten"
           ]
         },
         {
@@ -474,7 +488,8 @@
           "tags": [
             "contains-peanuts",
             "contains-sesame",
-            "spicy-2"
+            "spicy-2",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-peanuts": "The menu says “peanut”.", "contains-sesame": "The menu says “sesame”."}
         },
@@ -487,7 +502,8 @@
             "contains-peanuts",
             "contains-sesame",
             "contains-soy",
-            "spicy-2"
+            "spicy-2",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-peanuts": "The menu says “peanut”.", "contains-sesame": "The menu says “sesame”.", "contains-soy": "The menu says “soy”."}
         },
@@ -498,9 +514,10 @@
           "price": 22,
           "tags": [
             "contains-sesame",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “sesame”.", "contains-gluten": "The menu says “ramen” — a wheat noodle."}
+          "tagNotes": {"contains-sesame": "The menu says “sesame”.", "contains-gluten": "The menu says “ramen” — a wheat noodle.", "contains-soy": "The menu says “chashu” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Gyu ramen",
@@ -509,7 +526,8 @@
           "price": 22,
           "tags": [
             "contains-sesame",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ],
           "tagNotes": {"contains-sesame": "The menu says “sesame”.", "contains-gluten": "The menu says “ramen” — a wheat noodle."}
         },
@@ -547,7 +565,8 @@
             "v",
             "vg",
             "contains-soy",
-            "spicy-2"
+            "spicy-2",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-soy": "The menu says “miso”."}
         },
@@ -575,9 +594,10 @@
           "tags": [
             "contains-egg",
             "contains-fish",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-fish": "The menu says “katsuobushi”.", "contains-pork": "The menu says “pork”."},
+          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-fish": "The menu says “katsuobushi”.", "contains-pork": "The menu says “pork”.", "contains-gluten": "The menu says “Yakisoba” — a wheat noodle."},
           "addOns": [
             "yakisoba-protein"
           ]
@@ -590,9 +610,10 @@
           "tags": [
             "contains-egg",
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-sesame"
           ],
-          "tagNotes": {"contains-egg": "The menu says “egg”.", "contains-gluten": "The menu says “ramen” — a wheat noodle.", "contains-pork": "The menu says “Pork”."}
+          "tagNotes": {"contains-egg": "The menu says “egg”.", "contains-gluten": "The menu says “ramen” — a wheat noodle.", "contains-pork": "The menu says “Pork”.", "contains-sesame": "The menu says “furikake” — furikake is a seaweed and sesame seasoning."}
         }
       ]
     },
@@ -626,7 +647,10 @@
           "dishId": "chicken-chashu",
           "desc": null,
           "price": 4.5,
-          "tags": []
+          "tags": [
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “chashu” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Slow cooked egg",
@@ -766,7 +790,9 @@
           "dishId": "extra-noodles",
           "desc": null,
           "price": 4.5,
-          "tags": []
+          "tags": [
+            "contains-gluten"
+          ]
         },
         {
           "name": "Extra broth",

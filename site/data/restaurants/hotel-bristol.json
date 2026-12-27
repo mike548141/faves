@@ -325,7 +325,9 @@
         {
           "name": "Mash",
           "id": "mash",
-          "tags": []
+          "tags": [
+            "contains-dairy"
+          ]
         }
       ]
     }
@@ -354,8 +356,11 @@
           "price": 20.0,
           "tags": [
             "v",
-            "gf-option"
-          ]
+            "gf-option",
+            "contains-soy",
+            "contains-gluten"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “Korean BBQ sauce” — the sauce is soy-based."}
         },
         {
           "name": "Salt & Pepper Squid",
@@ -376,9 +381,10 @@
           "tags": [
             "contains-sesame",
             "spicy-1",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “sesame”.", "contains-pork": "The menu says “Pork”."}
+          "tagNotes": {"contains-sesame": "The menu says “sesame”.", "contains-pork": "The menu says “Pork”.", "contains-soy": "The menu says “Gochujang” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Loaded Fries",
@@ -462,9 +468,10 @@
             "contains-sesame",
             "contains-egg",
             "contains-shellfish",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “buttermilk”.", "contains-shellfish": "The menu says “squid”.", "contains-pork": "The menu says “pork”."}
+          "tagNotes": {"contains-gluten": "The menu says “focaccia”.", "contains-dairy": "The menu says “buttermilk”.", "contains-shellfish": "The menu says “squid”.", "contains-pork": "The menu says “pork”."}
         }
       ]
     },
@@ -508,7 +515,7 @@
             "contains-gluten",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “ricotta”."}
+          "tagNotes": {"contains-gluten": "The menu says “Gnocchi”.", "contains-dairy": "The menu says “ricotta”."}
         },
         {
           "name": "Twice Cooked Pork Belly",
@@ -692,7 +699,8 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Cheesecake” — the sauce is cream- or butter-based."}
         },
@@ -707,7 +715,7 @@
             "contains-gluten",
             "contains-egg"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cream”."}
+          "tagNotes": {"contains-dairy": "The menu says “cream”.", "contains-gluten": "The menu says “Sticky Date Pudding” — a sponge pudding made with wheat flour."}
         }
       ]
     },
@@ -732,9 +740,10 @@
           "desc": "Crumbed chicken bites, fries, tomato sauce. Served with a kids' sundae.",
           "price": 15.5,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Crumbed” — battered/crumbed coatings are wheat flour."}
+          "tagNotes": {"contains-gluten": "The menu says “Crumbed” — battered/crumbed coatings are wheat flour.", "contains-dairy": "The menu says “sundae” — made with milk, cream or butter."}
         },
         {
           "name": "Lil' Fish & Flicks",
@@ -744,9 +753,10 @@
           "tags": [
             "contains-gluten",
             "contains-egg",
-            "contains-fish"
+            "contains-fish",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “tartare sauce” — an egg emulsion.", "contains-fish": "The menu says “Fish”."}
+          "tagNotes": {"contains-egg": "The menu says “tartare sauce” — an egg emulsion.", "contains-fish": "The menu says “Fish”.", "contains-dairy": "The menu says “sundae” — made with milk, cream or butter."}
         },
         {
           "name": "Meatballs",
@@ -757,7 +767,7 @@
             "contains-gluten",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cheese”."}
+          "tagNotes": {"contains-gluten": "The menu says “fettucine”.", "contains-dairy": "The menu says “cheese”."}
         },
         {
           "name": "Grilled Chicken & Mash",
@@ -767,7 +777,8 @@
           "tags": [
             "gf",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “sundae” — made with milk, cream or butter."}
         },
         {
           "name": "Fettucine",
@@ -779,7 +790,7 @@
             "contains-gluten",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “mozzarella”."}
+          "tagNotes": {"contains-gluten": "The menu says “Fettucine”.", "contains-dairy": "The menu says “mozzarella”."}
         },
         {
           "name": "Cheese & Bacon Loaded Fries",
@@ -917,7 +928,8 @@
           "tags": [
             "v",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Mochaccino” — an espresso milk drink."}
         },
         {
           "name": "Hot Chocolate",
@@ -927,7 +939,8 @@
           "tags": [
             "v",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Hot Chocolate” — made with milk, cream or butter."}
         },
         {
           "name": "Kid’s Hot Chocolate",
@@ -937,7 +950,8 @@
           "tags": [
             "v",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Hot Chocolate” — made with milk, cream or butter."}
         },
         {
           "name": "Kid’s Fluffy",

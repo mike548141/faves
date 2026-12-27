@@ -263,7 +263,9 @@
           "id": "extra-mucver",
           "price": 3,
           "tags": [
-            "v"
+            "v",
+            "contains-egg",
+            "contains-gluten"
           ]
         },
         {
@@ -393,9 +395,10 @@
           "desc": "With lettuce, carrots, onions, hummus, tabuli and sauce.",
           "price": 16.5,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Lamb kebab",
@@ -403,9 +406,10 @@
           "desc": "With lettuce, carrots, onions, hummus, tabuli and sauce.",
           "price": 16.5,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Mixed kebab",
@@ -413,9 +417,10 @@
           "desc": "Chicken and lamb, with lettuce, carrots, onions, hummus, tabuli and sauce.",
           "price": 16.5,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Falafel kebab",
@@ -424,9 +429,10 @@
           "price": 16.5,
           "tags": [
             "v",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Muciver kebab",
@@ -435,9 +441,11 @@
           "price": 16.5,
           "tags": [
             "v",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat.", "contains-egg": "The menu says “Muciver” — mucver is a fritter bound with egg."}
         },
         {
           "name": "Mix vege kebab",
@@ -446,9 +454,10 @@
           "price": 16.5,
           "tags": [
             "v",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Halloumi kebab",
@@ -458,9 +467,10 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “Halloumi”.", "contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-dairy": "The menu says “Halloumi”.", "contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Gluten free kebab",
@@ -469,9 +479,10 @@
           "price": 18.5,
           "tags": [
             "gf",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Lamb shish kebab",
@@ -479,9 +490,10 @@
           "desc": "Grilled lamb skewer, with lettuce, carrots, onions, hummus, tabuli and sauce.",
           "price": 19.9,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Chicken shish kebab",
@@ -489,9 +501,10 @@
           "desc": "Grilled chicken skewer, with lettuce, carrots, onions, hummus, tabuli and sauce.",
           "price": 19.9,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Mixed shish kebab",
@@ -499,9 +512,10 @@
           "desc": "Grilled lamb and chicken skewers, with lettuce, carrots, onions, hummus, tabuli and sauce.",
           "price": 19.9,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         }
       ]
     },
@@ -525,9 +539,10 @@
           "desc": "With lettuce, carrots, onions, hummus, tabuli and sauce.",
           "price": 18.5,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."},
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."},
           "addOns": [
             "protein-18p5-18p5-18p5-chicken-lamb-mixed"
           ]
@@ -543,9 +558,11 @@
           "desc": "With zucchini fritter, lettuce, carrots, onions, hummus, tabuli and sauce.",
           "price": 18.5,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."},
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat.", "contains-egg": "The menu says “muciver” — mucver is a fritter bound with egg."},
           "addOns": [
             "protein-18p5-18p5-18p5-chicken-lamb-mixed"
           ]
@@ -562,9 +579,10 @@
           "price": 19.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “halloumi”.", "contains-sesame": "The menu says “hummus” — hummus is made with tahini."},
+          "tagNotes": {"contains-dairy": "The menu says “halloumi”.", "contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."},
           "addOns": [
             "protein-19p5-19p5-19p5"
           ]
@@ -580,9 +598,10 @@
           "desc": "With lettuce, carrots, onions, hummus, tabuli and sauce.",
           "price": 18.5,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."},
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."},
           "addOns": [
             "protein-18p5-18p5-18p5-chicken-lamb-mix"
           ]
@@ -604,9 +623,10 @@
           "price": 19.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Lamb iskender",
@@ -615,9 +635,10 @@
           "price": 19.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Mixed iskender",
@@ -626,9 +647,10 @@
           "price": 19.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Falafel iskender",
@@ -638,9 +660,10 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Muciver iskender",
@@ -650,9 +673,11 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat.", "contains-egg": "The menu says “Muciver” — mucver is a fritter bound with egg."}
         },
         {
           "name": "Mix vege iskender",
@@ -662,9 +687,10 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Halloumi iskender",
@@ -674,9 +700,10 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “Halloumi”.", "contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-dairy": "The menu says “Halloumi”.", "contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Lamb shish iskender",
@@ -685,9 +712,10 @@
           "price": 23.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Chicken shish iskender",
@@ -696,9 +724,10 @@
           "price": 23.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Mixed shish iskender",
@@ -707,9 +736,10 @@
           "price": 23.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Mixed grill iskender",
@@ -718,9 +748,10 @@
           "price": 26.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         }
       ]
     },
@@ -739,9 +770,10 @@
           "price": 18.9,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Lamb salad",
@@ -750,9 +782,10 @@
           "price": 18.9,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Mixed salad",
@@ -761,9 +794,10 @@
           "price": 18.9,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Falafel salad",
@@ -773,9 +807,10 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Muciver salad",
@@ -785,9 +820,11 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat.", "contains-egg": "The menu says “Muciver” — mucver is a fritter bound with egg."}
         },
         {
           "name": "Mix vege salad",
@@ -797,9 +834,10 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Halloumi salad",
@@ -809,9 +847,10 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “Halloumi”.", "contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-dairy": "The menu says “Halloumi”.", "contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Lamb shish salad",
@@ -820,9 +859,10 @@
           "price": 21.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Chicken shish salad",
@@ -831,9 +871,10 @@
           "price": 21.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Mixed shish salad",
@@ -842,9 +883,10 @@
           "price": 21.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Mixed grill salad",
@@ -853,9 +895,10 @@
           "price": 25.5,
           "tags": [
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “tabuli” — tabouli is made with bulgur, a cracked wheat."}
         }
       ]
     },
@@ -916,9 +959,11 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “Muciver” — mucver is a fritter bound with flour.", "contains-egg": "The menu says “Muciver” — mucver is a fritter bound with egg."}
         },
         {
           "name": "Mix vege shawarmama box",
@@ -1003,9 +1048,10 @@
           "tags": [
             "v",
             "contains-sesame",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “pita”."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “pita”.", "contains-egg": "The menu says “Muciver” — mucver is a fritter bound with egg."}
         },
         {
           "name": "Mix vege Greek pita",
@@ -1091,9 +1137,10 @@
           "tags": [
             "v",
             "contains-sesame",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “pita”."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “pita”.", "contains-egg": "The menu says “Muciver” — mucver is a fritter bound with egg."}
         },
         {
           "name": "Mix vege Turkish pita",
@@ -1174,9 +1221,11 @@
           "price": 18.5,
           "tags": [
             "v",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cheese”."}
+          "tagNotes": {"contains-dairy": "The menu says “cheese”.", "contains-gluten": "The menu says “Muciver” — mucver is a fritter bound with flour.", "contains-egg": "The menu says “Muciver” — mucver is a fritter bound with egg."}
         },
         {
           "name": "Mix vege on chips",
@@ -1308,9 +1357,10 @@
           "price": 13.5,
           "tags": [
             "v",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “burger” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “burger” — a wheat bakery item.", "contains-egg": "The menu says “Muciver” — mucver is a fritter bound with egg."}
         },
         {
           "name": "Mix vege burger",
@@ -1347,7 +1397,8 @@
           "desc": "Your choice of kebab, chips and a 330ml Coca-Cola drink.",
           "price": 22.5,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ]
         },
         {
@@ -1356,7 +1407,8 @@
           "desc": "Your choice of kebab, chips and a 600ml Coca-Cola drink.",
           "price": 24.5,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ]
         },
         {
@@ -1414,9 +1466,10 @@
           "price": 6.5,
           "tags": [
             "v",
-            "contains-nuts"
+            "contains-nuts",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-nuts": "The menu says “Baklava” — praline/marzipan/nougat are nut confections."}
+          "tagNotes": {"contains-nuts": "The menu says “Baklava” — praline/marzipan/nougat are nut confections.", "contains-gluten": "The menu says “Baklava” — baklava is layers of filo, a wheat pastry."}
         },
         {
           "name": "Tiramisu",
@@ -1426,9 +1479,10 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “Tiramisu” — the sauce is cream- or butter-based.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base."}
+          "tagNotes": {"contains-dairy": "The menu says “Tiramisu” — the sauce is cream- or butter-based.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base.", "contains-gluten": "The menu says “Tiramisu” — made on a wheat sponge or sponge fingers."}
         },
         {
           "name": "Black forest",
@@ -1437,8 +1491,11 @@
           "price": 8.5,
           "tags": [
             "v",
-            "contains-dairy"
-          ]
+            "contains-dairy",
+            "contains-gluten",
+            "contains-egg"
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “Black forest” — made on a wheat sponge or sponge fingers.", "contains-egg": "The menu says “Black forest” — a cake batter is made with egg."}
         },
         {
           "name": "Turkish delight",
@@ -1513,8 +1570,11 @@
           "desc": "Zucchini fritter, 1 piece.",
           "price": 3,
           "tags": [
-            "v"
-          ]
+            "v",
+            "contains-gluten",
+            "contains-egg"
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “mucver” — mucver is a fritter bound with flour.", "contains-egg": "The menu says “mucver” — mucver is a fritter bound with egg."}
         },
         {
           "name": "Extra halloumi",

@@ -130,7 +130,9 @@
           "name": "Onion rings",
           "id": "onion-rings",
           "price": 2.0,
-          "tags": []
+          "tags": [
+            "contains-gluten"
+          ]
         }
       ]
     },
@@ -296,7 +298,7 @@
             "contains-dairy",
             "contains-egg"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “parmesan”.", "contains-egg": "The menu says “aioli” — an egg emulsion."}
+          "tagNotes": {"contains-gluten": "The menu says “Arancini” — arancini are rolled in breadcrumbs.", "contains-dairy": "The menu says “parmesan”.", "contains-egg": "The menu says “aioli” — an egg emulsion."}
         },
         {
           "name": "Jerk Chicken Skewers",

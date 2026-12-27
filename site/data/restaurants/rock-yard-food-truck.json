@@ -189,7 +189,8 @@
             "df",
             "v-option",
             "vg-option",
-            "contains-peanuts"
+            "contains-peanuts",
+            "contains-fish"
           ],
           "tagNotes": {"contains-peanuts": "The menu says “peanuts”."},
           "addOns": [

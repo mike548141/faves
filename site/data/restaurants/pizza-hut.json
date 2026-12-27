@@ -1467,7 +1467,9 @@
           "desc": "Choose 3 delicious flavours & 2 Sides* served in a metre box",
           "price": 44.99,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy",
+            "contains-soy"
           ]
         },
         {
@@ -1477,7 +1479,8 @@
           "price": 35.99,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “pizzas” — a wheat bakery item."}
         },
@@ -1489,7 +1492,8 @@
           "tags": [
             "contains-dairy",
             "contains-egg",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ]
         },
         {
@@ -1499,7 +1503,8 @@
           "price": 25.0,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Pizza” — a wheat bakery item."}
         },
@@ -1510,7 +1515,8 @@
           "price": 34.0,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Pizzas” — a wheat bakery item."}
         },
@@ -1521,7 +1527,8 @@
           "price": 8.49,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “pizza” — a wheat bakery item."}
         },
@@ -1532,7 +1539,8 @@
           "price": 10.49,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “pizza” — a wheat bakery item."}
         },
@@ -1543,7 +1551,8 @@
           "price": 47.99,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Pizzas” — a wheat bakery item."}
         },
@@ -1554,7 +1563,8 @@
           "price": 43.99,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “pizzas” — a wheat bakery item."}
         },
@@ -1565,7 +1575,8 @@
           "price": 52.99,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “pizzas” — a wheat bakery item."}
         },
@@ -1577,7 +1588,9 @@
           "tags": [
             "contains-dairy",
             "contains-egg",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy",
+            "contains-sesame"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Bread”."}
         }
@@ -2421,7 +2434,9 @@
           "price": 95.0,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy",
+            "contains-sesame"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Breads”."}
         },
@@ -2432,7 +2447,9 @@
           "price": 135.0,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy",
+            "contains-sesame"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Breads”."}
         },
@@ -2443,7 +2460,9 @@
           "price": 160.0,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-soy",
+            "contains-sesame"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Breads”."}
         }

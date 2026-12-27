@@ -183,7 +183,10 @@
           "dishId": "fried-won-tons",
           "desc": "6 pieces of won tons filled with chicken mince and veges, served with sweet and sour sauce.",
           "price": 12.0,
-          "tags": [],
+          "tags": [
+            "contains-gluten"
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “Won Tons” — won ton wrappers are wheat."},
           "prices": {
             "delivery": 15.0
           },
@@ -205,7 +208,10 @@
           "dishId": "won-ton-soup",
           "desc": null,
           "price": 12.5,
-          "tags": [],
+          "tags": [
+            "contains-gluten"
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “Won Ton” — won ton wrappers are wheat."},
           "prices": {
             "delivery": 15.5
           },
@@ -274,7 +280,8 @@
           "price": 20.0,
           "tags": [
             "contains-gluten",
-            "contains-egg"
+            "contains-egg",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Mee Goreng” — a wheat noodle.", "contains-egg": "The menu says “egg”."},
           "prices": {
@@ -290,7 +297,8 @@
           "tags": [
             "contains-shellfish",
             "contains-gluten",
-            "contains-egg"
+            "contains-egg",
+            "contains-soy"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid.", "contains-gluten": "The menu says “Mee Goreng” — a wheat noodle.", "contains-egg": "The menu says “egg”."},
           "prices": {
@@ -321,9 +329,10 @@
           "tags": [
             "contains-shellfish",
             "contains-egg",
-            "contains-fish"
+            "contains-fish",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “shrimps”.", "contains-egg": "The menu says “eggs”.", "contains-fish": "The menu says “fishcakes”."},
+          "tagNotes": {"contains-shellfish": "The menu says “shrimps”.", "contains-egg": "The menu says “eggs”.", "contains-fish": "The menu says “fishcakes”.", "contains-soy": "The menu says “Char Kuey Teow” — the dish is built on soy sauce or soybean paste."},
           "prices": {
             "delivery": 25.0
           },
@@ -337,7 +346,8 @@
             "contains-shellfish",
             "contains-gluten",
             "contains-egg",
-            "contains-fish"
+            "contains-fish",
+            "contains-soy"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “shrimps”.", "contains-gluten": "The menu says “Hokkien” — a wheat noodle.", "contains-egg": "The menu says “Egg”.", "contains-fish": "The menu says “fishcakes”."},
           "desc": "Egg noodles cooked with chicken, shrimps, fishcakes, fishballs and cabbage in dark gravy.",
@@ -503,9 +513,10 @@
           "desc": "Boneless beef pieces stir fried with onions and peanuts in tangy sauce. Served with steamed rice.",
           "price": 23.0,
           "tags": [
-            "contains-peanuts"
+            "contains-peanuts",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-peanuts": "The menu says “peanuts”."},
+          "tagNotes": {"contains-peanuts": "The menu says “peanuts”.", "contains-soy": "The menu says “Kung Po” — the dish is built on soy sauce or soybean paste."},
           "prices": {
             "delivery": 26.0
           },
@@ -517,9 +528,10 @@
           "desc": "Boneless chicken pieces stir fried with onions and peanuts in tangy sauce. Served with steamed rice.",
           "price": 21.0,
           "tags": [
-            "contains-peanuts"
+            "contains-peanuts",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-peanuts": "The menu says “peanuts”."},
+          "tagNotes": {"contains-peanuts": "The menu says “peanuts”.", "contains-soy": "The menu says “Kung Po” — the dish is built on soy sauce or soybean paste."},
           "prices": {
             "delivery": 26.0
           },

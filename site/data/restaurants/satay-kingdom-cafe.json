@@ -518,9 +518,10 @@
           "tags": [
             "contains-gluten",
             "contains-peanuts",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “roti”.", "contains-pork": "The menu says “Pork”."}
+          "tagNotes": {"contains-gluten": "The menu says “roti”.", "contains-peanuts": "The menu says “Kung Poh” — kung pao, however it is spelt, is made with peanuts.", "contains-pork": "The menu says “Pork”.", "contains-soy": "The menu says “Kung Poh” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "General Tso's Chicken",
@@ -719,7 +720,10 @@
           "code": "38",
           "desc": null,
           "price": 20.2,
-          "tags": []
+          "tags": [
+            "contains-fish"
+          ],
+          "tagNotes": {"contains-fish": "The menu says “Tom Yam” — seasoned with fish sauce as standard."}
         }
       ]
     },
@@ -762,9 +766,10 @@
           "tags": [
             "contains-shellfish",
             "contains-soy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “seafood” — an unnamed seafood mix reliably includes prawn or squid."}
+          "tagNotes": {"contains-shellfish": "The menu says “seafood” — an unnamed seafood mix reliably includes prawn or squid.", "contains-fish": "The menu says “tom yam” — seasoned with fish sauce as standard."}
         },
         {
           "name": "Chicken Stewed with Potato and Chinese Mushrooms",

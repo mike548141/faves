@@ -238,7 +238,8 @@
           "tags": [
             "contains-gluten",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-egg"
           ],
           "tagNotes": {"contains-gluten": "The photo’s description says “bun” — a wheat bakery item.", "contains-dairy": "The photo’s description says “cheese”.", "contains-sesame": "The photo’s description says “sesame”."}
         },
@@ -801,9 +802,10 @@
           ],
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The photo’s description says “pancakes” — a wheat bakery item.", "contains-dairy": "The photo’s description says “butter”."}
+          "tagNotes": {"contains-gluten": "The photo’s description says “pancakes” — a wheat bakery item.", "contains-dairy": "The photo’s description says “butter”.", "contains-egg": "The menu says “Hotcakes” — a cake batter is made with egg."}
         },
         {
           "name": "Big Brekkie Burger",
@@ -960,7 +962,10 @@
               "since": "2026-09-09"
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-dairy"
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Hot Chocolate” — made with milk, cream or butter."}
         },
         {
           "name": "Iced Latte",
@@ -1077,7 +1082,7 @@
             "contains-dairy",
             "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The photo’s description says “cream”.", "contains-gluten": "The menu says “Soft Serve Cone” — a wheat bakery item."}
+          "tagNotes": {"contains-dairy": "The menu says “Soft Serve” — made with milk, cream or butter.", "contains-gluten": "The menu says “Soft Serve Cone” — a wheat bakery item."}
         },
         {
           "name": "Hot Fudge Sundae",
@@ -1096,7 +1101,10 @@
               "since": "2026-09-09"
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-dairy"
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Sundae” — made with milk, cream or butter."}
         },
         {
           "name": "McFlurry",
@@ -1116,9 +1124,10 @@
             }
           ],
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The photo’s description says “biscuit” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The photo’s description says “biscuit” — a wheat bakery item.", "contains-dairy": "The menu says “McFlurry” — made with milk, cream or butter."}
         },
         {
           "name": "Thickshake",
@@ -1137,7 +1146,10 @@
               "since": "2026-09-09"
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-dairy"
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Thickshake” — made with milk, cream or butter."}
         },
         {
           "name": "Frozen Coke",

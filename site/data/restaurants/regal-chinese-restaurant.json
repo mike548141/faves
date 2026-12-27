@@ -393,7 +393,7 @@
             "contains-gluten",
             "contains-egg"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “Prawn”."}
+          "tagNotes": {"contains-shellfish": "The menu says “Prawn”.", "contains-gluten": "The menu says “Won Tons” — won ton wrappers are wheat."}
         },
         {
           "name": "Deep Fried Chicken Wings (4pc)",
@@ -684,7 +684,7 @@
             "contains-egg",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Buns” — a wheat bakery item.", "contains-egg": "The menu says “Custard” — an egg emulsion."}
+          "tagNotes": {"contains-gluten": "The menu says “Buns” — a wheat bakery item.", "contains-egg": "The menu says “Custard” — an egg emulsion.", "contains-dairy": "The menu says “Custard” — made with milk, cream or butter."}
         },
         {
           "name": "BBQ Pork Pastries (3pc)",
@@ -723,7 +723,7 @@
             "contains-gluten",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “Custard” — an egg emulsion.", "contains-gluten": "The menu says “Tarts” — a wheat bakery item."}
+          "tagNotes": {"contains-egg": "The menu says “Custard” — an egg emulsion.", "contains-gluten": "The menu says “Tarts” — a wheat bakery item.", "contains-dairy": "The menu says “Custard” — made with milk, cream or butter."}
         },
         {
           "name": "Coconut Tarts (3pc)",
@@ -822,7 +822,7 @@
             "contains-egg",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Buns” — a wheat bakery item.", "contains-egg": "The menu says “Custard” — an egg emulsion."}
+          "tagNotes": {"contains-gluten": "The menu says “Buns” — a wheat bakery item.", "contains-egg": "The menu says “Custard” — an egg emulsion.", "contains-dairy": "The menu says “Custard” — made with milk, cream or butter."}
         },
         {
           "name": "Durian Mochi (3pc)",
@@ -909,7 +909,8 @@
           "tags": [
             "contains-gluten",
             "contains-egg"
-          ]
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “Won Tons” — won ton wrappers are wheat."}
         },
         {
           "name": "Spring Rolls",
@@ -1115,7 +1116,8 @@
             "contains-shellfish",
             "contains-egg",
             "spicy-1",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Prawn”.", "contains-pork": "The menu says “Pork”."}
         },
@@ -1128,7 +1130,8 @@
             "contains-shellfish",
             "contains-egg",
             "spicy-1",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Prawn”.", "contains-pork": "The menu says “Pork”."}
         },
@@ -1142,7 +1145,7 @@
             "contains-gluten",
             "contains-egg"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “Prawn”."}
+          "tagNotes": {"contains-shellfish": "The menu says “Prawn”.", "contains-gluten": "The menu says “Won Ton” — won ton wrappers are wheat."}
         },
         {
           "name": "Prawn Won Ton Soup (For Ten)",
@@ -1154,7 +1157,7 @@
             "contains-gluten",
             "contains-egg"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “Prawn”."}
+          "tagNotes": {"contains-shellfish": "The menu says “Prawn”.", "contains-gluten": "The menu says “Won Ton” — won ton wrappers are wheat."}
         }
       ]
     },
@@ -1267,7 +1270,7 @@
             "contains-gluten",
             "contains-pork"
           ],
-          "tagNotes": {"contains-pork": "The menu says “Char Siu”."}
+          "tagNotes": {"contains-soy": "The menu says “Char Siu” — the dish is built on soy sauce or soybean paste.", "contains-pork": "The menu says “Char Siu”."}
         },
         {
           "name": "Jellyfish & Spiced Pork Leg Slices (cold dish)",
@@ -1444,7 +1447,8 @@
           "tags": [
             "contains-soy",
             "contains-gluten"
-          ]
+          ],
+          "tagNotes": {"contains-soy": "The menu says “Bean Curd”."}
         },
         {
           "name": "Brisket & Chinese Turnip",
@@ -1547,7 +1551,7 @@
             "contains-gluten",
             "contains-pork"
           ],
-          "tagNotes": {"contains-pork": "The menu says “Pork”."}
+          "tagNotes": {"contains-soy": "The menu says “Bean Curd”.", "contains-pork": "The menu says “Pork”."}
         },
         {
           "name": "Chao Zhou Style Pork Tripe",
@@ -2059,9 +2063,10 @@
           "tags": [
             "contains-shellfish",
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “Shrimps”.", "contains-pork": "The menu says “Pork”."}
+          "tagNotes": {"contains-shellfish": "The menu says “Shrimps”.", "contains-pork": "The menu says “Pork”.", "contains-soy": "The menu says “Bean Curd”."}
         },
         {
           "name": "Regal Silky Smooth Tofu served with Bak Choi, Chicken, Chinese Mushroom",
@@ -2085,7 +2090,8 @@
           "desc": null,
           "price": 28.0,
           "tags": [
-            "contains-egg"
+            "contains-egg",
+            "contains-shellfish"
           ]
         },
         {
@@ -2157,7 +2163,8 @@
           "desc": null,
           "price": 28.0,
           "tags": [
-            "v"
+            "v",
+            "contains-soy"
           ]
         },
         {
@@ -2472,7 +2479,8 @@
             "v",
             "contains-gluten",
             "contains-egg"
-          ]
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “Won Tons” — won ton wrappers are wheat."}
         },
         {
           "name": "Mushrooms Sweet Corn Soup",
@@ -2925,8 +2933,10 @@
           "desc": null,
           "price": 48.0,
           "tags": [
-            "spicy-1"
-          ]
+            "spicy-1",
+            "contains-fish"
+          ],
+          "tagNotes": {"contains-fish": "The menu says “Grouper”."}
         },
         {
           "name": "Stir Fried Beef/Chicken with Cumin and Chili",
@@ -3077,7 +3087,10 @@
           "dishId": "traditional-cantonese-sweet-beancurd",
           "desc": null,
           "price": null,
-          "tags": [],
+          "tags": [
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “Beancurd”."},
           "needs": [
             {
               "what": "price",

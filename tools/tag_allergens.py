@@ -623,6 +623,85 @@ RULES = [
     # --- sesame -------------------------------------------------------
     ("contains-sesame", "STATED", "names sesame", r"\b(sesame|tahini)\b", None),
     ("contains-sesame", "DERIVED", "hummus is made with tahini", r"\b(hummus|houmous|halva)\b", None),
+
+    # --- dishes whose name settles it, found by reading (2026-12-27, 080/310) -----
+    # Eight readers went through all 3,829 dishes and most of what they found was not
+    # a mis-match but a WORD NOBODY HAD TAUGHT THIS TOOL: 36 kebab-shop rows served
+    # with tabouli and no gluten tag, a nasi lemak with no tag at all. Each rule here
+    # says what the dish IS, so a menu read next year is covered as well.
+    #
+    # The bar, and it is the reason some of what they found is not here: the
+    # allergen is part of the named dish by definition. "BBQ pork is marinated in soy,
+    # soy is brewed with wheat" is two steps, and the second is a guess about a sauce
+    # the menu does not name; a false gluten warning costs a coeliac something too
+    # (ADR 0097). `sambal` alone is not here either: Malaysian sambal is belacan,
+    # sambal oelek is chillies and salt, and the corpus holds both.
+    ("contains-gluten", "DERIVED", "tabouli is made with bulgur, a cracked wheat",
+     r"\b(tab+o?ul(?:i|e|eh)|bulg(?:u|hu|a)r)\b", None),
+    ("contains-gluten", "DERIVED", "won ton wrappers are wheat", r"\bwon\ston\b", None),
+    ("contains-gluten", "DERIVED", "baklava is layers of filo, a wheat pastry", r"\bbaklava\b", None),
+    ("contains-gluten", "DERIVED", "made on a wheat sponge or sponge fingers",
+     r"\b(tiramisu|lamington|black\s?forest)\b", None),
+    ("contains-gluten", "DERIVED", "cooked in a wheat-flour batter", r"\b(takoyaki|corn\s?dog)\b", None),
+    ("contains-gluten", "DERIVED", "a wheat noodle", r"\b(yakisoba|shanghai\s+noodle)\b", None),
+    # Mücver, as three NZ menus spell it.
+    ("contains-gluten", "DERIVED", "mucver is a fritter bound with flour", r"\bm[uü][cç]i?ver\b", None),
+    ("contains-egg", "DERIVED", "mucver is a fritter bound with egg", r"\bm[uü][cç]i?ver\b", None),
+    # `english muffin` is a yeast bread with no egg in it, and `McMuffin` is one.
+    # `brownie` is not here: Pizza Hut's brownie ICE CREAM is tagged from its own
+    # allergen document, which lists no egg. Nor is `sticky date pudding`: the one on
+    # Cook at Home prints its whole recipe and there is no egg in it.
+    ("contains-egg", "DERIVED", "a cake batter is made with egg",
+     r"\b((?<!english )muffin|lamington|black\s?forest|hot\s?cake|"
+     r"(?:carrot|banana|mud)\s?cake|(?:banana|lemon)\s?(?:loaf|bread))\b", None),
+    # 🛑 PEANUTS AND EGG ONLY. A standard nasi lemak also has dried anchovies and a
+    # shrimp-paste sambal, but two of the three on the corpus LIST what is on the plate
+    # and name neither. A described dish is what it says; a bare name is the standard
+    # recipe. A pattern cannot tell those apart, so the bare one is tagged by hand.
+    # `mee goreng` (soy) and `Caesar` (anchovy) are out for the same reason: Thai Tara
+    # seasons its mee goreng with curry powder, and two Caesars here are dressed in
+    # ranch and in aioli.
+    ("contains-peanuts", "DERIVED", "nasi lemak is served with fried peanuts", r"\bnasi\s?lemak\b", None),
+    ("contains-egg", "DERIVED", "nasi lemak is served with an egg", r"\bnasi\s?lemak\b", None),
+    # `kung pao` was already here; the corpus also writes Gong Poh, Kung Po, Kung Poh.
+    ("contains-peanuts", "DERIVED", "kung pao, however it is spelt, is made with peanuts",
+     r"\b(?:kung|gong)\s?(?:pao|po|poh|bao)\b", None),
+    ("contains-soy", "DERIVED", "the dish is built on soy sauce or soybean paste",
+     r"\b((?:kung|gong)\s?(?:pao|po|poh|bao)|"
+     r"(?:char|chew|fried)\s?(?:kway|kuey|kuay|kua|kuai)\s?te[oa]w|gochujang|karaage|"
+     r"chashu|cha\s?shu|yakiniku|char\s?siu|cha\s?siu)\b", None),
+    ("contains-soy", "STATED", "bean curd is tofu, and inari is a tofu pocket", r"\b(bean\s?curd|inari)\b", None),
+    ("contains-soy", "DERIVED", "Nutella is made with soy lecithin", r"\bnutella\b", None),
+    ("contains-fish", "DERIVED", "seasoned with fish sauce as standard",
+     r"\b(tom\s?y[au]m|tom\s?kha|larb|laab|pad\s?thai|nuoc\s?cham)\b", None),
+    ("contains-fish", "DERIVED", "miso soup and agedashi are made on dashi, a bonito stock",
+     r"\b(miso\s?soup|agedashi|takoyaki)\b", None),
+    ("contains-fish", "DERIVED", "Caesar dressing is made with anchovy", r"\bcaes[ae]r\s+dressing\b", None),
+    ("contains-fish", "STATED", "names a fish", r"\bgrouper\b", None),
+    ("contains-shellfish", "STATED", "octopus is a mollusc", r"\b(octopus|takoyaki)\b", None),
+    ("contains-dairy", "DERIVED", "made with yoghurt",
+     r"\b(raita|lassi|labneh|(?:tandoori|tikka)(?!\s+(?:naan|roti|bread)))\b", None),
+    ("contains-dairy", "DERIVED", "made with milk, cream or butter",
+     r"\b(makh?ani|sundae|thick\s?shake|mcflurry|soft\s?serve|custard|caramel\s?slice|"
+     r"lolly\s?cake|hot\s?chocolate|piccolo|con\s?panna)\b", NON_DAIRY),
+    ("contains-nuts", "DERIVED", "dukkah is ground nuts, seeds and spice", r"\bdukk?ah\b", None),
+    ("contains-sesame", "DERIVED", "dukkah is ground nuts, seeds and spice", r"\bdukk?ah\b", None),
+    ("contains-gluten", "STATED", "names a wheat bread, pasta or dumpling",
+     r"\b(focaccia|panini|pide|bruschetta|ficelle|ciabatta|bao|fettucine|gnocchi)\b", None),
+    ("contains-gluten", "DERIVED", "arancini are rolled in breadcrumbs", r"\barancini\b", None),
+    ("contains-gluten", "DERIVED", "a sponge pudding made with wheat flour", r"\bsticky\s+date\s+pudding\b", None),
+    ("contains-egg", "DERIVED", "egg is in the batter, sponge or pastry",
+     r"\b(waffle|french\s+toast|corn\s+fritter|éclair|eclair)\b", None),
+    ("contains-egg", "DERIVED", "bearnaise is egg yolk and butter", r"\bb[eé]arnaise\b", None),
+    ("contains-dairy", "DERIVED", "the sauce is made with butter", r"\b(hollandaise|b[eé]arnaise)\b", None),
+    ("contains-dairy", "DERIVED", "an espresso milk drink", r"\b(mochaccino|macciato)\b", NON_DAIRY),
+    ("contains-dairy", "DERIVED", "filled with cream or custard", r"\b(éclair|eclair)\b", None),
+    # `red bean paste` is adzuki, not soy, and it fills half the buns in Wellington.
+    ("contains-soy", "DERIVED", "the sauce is soy-based",
+     r"\b(ponzu|galbi|korean\s+bbq\s+sauce|(?<!red )bean\s+(?:paste|sauce))\b", None),
+    ("contains-sesame", "DERIVED", "furikake is a seaweed and sesame seasoning", r"\bfurikake\b", None),
+    ("contains-fish", "DERIVED", "nahm jim is made with fish sauce", r"\bnah?m\s+jim\b", None),
+    ("contains-shellfish", "DERIVED", "krupuk are prawn crackers", r"\bk(?:e)?rupuk\b", None),
 ]
 
 # --- plurals, fixed once for every rule (2026-09-08, roadmap 110/050) -------

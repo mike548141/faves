@@ -262,7 +262,10 @@
           "dishId": "combination-chew-kua-teaw",
           "desc": null,
           "price": 19.5,
-          "tags": [],
+          "tags": [
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “Chew Kua Teaw” — the dish is built on soy sauce or soybean paste."},
           "prices": {
             "online": 32.2
           },
@@ -274,9 +277,10 @@
           "desc": null,
           "price": 20.5,
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid."},
+          "tagNotes": {"contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid.", "contains-soy": "The menu says “Chew Kua Teaw” — the dish is built on soy sauce or soybean paste."},
           "prices": {
             "online": 33.8
           },
@@ -288,8 +292,10 @@
           "desc": null,
           "price": 19.5,
           "tags": [
-            "v"
+            "v",
+            "contains-soy"
           ],
+          "tagNotes": {"contains-soy": "The menu says “Chew Kua Teaw” — the dish is built on soy sauce or soybean paste."},
           "prices": {
             "online": 32.2
           },
@@ -360,7 +366,8 @@
           "desc": null,
           "price": 22.5,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Hokkien” — a wheat noodle."},
           "prices": {
@@ -438,7 +445,8 @@
           "price": 18.5,
           "tags": [
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Wonton” — a wheat-flour wrapper.", "contains-pork": "The menu says “Pork”."},
           "prices": {
@@ -453,7 +461,8 @@
           "price": 21.0,
           "tags": [
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Wonton” — a wheat-flour wrapper.", "contains-pork": "The menu says “Pork”."},
           "prices": {
@@ -466,7 +475,9 @@
           "dishId": "kai-see-mein",
           "desc": null,
           "price": 19.5,
-          "tags": [],
+          "tags": [
+            "contains-gluten"
+          ],
           "prices": {
             "online": 32.2
           },
@@ -505,7 +516,8 @@
           "desc": null,
           "price": 22.0,
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."},
           "prices": {
@@ -529,7 +541,10 @@
           "dishId": "dry-fried-kua-teaw-chicken-or-beef",
           "desc": null,
           "price": 21.5,
-          "tags": [],
+          "tags": [
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “Fried Kua Teaw” — the dish is built on soy sauce or soybean paste."},
           "prices": {
             "online": 35.5
           },
@@ -577,8 +592,10 @@
           "desc": null,
           "price": 20.5,
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-fish"
           ],
+          "tagNotes": {"contains-fish": "The menu says “Tom Yum” — seasoned with fish sauce as standard."},
           "code": "S27",
           "revisions": [
             {
@@ -596,9 +613,10 @@
           "desc": null,
           "price": 23.0,
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid."},
+          "tagNotes": {"contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid.", "contains-fish": "The menu says “Tom Yum” — seasoned with fish sauce as standard."},
           "code": "S27",
           "revisions": [
             {
@@ -617,7 +635,8 @@
           "price": 21.5,
           "tags": [
             "contains-shellfish",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Mee Goreng” — a wheat noodle."},
           "code": "S28",
@@ -638,7 +657,8 @@
           "price": 24.0,
           "tags": [
             "contains-shellfish",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid.", "contains-gluten": "The menu says “Mee Goreng” — a wheat noodle."},
           "code": "S28",
@@ -708,7 +728,8 @@
           "desc": null,
           "price": 24.0,
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."},
           "prices": {
@@ -772,7 +793,11 @@
           "dishId": "malaysian-style-gong-poh-chicken-on-rice",
           "desc": null,
           "price": 22.5,
-          "tags": [],
+          "tags": [
+            "contains-peanuts",
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-peanuts": "The menu says “Gong Poh” — kung pao, however it is spelt, is made with peanuts.", "contains-soy": "The menu says “Gong Poh” — the dish is built on soy sauce or soybean paste."},
           "prices": {
             "online": 37.1
           },
@@ -945,7 +970,13 @@
           "dishId": "nasi-lemak",
           "desc": null,
           "price": 24.0,
-          "tags": [],
+          "tags": [
+            "contains-peanuts",
+            "contains-egg",
+            "contains-fish",
+            "contains-shellfish"
+          ],
+          "tagNotes": {"contains-peanuts": "The menu says “Nasi Lemak” — nasi lemak is served with fried peanuts.", "contains-egg": "The menu says “Nasi Lemak” — nasi lemak is served with an egg."},
           "prices": {
             "online": 39.6
           },

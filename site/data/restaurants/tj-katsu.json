@@ -371,7 +371,8 @@
           "desc": "Japanese style seaweed salad.",
           "price": 6.9,
           "tags": [
-            "v"
+            "v",
+            "contains-sesame"
           ]
         },
         {
@@ -414,9 +415,11 @@
           "price": 10.9,
           "tags": [
             "contains-shellfish",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-fish",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “pancake” — a wheat bakery item."}
+          "tagNotes": {"contains-shellfish": "The menu says “Takoyaki”.", "contains-gluten": "The menu says “pancake” — a wheat bakery item.", "contains-fish": "The menu says “Takoyaki” — miso soup and agedashi are made on dashi, a bonito stock."}
         }
       ]
     },
@@ -431,9 +434,10 @@
           "price": 18.9,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Katsu” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “miso”."}
+          "tagNotes": {"contains-gluten": "The menu says “Katsu” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “miso”.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Katsu + Curry",
@@ -442,9 +446,10 @@
           "price": 19.9,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Katsu” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “miso”."}
+          "tagNotes": {"contains-gluten": "The menu says “Katsu” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “miso”.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Katsu + Teriyaki Noodle",
@@ -453,9 +458,10 @@
           "price": 19.9,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Katsu” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “miso”."}
+          "tagNotes": {"contains-gluten": "The menu says “Katsu” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “miso”.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Teriyaki Chicken Noodle",
@@ -464,9 +470,10 @@
           "price": 19.9,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat.", "contains-soy": "The menu says “miso”."}
+          "tagNotes": {"contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat.", "contains-soy": "The menu says “miso”.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Teriyaki Beef Noodle",
@@ -475,9 +482,10 @@
           "price": 19.9,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat.", "contains-soy": "The menu says “miso”."}
+          "tagNotes": {"contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat.", "contains-soy": "The menu says “miso”.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Teriyaki Tofu Noodle",
@@ -486,9 +494,10 @@
           "price": 18.9,
           "tags": [
             "contains-gluten",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat.", "contains-soy": "The menu says “Tofu”."}
+          "tagNotes": {"contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat.", "contains-soy": "The menu says “Tofu”.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Teriyaki Chicken-don",
@@ -497,9 +506,10 @@
           "price": 18.9,
           "tags": [
             "contains-soy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-soy": "The menu says “miso”.", "contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat."}
+          "tagNotes": {"contains-soy": "The menu says “miso”.", "contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Teriyaki Beef-don",
@@ -508,9 +518,10 @@
           "price": 18.9,
           "tags": [
             "contains-soy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-soy": "The menu says “miso”.", "contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat."}
+          "tagNotes": {"contains-soy": "The menu says “miso”.", "contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Spicy Chicken-don",
@@ -519,9 +530,10 @@
           "price": 18.9,
           "tags": [
             "spicy-1",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-soy": "The menu says “miso”."}
+          "tagNotes": {"contains-soy": "The menu says “miso”.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Teriyaki Tofu-don",
@@ -530,9 +542,10 @@
           "price": 17.9,
           "tags": [
             "contains-soy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-soy": "The menu says “Tofu”.", "contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat."}
+          "tagNotes": {"contains-soy": "The menu says “Tofu”.", "contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Teriyaki Salmon-don",
@@ -571,9 +584,10 @@
           "tags": [
             "contains-gluten",
             "contains-soy",
-            "contains-egg"
+            "contains-egg",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “tempura” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “Tofu”.", "contains-egg": "The menu says “tempura” — egg is in the batter or base."}
+          "tagNotes": {"contains-gluten": "The menu says “tempura” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “Tofu”.", "contains-egg": "The menu says “tempura” — egg is in the batter or base.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Teriyaki Chicken Bento",
@@ -582,9 +596,10 @@
           "price": 25.9,
           "tags": [
             "contains-soy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-soy": "The menu says “miso”.", "contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat."}
+          "tagNotes": {"contains-soy": "The menu says “miso”.", "contains-gluten": "The menu says “Teriyaki” — soy sauce is brewed with wheat.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         },
         {
           "name": "Fresh Salmon Bento",
@@ -619,9 +634,10 @@
           "tags": [
             "contains-gluten",
             "contains-soy",
-            "contains-egg"
+            "contains-egg",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “tempura” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “miso”.", "contains-egg": "The menu says “tempura” — egg is in the batter or base."}
+          "tagNotes": {"contains-gluten": "The menu says “tempura” — battered/crumbed coatings are wheat flour.", "contains-soy": "The menu says “miso”.", "contains-egg": "The menu says “tempura” — egg is in the batter or base.", "contains-fish": "The menu says “miso soup” — miso soup and agedashi are made on dashi, a bonito stock."}
         }
       ]
     }

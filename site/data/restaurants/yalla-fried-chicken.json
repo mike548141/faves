@@ -81,7 +81,7 @@
             "contains-dairy",
             "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “Cheesy”."}
+          "tagNotes": {"contains-dairy": "The menu says “Cheesy”.", "contains-gluten": "The menu says “Corndog” — cooked in a wheat-flour batter."}
         }
       ]
     },
@@ -96,7 +96,8 @@
           "price": 18,
           "tags": [
             "halal",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini."}
         },
@@ -175,7 +176,11 @@
           "name": "Corndog + Small Fries",
           "dishId": "corndog-small-fries",
           "price": 14.99,
-          "tags": []
+          "tags": [
+            "contains-gluten",
+            "contains-dairy"
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “Corndog” — cooked in a wheat-flour batter."}
         },
         {
           "name": "Chicken Burger + Small Fries + Any Drink",

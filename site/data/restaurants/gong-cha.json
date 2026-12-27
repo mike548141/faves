@@ -826,9 +826,10 @@
           "tags": [
             "contains-dairy",
             "contains-egg",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Waffle” — a wheat bakery item."}
+          "tagNotes": {"contains-egg": "The menu says “Waffle” — egg is in the batter, sponge or pastry.", "contains-gluten": "The menu says “Waffle” — a wheat bakery item."}
         },
         {
           "name": "Milkfoam Caramel Waffle",
@@ -840,7 +841,7 @@
             "contains-egg",
             "contains-gluten"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Waffle” — a wheat bakery item."}
+          "tagNotes": {"contains-egg": "The menu says “Waffle” — egg is in the batter, sponge or pastry.", "contains-gluten": "The menu says “Waffle” — a wheat bakery item."}
         },
         {
           "name": "QQ Passionfruit Eggette Waffle",
@@ -851,7 +852,7 @@
             "contains-egg",
             "contains-gluten"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Waffle” — a wheat bakery item."}
+          "tagNotes": {"contains-egg": "The menu says “Waffle” — egg is in the batter, sponge or pastry.", "contains-gluten": "The menu says “Waffle” — a wheat bakery item."}
         },
         {
           "name": "Eureka Caramel Popcorn",
@@ -1637,7 +1638,8 @@
           "desc": null,
           "price": 8.4,
           "tags": [
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Milk”."},
           "addOns": [

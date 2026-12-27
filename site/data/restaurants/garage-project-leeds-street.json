@@ -85,7 +85,8 @@
           "price": 5,
           "tags": [
             "v",
-            "gf"
+            "gf",
+            "contains-dairy"
           ]
         }
       ]
@@ -167,9 +168,10 @@
           "tags": [
             "v",
             "df",
-            "contains-egg"
+            "contains-egg",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “Mayo” — an egg emulsion."}
+          "tagNotes": {"contains-egg": "The menu says “Mayo” — an egg emulsion.", "contains-soy": "The menu says “Gochujang” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Proper Crisps",

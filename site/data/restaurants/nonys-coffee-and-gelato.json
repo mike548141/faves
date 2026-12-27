@@ -39,7 +39,7 @@
           "dishId": "gelato-tub",
           "desc": "Strawberry, chocolate, vanilla, lemon or caramel.",
           "price": null,
-          "tags": [],
+          "tags": ["contains-dairy"],
           "needs": [
             {
               "what": "price",

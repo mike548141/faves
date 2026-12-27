@@ -265,7 +265,7 @@
             "contains-dairy",
             "gf-option"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “butter”."}
+          "tagNotes": {"contains-gluten": "The menu says “Ciabatta”.", "contains-dairy": "The menu says “butter”."}
         },
         {
           "name": "Focaccia",
@@ -274,7 +274,8 @@
           "price": 9,
           "tags": [
             "contains-gluten"
-          ]
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “Focaccia”."}
         },
         {
           "name": "Taramasalata",
@@ -306,7 +307,8 @@
           "tags": [
             "contains-gluten",
             "contains-dairy",
-            "contains-pork"
+            "contains-pork",
+            "contains-egg"
           ],
           "tagNotes": {"contains-pork": "The menu says “Ham”."}
         },
@@ -343,7 +345,7 @@
             "contains-gluten",
             "contains-egg"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “mozzarella”."}
+          "tagNotes": {"contains-dairy": "The menu says “mozzarella”.", "contains-gluten": "The menu says “Arancini” — arancini are rolled in breadcrumbs."}
         },
         {
           "name": "Smoked Fish Croquette",
@@ -397,7 +399,7 @@
             "contains-gluten",
             "contains-shellfish"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid."}
+          "tagNotes": {"contains-gluten": "The menu says “Focaccia”.", "contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid."}
         }
       ]
     },
@@ -503,7 +505,7 @@
             "gf-option",
             "contains-fish"
           ],
-          "tagNotes": {"contains-fish": "The menu says “Fish”."}
+          "tagNotes": {"contains-gluten": "The menu says “Tabbouleh” — tabouli is made with bulgur, a cracked wheat.", "contains-fish": "The menu says “Fish”."}
         },
         {
           "name": "Local Line Caught Market Fish (Gluten Free)",
@@ -1556,7 +1558,8 @@
           "price": 7.5,
           "tags": [
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Hot Chocolate” — made with milk, cream or butter."}
         }
       ]
     }

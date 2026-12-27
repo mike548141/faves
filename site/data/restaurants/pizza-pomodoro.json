@@ -663,9 +663,10 @@
             "contains-gluten",
             "contains-nuts",
             "contains-dairy",
-            "contains-egg"
+            "contains-egg",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “pizza” — a wheat bakery item.", "contains-nuts": "The menu says “Nutella” — Nutella is a hazelnut spread.", "contains-egg": "The menu says “custard” — an egg emulsion."}
+          "tagNotes": {"contains-gluten": "The menu says “pizza” — a wheat bakery item.", "contains-nuts": "The menu says “Nutella” — Nutella is a hazelnut spread.", "contains-dairy": "The menu says “custard” — made with milk, cream or butter.", "contains-egg": "The menu says “custard” — an egg emulsion.", "contains-soy": "The menu says “Nutella” — Nutella is made with soy lecithin."}
         },
         {
           "name": "Vanilla Panna Cotta",
@@ -697,7 +698,7 @@
             "contains-gluten",
             "contains-egg"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cream”.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base."}
+          "tagNotes": {"contains-dairy": "The menu says “cream”.", "contains-gluten": "The menu says “Tiramisu” — made on a wheat sponge or sponge fingers.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base."}
         },
         {
           "name": "Tiramisu Caffe",
@@ -709,7 +710,7 @@
             "contains-gluten",
             "contains-egg"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cream”.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base."}
+          "tagNotes": {"contains-dairy": "The menu says “cream”.", "contains-gluten": "The menu says “Tiramisu” — made on a wheat sponge or sponge fingers.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base."}
         },
         {
           "name": "Tiramisu Pistacchio",
@@ -722,7 +723,7 @@
             "contains-egg",
             "contains-nuts"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cream”.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base."}
+          "tagNotes": {"contains-dairy": "The menu says “cream”.", "contains-gluten": "The menu says “Tiramisu” — made on a wheat sponge or sponge fingers.", "contains-egg": "The menu says “Tiramisu” — egg is in the batter or base."}
         }
       ]
     },

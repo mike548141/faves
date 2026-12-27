@@ -224,7 +224,9 @@
               "change": "Menu renamed it from “Money bag” to “Money bags”."
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-gluten"
+          ]
         },
         {
           "name": "Squid rings",
@@ -290,7 +292,8 @@
           "desc": "Deep-fried succulent seasoned prawn. Served with sweet chilli sauce. Price not recorded — the menu's handwritten price sticker was unreadable, so ask when you order.",
           "price": null,
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Prawns”."}
         },
@@ -388,8 +391,10 @@
           ],
           "tags": [
             "spicy-2",
-            "contains-pork"
-          ]
+            "contains-pork",
+            "contains-fish"
+          ],
+          "tagNotes": {"contains-fish": "The menu says “Tom yum” — seasoned with fish sauce as standard."}
         },
         {
           "name": "Spicy fried rice",
@@ -427,9 +432,10 @@
           "tags": [
             "contains-peanuts",
             "contains-egg",
-            "contains-pork"
+            "contains-pork",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-peanuts": "The menu says “peanuts”.", "contains-egg": "The menu says “egg”."}
+          "tagNotes": {"contains-peanuts": "The menu says “peanuts”.", "contains-egg": "The menu says “egg”.", "contains-fish": "The menu says “Pad thai” — seasoned with fish sauce as standard."}
         },
         {
           "name": "Pad see ewe",
@@ -464,7 +470,8 @@
           ],
           "tags": [
             "contains-egg",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-egg": "The menu says “egg”."}
         },
@@ -634,9 +641,10 @@
           "tags": [
             "contains-dairy",
             "spicy-2",
-            "contains-pork"
+            "contains-pork",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “milk”."}
+          "tagNotes": {"contains-dairy": "The menu says “milk”.", "contains-fish": "The menu says “tom yum” — seasoned with fish sauce as standard."}
         }
       ]
     },
@@ -651,7 +659,8 @@
           "desc": "A tangy Thai-style spicy salad with lime juice, chilli flakes, shallots, coriander, ground rice and fresh herbs. Served with rice.",
           "price": 21.5,
           "tags": [
-            "spicy-2"
+            "spicy-2",
+            "contains-fish"
           ]
         },
         {
@@ -661,8 +670,10 @@
           "desc": "A tangy Thai-style spicy salad with minced chicken, lime juice, chilli flakes, shallots, coriander, ground rice and fresh herbs. Served with rice.",
           "price": 21.5,
           "tags": [
-            "spicy-2"
-          ]
+            "spicy-2",
+            "contains-fish"
+          ],
+          "tagNotes": {"contains-fish": "The menu says “Larb” — seasoned with fish sauce as standard."}
         },
         {
           "name": "Larb duck salad",
@@ -671,8 +682,10 @@
           "desc": "A tangy Thai-style spicy salad with roasted duck, lime juice, chilli flakes, shallots, coriander, ground rice and fresh herbs. Served with rice.",
           "price": 26,
           "tags": [
-            "spicy-2"
-          ]
+            "spicy-2",
+            "contains-fish"
+          ],
+          "tagNotes": {"contains-fish": "The menu says “Larb” — seasoned with fish sauce as standard."}
         },
         {
           "name": "Larb crispy pork",
@@ -682,9 +695,10 @@
           "price": 28.5,
           "tags": [
             "spicy-2",
-            "contains-pork"
+            "contains-pork",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-pork": "The menu says “pork”."}
+          "tagNotes": {"contains-pork": "The menu says “pork”.", "contains-fish": "The menu says “Larb” — seasoned with fish sauce as standard."}
         }
       ]
     },
@@ -783,8 +797,10 @@
           "tags": [
             "gf",
             "spicy-2",
-            "contains-pork"
-          ]
+            "contains-pork",
+            "contains-fish"
+          ],
+          "tagNotes": {"contains-fish": "The menu says “Tom yum” — seasoned with fish sauce as standard."}
         },
         {
           "name": "Wonton soup with BBQ pork",
@@ -799,7 +815,9 @@
           ],
           "tags": [
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-shellfish",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Wonton” — a wheat-flour wrapper.", "contains-pork": "The menu says “pork”."}
         },
@@ -870,8 +888,10 @@
             }
           ],
           "tags": [
-            "contains-pork"
-          ]
+            "contains-pork",
+            "contains-fish"
+          ],
+          "tagNotes": {"contains-fish": "The menu says “Tom kha” — seasoned with fish sauce as standard."}
         },
         {
           "name": "Tom yum soup",
@@ -886,8 +906,10 @@
           ],
           "tags": [
             "spicy-2",
-            "contains-pork"
-          ]
+            "contains-pork",
+            "contains-fish"
+          ],
+          "tagNotes": {"contains-fish": "The menu says “Tom yum” — seasoned with fish sauce as standard."}
         }
       ]
     },

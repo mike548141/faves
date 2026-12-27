@@ -159,3 +159,9 @@
   vocabulary, which `110/050` owns, not a boundary fault. `--compounds`
   reports **45 near-miss groups** still open for a human to rule on.
   CLAUDE.md's `test_validate.py` line says 144 mutations; it is now **147**.
+
+  ✅ **The fourth half is closed too, 2026-12-27 (`080/310`,
+  [ADR 0181](../../decisions/0181-a-dish-takes-the-allergens-its-name-settles-and-no-guess-beyond.md)).**
+  BurgerFuel's 17 burgers with no gluten warning now carry one, from the venue's own
+  words rather than a guess: its bun swap reads *"Switch the wholemeal bun for a gluten
+  friendly bun"*, so the bun it swaps out has gluten.

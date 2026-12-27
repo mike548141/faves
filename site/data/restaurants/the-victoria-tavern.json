@@ -593,7 +593,7 @@
             "contains-dairy",
             "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “butter”."}
+          "tagNotes": {"contains-dairy": "The menu says “butter”.", "contains-gluten": "The menu says “ciabatta”."}
         },
         {
           "name": "Moroccan spiced lamb koftas on flatbread w/ spiced tomato & red pepper chilli relish, tahini",
@@ -618,7 +618,7 @@
             "contains-gluten",
             "contains-nuts"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “bread”."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-gluten": "The menu says “bread”.", "contains-nuts": "The menu says “dukkah” — dukkah is ground nuts, seeds and spice."}
         },
         {
           "name": "Potato dauphine, pecorino & aioli",
@@ -740,7 +740,7 @@
             "contains-dairy",
             "contains-nuts"
           ],
-          "tagNotes": {"contains-nuts": "The menu says “pesto” — pesto is made with pine nuts."}
+          "tagNotes": {"contains-gluten": "The menu says “bruschetta”.", "contains-nuts": "The menu says “pesto” — pesto is made with pine nuts."}
         },
         {
           "name": "Palusami – Samoan coconut & taro leaf gratin, sweet potato crisp",
@@ -780,9 +780,10 @@
             "contains-egg",
             "contains-gluten",
             "contains-dairy",
-            "contains-pork"
+            "contains-pork",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-egg": "The menu says “egg”.", "contains-gluten": "The menu says “croutons”.", "contains-dairy": "The menu says “parmesan”.", "contains-pork": "The menu says “bacon”."}
+          "tagNotes": {"contains-egg": "The menu says “egg”.", "contains-gluten": "The menu says “croutons”.", "contains-dairy": "The menu says “parmesan”.", "contains-pork": "The menu says “bacon”.", "contains-fish": "The menu says “Caeser dressing” — Caesar dressing is made with anchovy."}
         },
         {
           "name": "Roasted pumpkin, chickpeas, feta, toasted pumpkin & sunflower seed, salad greens, pecorino & rocket mayo",
@@ -807,7 +808,7 @@
             "contains-nuts",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-nuts": "The menu says “pesto” — pesto is made with pine nuts.", "contains-dairy": "The menu says “pecorino”."}
+          "tagNotes": {"contains-gluten": "The menu says “gnocchi”.", "contains-nuts": "The menu says “pesto” — pesto is made with pine nuts.", "contains-dairy": "The menu says “pecorino”."}
         },
         {
           "name": "Beef cheek ragu, pappardelle w/ pecorino & gremolata",
@@ -904,8 +905,10 @@
           "price": 28.5,
           "tags": [
             "vg",
-            "gf"
-          ]
+            "gf",
+            "contains-dairy"
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “labneh” — made with yoghurt."}
         },
         {
           "name": "Crispy skinned duck breast, potato pavé, baby carrots, cherry jus",
@@ -2786,7 +2789,8 @@
           "price": 4.5,
           "tags": [
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Hot Chocolate” — made with milk, cream or butter."}
         },
         {
           "name": "Lemon, honey & ginger",

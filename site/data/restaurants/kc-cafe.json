@@ -126,7 +126,9 @@
               "recorded": "2026-07-06"
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-soy"
+          ]
         },
         {
           "name": "BBQ Pork & Chicken on Rice",
@@ -140,7 +142,8 @@
             }
           ],
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."}
         },
@@ -206,7 +209,8 @@
             }
           ],
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Mee Goreng” — a wheat noodle."}
         },
@@ -238,7 +242,8 @@
             }
           ],
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."}
         },
@@ -256,7 +261,8 @@
           "tags": [
             "contains-gluten",
             "contains-egg",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Egg Noodle” — a wheat noodle.", "contains-egg": "The menu says “Egg”.", "contains-pork": "The menu says “Pork”."}
         },
@@ -273,7 +279,8 @@
           ],
           "tags": [
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Wonton” — a wheat-flour wrapper.", "contains-pork": "The menu says “Pork”."}
         }
@@ -311,7 +318,8 @@
             }
           ],
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."}
         },
@@ -421,7 +429,8 @@
           ],
           "tags": [
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Wontons” — a wheat-flour wrapper.", "contains-pork": "The menu says “Pork”."}
         },
@@ -437,7 +446,8 @@
             }
           ],
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."}
         },
@@ -543,7 +553,9 @@
               "recorded": "2026-07-06"
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-egg"
+          ]
         },
         {
           "name": "Mince Beef and Egg Soup",
@@ -572,7 +584,10 @@
               "recorded": "2026-07-06"
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-soy",
+            "contains-egg"
+          ]
         },
         {
           "name": "Tofu & Vegetable Soup",
@@ -615,7 +630,8 @@
             }
           ],
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Wonton” — a wheat-flour wrapper."}
         },
@@ -732,7 +748,8 @@
           "desc": null,
           "price": 14.5,
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."}
         },
@@ -744,7 +761,8 @@
           "price": 5.6,
           "tags": [
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Pork Bun” — a wheat-flour wrapper.", "contains-pork": "The menu says “Pork”."}
         },
@@ -919,7 +937,8 @@
             }
           ],
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."}
         },
@@ -1024,7 +1043,8 @@
           ],
           "tags": [
             "contains-shellfish",
-            "contains-soy"
+            "contains-soy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Oyster”.", "contains-soy": "The menu says “Soya”."}
         },
@@ -1139,7 +1159,8 @@
           ],
           "tags": [
             "contains-shellfish",
-            "contains-soy"
+            "contains-soy",
+            "contains-egg"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid.", "contains-soy": "The menu says “Tofu”."}
         },
@@ -1242,9 +1263,10 @@
             }
           ],
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-pork": "The menu says “Pork”."}
+          "tagNotes": {"contains-pork": "The menu says “Pork”.", "contains-soy": "The menu says “Bean Sauce” — the sauce is soy-based."}
         },
         {
           "name": "Belly Pork with Chef's Special Sauce",
@@ -1301,7 +1323,8 @@
             }
           ],
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."}
         },
@@ -1594,7 +1617,10 @@
               "recorded": "2026-07-06"
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “Bean Paste” — the sauce is soy-based."}
         },
         {
           "name": "Beef and Vegetable in Teriyaki Sauce",
@@ -1686,9 +1712,10 @@
             }
           ],
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “Prawn”."}
+          "tagNotes": {"contains-shellfish": "The menu says “Prawn”.", "contains-soy": "The menu says “Bean Paste” — the sauce is soy-based."}
         },
         {
           "name": "Salt & Pepper Squid",
@@ -1752,7 +1779,8 @@
             }
           ],
           "tags": [
-            "contains-fish"
+            "contains-fish",
+            "contains-soy"
           ],
           "tagNotes": {"contains-fish": "The menu says “Fish”."}
         },
@@ -1858,7 +1886,10 @@
               "recorded": "2026-07-06"
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-soy"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “Bean Curd”."}
         },
         {
           "name": "Tender Beef in Hot & Sour Soup",
@@ -1984,7 +2015,9 @@
             }
           ],
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."}
         },
@@ -2030,7 +2063,8 @@
           ],
           "tags": [
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Chow Mein” — a wheat noodle.", "contains-pork": "The menu says “Pork”."}
         },
@@ -2080,7 +2114,8 @@
           ],
           "tags": [
             "contains-shellfish",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Shrimp”.", "contains-pork": "The menu says “Pork”."}
         },
@@ -2109,9 +2144,10 @@
             }
           ],
           "tags": [
-            "contains-peanuts"
+            "contains-peanuts",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-peanuts": "The menu says “Pad Thai” — pad thai is finished with crushed peanuts."}
+          "tagNotes": {"contains-peanuts": "The menu says “Pad Thai” — pad thai is finished with crushed peanuts.", "contains-fish": "The menu says “Pad Thai” — seasoned with fish sauce as standard."}
         },
         {
           "name": "Hot and Sour Noodle Soup with Pork Mince and Pickle",
@@ -2120,7 +2156,8 @@
           "desc": null,
           "price": 23.4,
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-pork": "The menu says “Pork”."}
         },
@@ -2182,7 +2219,9 @@
           ],
           "tags": [
             "contains-shellfish",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy",
+            "contains-egg"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Shrimp”.", "contains-pork": "The menu says “Pork”."}
         },
@@ -2198,7 +2237,8 @@
             }
           ],
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Hokkien” — a wheat noodle."}
         },
@@ -2407,7 +2447,9 @@
               "recorded": "2026-07-06"
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-dairy"
+          ]
         },
         {
           "name": "Lemon Tea",
@@ -2478,7 +2520,8 @@
           "desc": null,
           "price": 14.5,
           "tags": [
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Cream”."}
         },

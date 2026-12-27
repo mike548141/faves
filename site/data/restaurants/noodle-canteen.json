@@ -178,7 +178,8 @@
             "spicy-1",
             "contains-shellfish",
             "contains-soy",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “shrimp”.", "contains-soy": "The menu says “soy”.", "contains-pork": "The menu says “pork”."}
         },
@@ -315,7 +316,9 @@
           "code": "13",
           "desc": "Thin rice noodles with beef and fresh vegetables in a Mongolian sauce.",
           "price": 19,
-          "tags": []
+          "tags": [
+            "contains-soy"
+          ]
         },
         {
           "name": "Thai curry chicken",
@@ -336,7 +339,8 @@
           "tags": [
             "contains-gluten",
             "contains-egg",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Egg noodles” — a wheat noodle.", "contains-egg": "The menu says “Egg”.", "contains-pork": "The menu says “pork”."}
         },
@@ -514,8 +518,10 @@
           "desc": "Rice noodles with chicken, tomato, pineapple and fresh vegetables in a Thai hot and sour soup.",
           "price": 19,
           "tags": [
-            "spicy-1"
-          ]
+            "spicy-1",
+            "contains-fish"
+          ],
+          "tagNotes": {"contains-fish": "The menu says “Tom yum” — seasoned with fish sauce as standard."}
         }
       ]
     },
@@ -603,7 +609,10 @@
           "desc": null,
           "price": 21,
           "tags": [
-            "contains-nuts"
+            "contains-nuts",
+            "contains-egg",
+            "contains-soy",
+            "contains-shellfish"
           ],
           "tagNotes": {"contains-nuts": "The menu says “Cashew”."}
         },
@@ -662,7 +671,8 @@
           "desc": null,
           "price": 22,
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “prawn”."}
         },
@@ -673,7 +683,8 @@
           "desc": null,
           "price": 22,
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “prawn”."}
         },
@@ -718,7 +729,9 @@
           "desc": null,
           "price": 19,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “mee goreng” — a wheat noodle."}
         },
@@ -789,7 +802,8 @@
           "desc": null,
           "price": 21,
           "tags": [
-            "contains-pork"
+            "contains-pork",
+            "contains-shellfish"
           ]
         },
         {
@@ -830,7 +844,8 @@
           "desc": null,
           "price": 19.5,
           "tags": [
-            "spicy-1"
+            "spicy-1",
+            "contains-pork"
           ]
         },
         {
@@ -840,7 +855,10 @@
           "desc": null,
           "price": 21,
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-fish",
+            "contains-gluten",
+            "contains-egg"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “Seafood” — an unnamed seafood mix reliably includes prawn or squid."}
         },
@@ -850,7 +868,10 @@
           "code": "58",
           "desc": null,
           "price": 19,
-          "tags": []
+          "tags": [
+            "contains-gluten"
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “Shanghai noodles” — a wheat noodle."}
         }
       ]
     }

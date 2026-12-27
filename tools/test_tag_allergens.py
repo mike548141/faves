@@ -978,6 +978,46 @@ json.dump(out, sys.stdout)
 
 # group name -> [(text, tags it MUST gain, tags it must NOT gain), …]
 PROBES = {
+    # --- found by reading every dish (2026-12-27, 080/310, ADR 0181) --------
+    "a dish whose name settles it: the words nobody had taught the tool": [
+        ("Chicken kebab with lettuce, hummus, tabuli and sauce", {"contains-gluten", "contains-sesame"}, set()),
+        ("Falafel Iskender, tabouli", {"contains-gluten"}, set()),
+        ("Tabbouleh", {"contains-gluten"}, set()),
+        ("Fried Won Tons", {"contains-gluten"}, set()),
+        ("Baklava", {"contains-gluten", "contains-nuts"}, set()),
+        ("Malaysian Style Gong Poh Chicken on Rice", {"contains-peanuts", "contains-soy"}, set()),
+        ("Kung Po Beef", {"contains-peanuts", "contains-soy"}, set()),
+        ("Takoyaki", {"contains-gluten", "contains-shellfish", "contains-fish"}, set()),
+        ("Muciver kebab", {"contains-gluten", "contains-egg"}, set()),
+        ("Tom Yam Noodle Soup", {"contains-fish"}, set()),
+        ("Katsu, served with miso soup", {"contains-fish", "contains-soy", "contains-gluten"}, set()),
+        ("Steamed Grouper with Chopped Chili", {"contains-fish"}, set()),
+        ("Raita", {"contains-dairy"}, set()),
+        ("Eggs Benedict, hollandaise", {"contains-egg", "contains-dairy"}, set()),
+        ("Dukkah scrambled eggs", {"contains-nuts", "contains-sesame", "contains-egg"}, set()),
+        ("Cauli crunch, furikake, ponzu", {"contains-sesame", "contains-soy"}, set()),
+    ],
+    # 🛑 WHAT THE SAME RULES MUST NOT SAY. Each absence is a real row, or the twin of
+    # one, that a first draft got wrong or would have.
+    "a dish whose name settles it: and what the name does not settle": [
+        ("Tandoori chicken", {"contains-dairy"}, set()),
+        ("Tandoori naan", {"contains-gluten"}, {"contains-dairy"}),
+        ("Blueberry muffin", {"contains-egg"}, set()),
+        ("English muffin, ham", {"contains-gluten"}, {"contains-egg"}),
+        ("Belly pork with bean sauce", {"contains-soy"}, set()),
+        ("Red bean paste bun", {"contains-gluten"}, {"contains-soy"}),
+        # A nasi lemak that lists its parts is what it lists: the rule stops at the
+        # two allergens every one of them has.
+        ("Nasi Lemak", {"contains-peanuts", "contains-egg"}, {"contains-fish", "contains-shellfish"}),
+        ("Mee goreng, nasi goreng curry powder", {"contains-gluten"}, {"contains-soy"}),
+        ("Caesar, house-made aioli", {"contains-egg"}, {"contains-fish"}),
+        ("Cos lettuce, Caeser dressing", {"contains-fish"}, set()),
+        ("Sambal chicken", set(), {"contains-shellfish"}),
+        ("Fudgy chunks of brownie goodness in ice cream", {"contains-gluten"}, {"contains-egg"}),
+        ("Sticky date pudding", {"contains-gluten"}, {"contains-egg"}),
+        # Two steps is a guess: the pork is marinated, the marinade has soy, soy has wheat.
+        ("Char siu fried rice", {"contains-soy", "contains-pork"}, {"contains-gluten"}),
+    ],
     # --- pork (owner-ruled 2026-09-29, ADR 0140) ---------------------------
     # 🛑 THE DANGEROUS DIRECTION FIRST: a pork dish the menu describes only as
     # "sausage" or "pepperoni" IS tagged. A reader who chose Halal is relying on
@@ -1764,6 +1804,19 @@ NAIVE_SPANS = (
 )
 
 BREAKERS = {
+    # --- found by reading (2026-12-27, 080/310) ------------------------------
+    "tabouli untaught again": (
+        [(r'r"\b(tab+o?ul(?:i|e|eh)|bulg(?:u|hu|a)r)\b"', r'r"\b(bulg(?:u|hu|a)r)\b"')],
+        ["a dish whose name settles it: the words nobody had taught the tool"]),
+    "red bean paste read as soy": (
+        [("(?<!red )bean", "bean")],
+        ["a dish whose name settles it: and what the name does not settle"]),
+    "tandoori bread read as a yoghurt marinade": (
+        [(r"(?:tandoori|tikka)(?!\s+(?:naan|roti|bread))", "(?:tandoori|tikka)")],
+        ["a dish whose name settles it: and what the name does not settle"]),
+    "an english muffin read as a cake": (
+        [("(?<!english )muffin|", "muffin|")],
+        ["a dish whose name settles it: and what the name does not settle"]),
     # --- POINTER notes (2026-10-01, roadmap 080/280) -----------------------
     # One breaker per claim, and the two that matter are the pair around the
     # veto: removing it must fail the ABSENCE, and WIDENING it to the whole

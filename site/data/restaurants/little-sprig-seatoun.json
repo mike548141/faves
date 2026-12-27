@@ -205,7 +205,8 @@
           "tags": [
             "contains-gluten",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “labneh” — made with yoghurt."}
         },
         {
           "name": "Fried Chicken",
@@ -226,7 +227,8 @@
           "tags": [
             "contains-gluten",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “tabbouleh” — tabouli is made with bulgur, a cracked wheat.", "contains-dairy": "The menu says “labneh” — made with yoghurt."}
         },
         {
           "name": "Crispy Tempura Broccolini",

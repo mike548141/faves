@@ -80,7 +80,9 @@
           "name": "Toasted focaccia",
           "id": "toasted-focaccia",
           "price": 1.5,
-          "tags": []
+          "tags": [
+            "contains-gluten"
+          ]
         }
       ]
     }
@@ -142,8 +144,10 @@
           "price": 16.0,
           "tags": [
             "vg",
-            "gf-option"
-          ]
+            "gf-option",
+            "contains-gluten"
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “focaccia”."}
         },
         {
           "name": "Fluffy pancakes",
@@ -152,7 +156,9 @@
           "price": 28.0,
           "tags": [
             "contains-gluten",
-            "contains-pork"
+            "contains-pork",
+            "contains-egg",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “pancakes” — a wheat bakery item.", "contains-pork": "The menu says “bacon”."}
         },
@@ -268,9 +274,11 @@
           "tags": [
             "gf-option",
             "contains-egg",
-            "contains-pork"
+            "contains-pork",
+            "contains-gluten",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “eggs”.", "contains-pork": "The menu says “bacon”."}
+          "tagNotes": {"contains-egg": "The menu says “eggs”.", "contains-pork": "The menu says “bacon”.", "contains-gluten": "The menu says “focaccia”.", "contains-dairy": "The menu says “hollandaise” — the sauce is made with butter."}
         },
         {
           "name": "Montreal",
@@ -280,9 +288,11 @@
           "tags": [
             "gf-option",
             "contains-fish",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-fish": "The menu says “salmon”.", "contains-egg": "The menu says “eggs”."}
+          "tagNotes": {"contains-fish": "The menu says “salmon”.", "contains-egg": "The menu says “eggs”.", "contains-gluten": "The menu says “focaccia”.", "contains-dairy": "The menu says “hollandaise” — the sauce is made with butter."}
         },
         {
           "name": "Florentine",
@@ -292,9 +302,11 @@
           "tags": [
             "v",
             "gf-option",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “eggs”."}
+          "tagNotes": {"contains-egg": "The menu says “eggs”.", "contains-gluten": "The menu says “focaccia”.", "contains-dairy": "The menu says “hollandaise” — the sauce is made with butter."}
         }
       ]
     },
@@ -354,9 +366,10 @@
           "price": 29.0,
           "tags": [
             "df",
-            "contains-pork"
+            "contains-pork",
+            "contains-fish"
           ],
-          "tagNotes": {"contains-pork": "The menu says “pork”."}
+          "tagNotes": {"contains-pork": "The menu says “pork”.", "contains-fish": "The menu says “nahm jim” — nahm jim is made with fish sauce."}
         },
         {
           "name": "Pan fried fish",
@@ -368,9 +381,10 @@
             "df-option",
             "contains-fish",
             "contains-egg",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-fish": "The menu says “fish”.", "contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-sesame": "The menu says “sesame”."}
+          "tagNotes": {"contains-fish": "The menu says “fish”.", "contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-sesame": "The menu says “sesame”.", "contains-soy": "The menu says “ponzu” — the sauce is soy-based."}
         },
         {
           "name": "Malaysian fish curry",
@@ -390,9 +404,11 @@
           "price": 32.0,
           "tags": [
             "gf-option",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “sandwich” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “sandwich” — a wheat bakery item.", "contains-egg": "The menu says “bearnaise” — bearnaise is egg yolk and butter.", "contains-dairy": "The menu says “bearnaise” — the sauce is made with butter."}
         },
         {
           "name": "Chicken & avo burger",
@@ -412,9 +428,10 @@
           "tags": [
             "v",
             "vg-option",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “parmesan”."}
+          "tagNotes": {"contains-dairy": "The menu says “parmesan”.", "contains-gluten": "The menu says “Gnocchi”."}
         },
         {
           "name": "Soup of the day",
@@ -655,9 +672,10 @@
           "dishId": "hollandaise",
           "price": 4.0,
           "tags": [
-            "contains-egg"
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “Hollandaise” — an egg emulsion."}
+          "tagNotes": {"contains-egg": "The menu says “Hollandaise” — an egg emulsion.", "contains-dairy": "The menu says “Hollandaise” — the sauce is made with butter."}
         }
       ]
     },
@@ -697,9 +715,10 @@
           "tags": [
             "df",
             "gf-option",
-            "contains-egg"
+            "contains-egg",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion."}
+          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-soy": "The menu says “gochujang” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Fried cauliflower",
@@ -709,9 +728,10 @@
           "tags": [
             "df",
             "gf-option",
-            "contains-egg"
+            "contains-egg",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion."}
+          "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-soy": "The menu says “gochujang” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Hand cut or shoestring chips",
@@ -1238,18 +1258,22 @@
           "dishId": "coffee-eclair",
           "price": 7.0,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “eclair” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “eclair” — a wheat bakery item.", "contains-egg": "The menu says “eclair” — egg is in the batter, sponge or pastry.", "contains-dairy": "The menu says “eclair” — filled with cream or custard."}
         },
         {
           "name": "Chocolate eclair",
           "dishId": "chocolate-eclair",
           "price": 7.0,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “eclair” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “eclair” — a wheat bakery item.", "contains-egg": "The menu says “eclair” — egg is in the batter, sponge or pastry.", "contains-dairy": "The menu says “eclair” — filled with cream or custard."}
         },
         {
           "name": "Chocolate cake",
@@ -1266,7 +1290,10 @@
           "dishId": "brownie",
           "desc": "No added gluten.",
           "price": 5.5,
-          "tags": []
+          "tags": [
+            "contains-egg",
+            "contains-dairy"
+          ]
         },
         {
           "name": "Spiced ginger love muffin",
@@ -1274,15 +1301,18 @@
           "desc": "No added gluten. Dairy free.",
           "price": 7.0,
           "tags": [
-            "df"
-          ]
+            "df",
+            "contains-egg"
+          ],
+          "tagNotes": {"contains-egg": "The menu says “muffin” — a cake batter is made with egg."}
         },
         {
           "name": "Boysenberry tart",
           "dishId": "boysenberry-tart",
           "price": 7.5,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “tart” — a wheat bakery item."}
         },
@@ -1291,7 +1321,9 @@
           "dishId": "passionfruit-lime-tart",
           "price": 7.5,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “tart” — a wheat bakery item."}
         },
@@ -1300,16 +1332,18 @@
           "dishId": "caramel-slice",
           "price": 5.5,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “slice” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “slice” — a wheat bakery item.", "contains-dairy": "The menu says “Caramel slice” — made with milk, cream or butter."}
         },
         {
           "name": "Citrus slice",
           "dishId": "citrus-slice",
           "price": 5.5,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “slice” — a wheat bakery item."}
         },
@@ -1336,7 +1370,10 @@
           "name": "Corn & potato fritter",
           "dishId": "corn-potato-fritter",
           "price": 7.8,
-          "tags": []
+          "tags": [
+            "contains-gluten",
+            "contains-egg"
+          ]
         },
         {
           "name": "Potato top beef pie",
@@ -1396,7 +1433,7 @@
             "contains-gluten",
             "contains-pork"
           ],
-          "tagNotes": {"contains-pork": "The menu says “Bacon”."}
+          "tagNotes": {"contains-gluten": "The menu says “panini”.", "contains-pork": "The menu says “Bacon”."}
         },
         {
           "name": "Chicken panini",
@@ -1404,7 +1441,8 @@
           "price": 12.5,
           "tags": [
             "contains-gluten"
-          ]
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “panini”."}
         },
         {
           "name": "Sausage roll",
@@ -1474,16 +1512,19 @@
           "dishId": "blueberry-muffin",
           "price": 6.0,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “muffin” — a wheat bakery item."}
+          "tagNotes": {"contains-gluten": "The menu says “muffin” — a wheat bakery item.", "contains-egg": "The menu says “muffin” — a cake batter is made with egg."}
         },
         {
           "name": "Date scone",
           "dishId": "date-scone",
           "price": 6.0,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “scone” — a wheat bakery item."}
         },
@@ -1501,9 +1542,10 @@
           "price": 6.0,
           "tags": [
             "contains-gluten",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “muffin” — a wheat bakery item.", "contains-dairy": "The menu says “cheese”."}
+          "tagNotes": {"contains-gluten": "The menu says “muffin” — a wheat bakery item.", "contains-dairy": "The menu says “cheese”.", "contains-egg": "The menu says “muffin” — a cake batter is made with egg."}
         },
         {
           "name": "Cheese scone",
@@ -1527,7 +1569,10 @@
               "since": "2026-09-09"
             }
           ],
-          "tags": []
+          "tags": [
+            "contains-gluten"
+          ],
+          "tagNotes": {"contains-gluten": "The menu says “focaccia”."}
         }
       ]
     }

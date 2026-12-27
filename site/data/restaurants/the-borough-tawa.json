@@ -264,7 +264,9 @@
         {
           "name": "Mash",
           "id": "mash",
-          "tags": []
+          "tags": [
+            "contains-dairy"
+          ]
         }
       ]
     },
@@ -365,8 +367,11 @@
           "price": 20.0,
           "tags": [
             "v",
-            "gf-option"
-          ]
+            "gf-option",
+            "contains-soy",
+            "contains-gluten"
+          ],
+          "tagNotes": {"contains-soy": "The menu says “Korean BBQ sauce” — the sauce is soy-based."}
         },
         {
           "name": "Salt & Pepper Squid",
@@ -387,9 +392,10 @@
           "tags": [
             "contains-sesame",
             "spicy-1",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “sesame”.", "contains-pork": "The menu says “Pork”."}
+          "tagNotes": {"contains-sesame": "The menu says “sesame”.", "contains-pork": "The menu says “Pork”.", "contains-soy": "The menu says “Gochujang” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Loaded Fries",
@@ -437,7 +443,8 @@
             "contains-sesame",
             "contains-egg",
             "contains-shellfish",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
           "tagNotes": {"contains-gluten": "The menu says “bread”.", "contains-dairy": "The menu says “buttermilk”.", "contains-shellfish": "The menu says “squid”.", "contains-pork": "The menu says “pork”."}
         }
@@ -454,7 +461,9 @@
           "price": 29.5,
           "tags": [
             "contains-gluten",
-            "contains-egg"
+            "contains-egg",
+            "contains-dairy",
+            "contains-fish"
           ],
           "tagNotes": {"contains-gluten": "The menu says “Crumbed” — battered/crumbed coatings are wheat flour."},
           "addOns": [
@@ -706,7 +715,7 @@
             "contains-fish",
             "contains-pork"
           ],
-          "tagNotes": {"contains-egg": "The menu says “eggs”.", "contains-fish": "The menu says “salmon”.", "contains-pork": "The menu says “bacon”."},
+          "tagNotes": {"contains-egg": "The menu says “eggs”.", "contains-dairy": "The menu says “hollandaise” — the sauce is made with butter.", "contains-fish": "The menu says “salmon”.", "contains-pork": "The menu says “bacon”."},
           "addOns": [
             "rosti-benedict-choice"
           ]
@@ -780,7 +789,7 @@
             "contains-egg",
             "contains-pork"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Waffles” — a wheat bakery item.", "contains-dairy": "The menu says “Buttermilk”.", "contains-pork": "The menu says “bacon”."}
+          "tagNotes": {"contains-gluten": "The menu says “Waffles” — a wheat bakery item.", "contains-dairy": "The menu says “Buttermilk”.", "contains-egg": "The menu says “Waffles” — egg is in the batter, sponge or pastry.", "contains-pork": "The menu says “bacon”."}
         },
         {
           "name": "Sweet Waffles",
@@ -793,7 +802,7 @@
             "contains-dairy",
             "contains-egg"
           ],
-          "tagNotes": {"contains-gluten": "The menu says “Waffles” — a wheat bakery item.", "contains-dairy": "The menu says “mascarpone”."}
+          "tagNotes": {"contains-gluten": "The menu says “Waffles” — a wheat bakery item.", "contains-dairy": "The menu says “mascarpone”.", "contains-egg": "The menu says “Waffles” — egg is in the batter, sponge or pastry."}
         },
         {
           "name": "The Borough Big Breakfast",
@@ -875,7 +884,7 @@
             "contains-egg",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-egg": "The menu says “Hollandaise” — an egg emulsion."}
+          "tagNotes": {"contains-egg": "The menu says “Hollandaise” — an egg emulsion.", "contains-dairy": "The menu says “Hollandaise” — the sauce is made with butter."}
         },
         {
           "name": "NGA bread",
@@ -927,7 +936,8 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-egg"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Cheesecake” — the sauce is cream- or butter-based."}
         },
@@ -942,7 +952,7 @@
             "contains-gluten",
             "contains-egg"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cream”."}
+          "tagNotes": {"contains-dairy": "The menu says “cream”.", "contains-gluten": "The menu says “Sticky Date Pudding” — a sponge pudding made with wheat flour."}
         }
       ]
     },
@@ -969,8 +979,10 @@
           "desc": "Crispy chicken bites served with fries and ketchup. Free sundae included with every kids' meal.",
           "price": 15.0,
           "tags": [
-            "contains-gluten"
-          ]
+            "contains-gluten",
+            "contains-dairy"
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “sundae” — made with milk, cream or butter."}
         },
         {
           "name": "Lil' Fish & Chips",
@@ -979,9 +991,10 @@
           "price": 15.0,
           "tags": [
             "contains-gluten",
-            "contains-fish"
+            "contains-fish",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-fish": "The menu says “Fish”."}
+          "tagNotes": {"contains-fish": "The menu says “Fish”.", "contains-dairy": "The menu says “sundae” — made with milk, cream or butter."}
         },
         {
           "name": "Mini VIP Pizza",
@@ -1015,7 +1028,8 @@
           "tags": [
             "v",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Hot Chocolate” — made with milk, cream or butter."}
         },
         {
           "name": "Kid's Fluffy",
@@ -1797,7 +1811,8 @@
           "tags": [
             "v",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Mochaccino” — an espresso milk drink."}
         },
         {
           "name": "Short Macchiato",
@@ -1840,7 +1855,8 @@
           "tags": [
             "v",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Hot Chocolate” — made with milk, cream or butter."}
         },
         {
           "name": "Lemon, Honey & Ginger",

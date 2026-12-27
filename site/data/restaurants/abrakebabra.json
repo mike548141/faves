@@ -195,7 +195,8 @@
           "price": 17,
           "tags": [
             "contains-egg",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “mayo” — an egg emulsion.", "contains-sesame": "The menu says “tahini”."}
         }
@@ -372,9 +373,10 @@
           "price": 22,
           "tags": [
             "contains-sesame",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip.", "contains-gluten": "The menu says “tabouli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Chicken Iskender",
@@ -383,9 +385,10 @@
           "price": 19.5,
           "tags": [
             "contains-sesame",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip.", "contains-gluten": "The menu says “tabouli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Lamb Iskender",
@@ -394,9 +397,10 @@
           "price": 19,
           "tags": [
             "contains-sesame",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip.", "contains-gluten": "The menu says “tabouli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Mixed Iskender",
@@ -405,9 +409,10 @@
           "price": 19.5,
           "tags": [
             "contains-sesame",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip.", "contains-gluten": "The menu says “tabouli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Vegetarian Iskender",
@@ -417,9 +422,10 @@
           "tags": [
             "v",
             "contains-sesame",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip.", "contains-gluten": "The menu says “tabouli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Falafel Iskender",
@@ -430,9 +436,10 @@
             "v",
             "gf",
             "contains-sesame",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip.", "contains-gluten": "The menu says “tabouli” — tabouli is made with bulgur, a cracked wheat."}
         },
         {
           "name": "Diablo Iskender",
@@ -442,9 +449,10 @@
           "tags": [
             "spicy-3",
             "contains-sesame",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip."}
+          "tagNotes": {"contains-sesame": "The menu says “hummus” — hummus is made with tahini.", "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip.", "contains-gluten": "The menu says “tabouli” — tabouli is made with bulgur, a cracked wheat."}
         }
       ]
     },
@@ -1021,9 +1029,11 @@
           "price": 5.5,
           "tags": [
             "v",
-            "contains-nuts"
+            "contains-nuts",
+            "contains-gluten",
+            "contains-dairy"
           ],
-          "tagNotes": {"contains-nuts": "The menu says “Baklava” — praline/marzipan/nougat are nut confections."}
+          "tagNotes": {"contains-nuts": "The menu says “Baklava” — praline/marzipan/nougat are nut confections.", "contains-gluten": "The menu says “Baklava” — baklava is layers of filo, a wheat pastry."}
         },
         {
           "name": "Turkish Delight",

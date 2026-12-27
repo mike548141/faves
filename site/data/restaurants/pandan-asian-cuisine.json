@@ -587,7 +587,8 @@
           "desc": null,
           "price": 5.5,
           "tags": [
-            "v"
+            "v",
+            "contains-gluten"
           ]
         },
         {
@@ -597,7 +598,8 @@
           "price": 6,
           "tags": [
             "v",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Butter”."}
         },
@@ -609,7 +611,8 @@
           "tags": [
             "v",
             "contains-egg",
-            "spicy-1"
+            "spicy-1",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-egg": "The menu says “Egg”."}
         },
@@ -620,7 +623,8 @@
           "price": 7.5,
           "tags": [
             "v",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “cheese”."}
         }
@@ -677,7 +681,7 @@
             "contains-peanuts",
             "contains-soy"
           ],
-          "tagNotes": {"contains-peanuts": "The menu says “peanut”."}
+          "tagNotes": {"contains-peanuts": "The menu says “peanut”.", "contains-soy": "The menu says “bean curd”."}
         },
         {
           "name": "Curry laksa",
@@ -771,9 +775,10 @@
           "desc": "Flaky rice noodles stir fried in a homemade sauce with chicken and seafood.",
           "price": 23,
           "tags": [
-            "contains-shellfish"
+            "contains-shellfish",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-shellfish": "The menu says “seafood” — an unnamed seafood mix reliably includes prawn or squid."}
+          "tagNotes": {"contains-shellfish": "The menu says “seafood” — an unnamed seafood mix reliably includes prawn or squid.", "contains-soy": "The menu says “Char kuay teow” — the dish is built on soy sauce or soybean paste."}
         },
         {
           "name": "Mamak mee goreng",
@@ -794,7 +799,8 @@
           "price": 23,
           "tags": [
             "contains-shellfish",
-            "contains-gluten"
+            "contains-gluten",
+            "contains-soy"
           ],
           "tagNotes": {"contains-shellfish": "The menu says “seafood” — an unnamed seafood mix reliably includes prawn or squid.", "contains-gluten": "The menu says “Hokkien” — a wheat noodle."}
         },
@@ -850,7 +856,8 @@
           "tags": [
             "v",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “Raita” — made with yoghurt."}
         },
         {
           "name": "Papadum",
@@ -952,7 +959,8 @@
           "tags": [
             "v",
             "contains-dairy"
-          ]
+          ],
+          "tagNotes": {"contains-dairy": "The menu says “lassi” — made with yoghurt."}
         },
         {
           "name": "Milo ice",
@@ -961,7 +969,8 @@
           "price": 7.5,
           "tags": [
             "v",
-            "contains-dairy"
+            "contains-dairy",
+            "contains-gluten"
           ]
         },
         {
@@ -970,7 +979,8 @@
           "desc": null,
           "price": 5.5,
           "tags": [
-            "v"
+            "v",
+            "contains-dairy"
           ]
         },
         {

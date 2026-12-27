@@ -9,6 +9,11 @@ content freshness separately from this file.
 ## [Unreleased]
 
 ### Changed
+- **Allergen warnings are far more complete.** Every dish at every place was read for
+  what its menu implies, and 659 warnings were added at 48 places: peanuts in a nasi
+  lemak, gluten in everything that comes with tabouli, fish in miso soup, butter in
+  hollandaise. A dish with no warning still means nobody has said, never that it is
+  free of it.
 - **Baylands Brewery has its own menu again, and its opening hours.** What we held
   was its Wellington on a Plate festival menu from August. It is now the brewery's
   own, dated 16 November: pizzas, new small plates and current prices.

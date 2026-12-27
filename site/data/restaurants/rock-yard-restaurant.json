@@ -327,7 +327,9 @@
           "tags": [
             "gf",
             "df",
-            "contains-pork"
+            "contains-pork",
+            "contains-fish",
+            "contains-shellfish"
           ],
           "tagNotes": {"contains-pork": "The menu says “pork”."}
         },
@@ -341,7 +343,8 @@
             "df",
             "contains-peanuts",
             "v-option",
-            "vg-option"
+            "vg-option",
+            "contains-fish"
           ],
           "tagNotes": {"contains-peanuts": "The menu says “peanuts”."}
         },
@@ -355,7 +358,8 @@
             "df",
             "contains-peanuts",
             "contains-shellfish",
-            "contains-soy"
+            "contains-soy",
+            "contains-fish"
           ],
           "tagNotes": {"contains-peanuts": "The menu says “peanut”.", "contains-shellfish": "The menu says “prawn”.", "contains-soy": "The menu says “soy”."},
           "addOns": [
@@ -796,7 +800,8 @@
           "price": 29.0,
           "tags": [
             "gf",
-            "df"
+            "df",
+            "contains-fish"
           ]
         },
         {
@@ -895,7 +900,9 @@
           "tags": [
             "gf",
             "df",
-            "contains-pork"
+            "contains-pork",
+            "contains-fish",
+            "contains-shellfish"
           ],
           "tagNotes": {"contains-pork": "The menu says “pork”."}
         },
@@ -908,7 +915,8 @@
             "gf",
             "df",
             "contains-peanuts",
-            "contains-pork"
+            "contains-pork",
+            "contains-fish"
           ],
           "tagNotes": {"contains-peanuts": "The menu says “peanut”.", "contains-pork": "The menu says “pork”."},
           "addOns": [
@@ -936,7 +944,8 @@
           "tags": [
             "gf",
             "df",
-            "contains-peanuts"
+            "contains-peanuts",
+            "contains-fish"
           ],
           "tagNotes": {"contains-peanuts": "The menu says “peanut”."}
         }
@@ -1057,7 +1066,8 @@
           "tags": [
             "v",
             "contains-dairy",
-            "contains-egg"
+            "contains-egg",
+            "contains-gluten"
           ],
           "tagNotes": {"contains-dairy": "The menu says “Cheesecake” — the sauce is cream- or butter-based."}
         },

@@ -152,7 +152,7 @@
             "contains-nuts",
             "contains-sesame"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “Hummus” — hummus is made with tahini."}
+          "tagNotes": {"contains-gluten": "The menu says “Ciabatta”.", "contains-nuts": "The menu says “Dukkah” — dukkah is ground nuts, seeds and spice.", "contains-sesame": "The menu says “Hummus” — hummus is made with tahini."}
         },
         {
           "name": "Beef Meatballs / Tomato + Roast Capsicum Ragu / Mozzarella",
@@ -176,7 +176,7 @@
             "contains-dairy",
             "contains-nuts"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “Brie”.", "contains-nuts": "The menu says “Hazelnuts”."}
+          "tagNotes": {"contains-gluten": "The menu says “Ciabatta”.", "contains-dairy": "The menu says “Brie”.", "contains-nuts": "The menu says “Hazelnuts”."}
         },
         {
           "name": "Hand Cut Corn Chips / Guacamole / Salsa",
