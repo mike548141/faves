@@ -1,9 +1,12 @@
-- [ ] 🎯 **Stage 1: a branch can serve its own menu**
+- [~] 🎯 **Stage 1: a branch can serve its own menu**
       `[L][schema][ux][data]` — filed 2026-12-27 by work run `6440e5aa`. The
       first build stage of
       [ADR 0169](../../decisions/0169-provider-branch-and-menu-are-three-independent-objects.md)
       (decision 9), and the one a real record waits on. Until now it was only in
       that ADR and in `010`'s closing line, so no queue could offer it.
+
+  (claimed 2026-12-27-2207 UTC, session 6440e5aa, worktree
+  faves-qr-6440-menus: slice 1 only, the shape and its gate, no data moved)
 
   **What is already settled, and by whom.**
   - The model: the owner said go on 2026-11-16, and corrected it to three
