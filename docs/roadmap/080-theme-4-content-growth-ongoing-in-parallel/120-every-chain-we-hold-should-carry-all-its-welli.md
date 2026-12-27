@@ -124,3 +124,17 @@
   temporally closed". With the source contradicting itself, the record stays
   closed; an in-person look or the owner settles it.
   📌 **Claim released.**
+
+  🔎 **Re-read 2026-12-27 (work run `6440e5aa`): the McDonald's and Subway half
+  points at an item that has closed.** This item parks both chains on `130`, and
+  `130` finished on 2026-10-17: every Subway branch we hold now has hours, and
+  three of McDonald's six. It never set out to add branches. So the rest of the
+  region for those two chains is owed here, by the standing instruction above, and
+  nothing on the board said so.
+  - **We hold** 5 Subway and 6 McDonald's branches. How many the region has was
+    not counted: `mcdonalds.com` refuses automated reads (HTTP 403, `040/010`),
+    and `130` found both store finders need a person's clicks.
+  - 🎯 **Not put to the owner yet.** `130` read hours from Google Maps on his word,
+    for branches already held. Does that word stretch to finding and adding the
+    missing ones the same way? Recommended: yes, both chains, address and hours
+    from the listing and the pin from OSM as usual. Without a yes this waits.

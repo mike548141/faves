@@ -25,6 +25,15 @@
     reader an error at the moment they try to book. No `data/bookings/` row
     was written and no site data changed. ⏳ Try again when the widget loads a
     venue; the three links are the ones above.
+
+    **Re-checked 2026-12-27 (about 13:55 UTC): still failing, none shipped, but
+    half of it has moved.** The production API now tells a real account from an
+    invented one (200 for Charley Noble and The Victoria Tavern, 404 for the
+    made-up id; the dev API still 404s everything). The booking page has not
+    caught up: rendered in headless Chrome, all three still say only *"We couldn't
+    load the venue right now"*. Rock Yard was not re-read. Re-check by rendering
+    the page; the API's 200 alone would now mislead. (Do not keep that API's
+    reply: it names a staff member.)
   - **Pandan's Sipo link is per branch**, and `ordering[]` is per venue, so a
     venue-level "Book a table" would book Melling only. Needs a per-branch
     home for links, which is a schema question, not a data one.

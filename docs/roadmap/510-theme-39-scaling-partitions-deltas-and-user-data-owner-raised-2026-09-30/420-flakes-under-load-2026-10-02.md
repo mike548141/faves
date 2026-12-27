@@ -188,3 +188,10 @@
   test's name was never kept, and this test was only added on 2026-10-16, after
   that sighting on 2026-10-02. So item 1's own flake is still unnamed.
   The `addon_check` and `cook_check` ones are untouched.
+
+  🔎 **Another sighting, 2026-12-27, cause not found:** `device_check` stopped twice
+  with a harness error in its section 11 (closing Settings hands back focus), after
+  73 and 75 passes. Four more runs, alternating that run's code with the commit
+  before it, all passed 91/0, at one-minute loads of 7 to 31. So it is not the
+  change. It is not shown to be load either: the aborts came at about 9 to 25,
+  inside the range that passed.

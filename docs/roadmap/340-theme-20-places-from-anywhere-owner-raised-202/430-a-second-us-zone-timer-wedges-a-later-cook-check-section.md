@@ -1,4 +1,4 @@
-- [~] 🔎 **A second long timer rung in the US zone wedges a later cook_check
+- [x] 🔎 **A second long timer rung in the US zone wedges a later cook_check
       section, cause unknown** `[S][tools]` — found 2026-12-05 by work run
       `1523cc47`'s worker building `260/070` (the timer notification now
       converts its units).
@@ -40,5 +40,16 @@
   path some other way; restore the window after (b) rings (if CDP can); or
   move (b) last. Why macOS hides the window was not found.
 
-  (claimed 2026-12-27-1210 UTC, session 6440e5aa, worktree
-  faves-qr-6440-main: the one real ring goes last)
+  ✅ **Done 2026-12-27 (work run `6440e5aa`): the one real ring goes last.**
+  Scenario (b) is now recorded through `swSwallow` like the US block, so its
+  assertions read what cook mode ASKED for. The ring that really reaches the
+  operating system is section 18, the final one, with nothing after it that
+  clicks or waits on a frame, and it asserts more than (b) did: that the platform
+  **accepted** the notification, not only that it was called. A comment there says
+  to add new sections above it.
+  - Evidence: three full runs, 95 passed and 0 failed each, at load averages from
+    about 20 to 180. Before, one run in four stopped with a harness error. Three
+    runs make that unlikely, not impossible; the argument is that nothing before
+    the last section can hide the window now.
+  - Still not known: why macOS hides the window. It no longer matters here.
+  - review: not warranted, test-harness ordering; a wrong one fails loudly.
