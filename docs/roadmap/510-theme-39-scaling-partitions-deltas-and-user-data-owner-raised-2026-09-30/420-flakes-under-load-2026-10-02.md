@@ -174,3 +174,17 @@
   plus a screenshot of the test page on a refused click; nothing ships to the
   app. (The brief-writer's judgement, 2026-11-02, a sub-agent of session
   `2be3482c`; open to challenge.)
+
+  🔑 **One of the three is named and fixed, 2026-12-27 (work run `6440e5aa`).**
+  A full `node --test` at load 107 failed exactly one test, *"a Chrome that hangs
+  twice is tried twice and the failure still surfaces"* (`1 !== 2` launches), in
+  `tests/launch-retry.test.js`. Its fake Chrome is a shell script that counts
+  itself, and the first copy was killed at 5 s before it had started, so two real
+  launches read as one. The file's own comment said the wait *"costs only time,
+  never a verdict"*, which was false for the counter. A run the fake could not keep
+  up with is now made again once with a longer wait; a harness that never retries,
+  or loops, still fails (both probed: attempts forced to 1 and to 3).
+  ⚠️ **This may be the `node --test` failure item 1 describes, or not:** that
+  test's name was never kept, and this test was only added on 2026-10-16, after
+  that sighting on 2026-10-02. So item 1's own flake is still unnamed.
+  The `addon_check` and `cook_check` ones are untouched.

@@ -49,8 +49,29 @@ try {
 }
 `;
 
-/** Run launchChrome against a fake Chrome that hangs on its first `hangFirst` starts. */
-function run(hangFirst) {
+/**
+ * Run launchChrome against a fake Chrome that hangs on its first `hangFirst` starts.
+ *
+ * The fake counts itself, as the first thing it does, and starting `sh` can take
+ * longer than the harness waits: at load 107 on 2026-12-27 a launch was killed
+ * before it had counted, so two real launches read as one and "tried twice" failed.
+ * That is the fixture not being set up, never a verdict on the retry, so a run where
+ * the fake could not keep up is made again, ONCE, with four times the wait. A harness
+ * that really retries too little, or too often, fails that run just the same.
+ */
+function run(hangFirst, waitMs = 5000) {
+  const r = attempt(hangFirst, waitMs);
+  return starved(r, hangFirst) ? { ...attempt(hangFirst, 20_000), again: true } : r;
+}
+
+/** Did the fake fail to do its part in time, by the harness's own announcements? */
+function starved({ out, launches }, hangFirst) {
+  const attempts = 1 + (out.match(/↻ LAUNCH RETRY/g) || []).length;
+  const shouldHaveStarted = hangFirst < attempts && !out.includes("RESULT ");
+  return launches < attempts || attempts > hangFirst + 1 || shouldHaveStarted;
+}
+
+function attempt(hangFirst, waitMs) {
   const dir = mkdtempSync(join(tmpdir(), "faves-launch-retry-test-"));
   try {
     const chrome = join(dir, "fake-chrome.sh");
@@ -64,11 +85,9 @@ function run(hangFirst) {
       env: {
         ...process.env,
         FAVES_CHROME: chrome,
-        // 5 s, not 1.5: a fake that WRITES its port file must beat this even on a
-        // loaded machine (child node + sh startup missed 1.5 s at load ~158 on
-        // 2026-10-16, failing the cases that should succeed), and a fake that
-        // HANGS never writes at all, so the wait costs only time, never a verdict.
-        FAVES_LAUNCH_TIMEOUT_MS: "5000",
+        // 5 s, not 1.5: child node + sh startup missed 1.5 s at load ~158 on
+        // 2026-10-16. 5 s was missed too, at 107: hence `starved`, above.
+        FAVES_LAUNCH_TIMEOUT_MS: String(waitMs),
         FAVES_NO_SWEEP: "1",
         // A private one-slot pool: keeps the machine's real checks out of this
         // test, and at a cap of 1 the retry case FAILS FAST if the launch retry
@@ -81,7 +100,7 @@ function run(hangFirst) {
         FAKE_PROFILE: profile,
         FAKE_HANG_FIRST: String(hangFirst),
       },
-      timeout: 30_000,
+      timeout: 90_000,
     });
     const read = (f) => (existsSync(join(state, f)) ? readFileSync(join(state, f), "utf8").trim() : "");
     return { out: r.stdout, err: r.stderr, launches: Number(read("count") || 0), stale: read("stale-seen") };
@@ -112,6 +131,25 @@ test("a Chrome that hangs twice is tried twice and the failure still surfaces", 
   assert.match(r.out, /REJECTED timed out waiting for Chrome's DevToolsActivePort/, r.out + r.err);
   assert.equal(r.launches, 2, "bounded: one retry, not a loop");
   assert.match(r.out, /↻ THE LAUNCH RETRY FAILED TOO/);
+});
+
+test("a machine too slow to start the fake is a setup failure, and nothing else is", () => {
+  const RETRY = "↻ LAUNCH RETRY — timed out\n";
+  const is = (hangFirst, launches, out, want, why) => assert.equal(starved({ launches, out }, hangFirst), want, why);
+  // The fixture kept up: whatever the harness did is a verdict on the harness.
+  is(0, 1, "RESULT ws", false, "started first time");
+  is(1, 2, `${RETRY}RESULT ws`, false, "hung once, then started");
+  is(99, 2, `${RETRY}REJECTED`, false, "hung twice, as told to");
+  is(99, 1, "REJECTED", false, "a harness that never retries must still FAIL its case");
+  is(99, 3, `${RETRY}${RETRY}REJECTED`, false, "…and so must one that loops");
+  // It did not: 2026-12-27's failure, and its two neighbours.
+  is(99, 1, `${RETRY}REJECTED`, true, "two launches, one counted");
+  is(0, 1, `${RETRY}RESULT ws`, true, "a start that should have worked was too slow");
+  is(1, 2, `${RETRY}REJECTED`, true, "the second start should have worked");
+  // …and a starved run really is made again, with the longer wait (1 ms starves it).
+  const r = run(0, 1);
+  assert.equal(r.again, true);
+  assert.equal(r.launches, 1, r.out + r.err);
 });
 
 test("a missing Chrome binary is not retried", () => {
