@@ -249,9 +249,19 @@ excluded from both stores, always.
           "tags": ["contains-peanuts"] }
       ] }                            //   is NEVER null — free is written as 0
   ],
-  "menu": [
+  "menus": [                           // ONLY where branches serve different menus
+                                       //   (ADR 0180). Absent = one menu, everywhere.
+    { "id": "restaurant", "name": "Restaurant", "branches": ["allen-street"] },
+    { "id": "food-truck", "name": "Food truck", "branches": ["food-truck"],
+      "verified": "2026-11-14", "verifiedBy": "in-store" }
+                                       // The FIRST menu's reading is the venue's; any
+                                       //   other states its own, null included.
+  ],                                   // No venue ships this yet.
+  "menu": [                            // EVERY section of EVERY menu, in one list.
     {
       "section": "Noodles",
+      "menu": "restaurant",            // which of `menus`; required with them,
+                                       //   refused without.
       "sectionId": "noodles",        // REQUIRED, immutable, unique in the venue.
                                      //   The anchor `#section-<id>` comes from
                                      //   THIS, never from the heading, so a

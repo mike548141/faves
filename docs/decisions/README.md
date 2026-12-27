@@ -2074,3 +2074,11 @@ deliberation those compact docs omit.
   the scaler will not scale). A step's own "1 cup of flour" now follows the scale,
   closing 0172 §7. Every amount in the published recipes was read by a person. 36b's
   `steps[].uses` stays the owner's call, for the split it alone can record.
+- [0180](0180-a-second-menu-is-a-label-on-sections-never-a-second-list.md)
+  —
+  **A second menu is a label on sections, never a second list** (`530/070` slice 1).
+  `menus` names a venue's menus and which branches serve each; every section stays in
+  `menu` and names its own, so nothing that walks `menu` changes. A dish on two menus
+  is two rows, because Rock Yard's vermicelli is $29 with pork or chicken at the
+  restaurant and $14 with chicken or tofu at the truck. A second menu states its own
+  reading, `null` included. Nothing ships it yet. Replaces 0080 §3's candidate.
