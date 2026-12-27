@@ -10,7 +10,11 @@
       `tools/sync_check.mjs`, the schema-2 fixtures, and ADR 0178.
       ⏳ **Waits on the owner's Fable approval** (his standing ruling: no
       Fable work, reviews included, without it). A brief is not that
-      approval, and no brief is written yet: a session that did not build
-      the subject writes it.
+      approval.
+      📝 **Brief written 2026-12-27** (a brief-writing sub-agent of work run
+      `6440e5aa`, both barred from the pass):
+      [`docs/reviews/2026-12-27-1217-shopping-list-sync-cold.md`](../../reviews/2026-12-27-1217-shopping-list-sync-cold.md),
+      its held-back sibling kept user-local. Queued, waiting on the owner's
+      approval of the review tier.
       Intent record: [`120`](120-should-the-shopping-list-follow-you-across-devices.md)
       § *Review intent* (the bar's three answers, and what to attack).
