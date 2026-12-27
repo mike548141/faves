@@ -1,0 +1,369 @@
+{
+  "venue": "baylands-brewery",
+  "note": "Dishes confirmed off the menu (`available.offBy`). The whole item is kept so it can be restored verbatim if it returns.",
+  "rows": [
+    {
+      "key": {
+        "section": "Small Plates",
+        "sectionId": "snacks",
+        "name": "Fish Bites",
+        "code": null,
+        "dishId": "fish-bites"
+      },
+      "item": {
+        "name": "Fish Bites",
+        "dishId": "fish-bites",
+        "desc": "Crumbed hoki pieces with tartare sauce.",
+        "price": 15.5,
+        "tags": [
+          "contains-gluten",
+          "contains-egg",
+          "contains-fish"
+        ],
+        "tagNotes": {
+          "contains-gluten": "The menu says “Crumbed” — battered/crumbed coatings are wheat flour.",
+          "contains-egg": "The menu says “tartare sauce” — an egg emulsion.",
+          "contains-fish": "The menu says “Fish”."
+        },
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      }
+    },
+    {
+      "key": {
+        "section": "Small Plates",
+        "sectionId": "snacks",
+        "name": "Falafel Bites",
+        "code": null,
+        "dishId": "falafel-bites"
+      },
+      "item": {
+        "name": "Falafel Bites",
+        "dishId": "falafel-bites",
+        "desc": "Eight pieces of deliciously crunchy falafel served with our own Alabama sauce.",
+        "price": 14.0,
+        "tags": [
+          "v",
+          "vg",
+          "gf"
+        ],
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      }
+    },
+    {
+      "key": {
+        "section": "Larger Plates",
+        "sectionId": "mains",
+        "name": "Vege Stack",
+        "code": null,
+        "dishId": "vege-stack"
+      },
+      "item": {
+        "name": "Vege Stack",
+        "dishId": "vege-stack",
+        "desc": "Cauliflower rosti, courgette & crispy chickpeas with a tzatziki sauce. Vegan on request.",
+        "price": 18.5,
+        "tags": [
+          "v",
+          "contains-dairy",
+          "vg-option"
+        ],
+        "tagNotes": {
+          "contains-dairy": "The menu says “tzatziki” — tzatziki is a yoghurt dip."
+        },
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      }
+    },
+    {
+      "key": {
+        "section": "Larger Plates",
+        "sectionId": "mains",
+        "name": "Fish & Chips",
+        "code": null,
+        "dishId": "fish-chips"
+      },
+      "item": {
+        "name": "Fish & Chips",
+        "dishId": "fish-chips",
+        "desc": "Two pieces of house battered market fish & chips with seasonal salad, lemon & tartare sauce.",
+        "price": 24.5,
+        "tags": [
+          "contains-gluten",
+          "contains-egg",
+          "contains-fish"
+        ],
+        "tagNotes": {
+          "contains-gluten": "The menu says “battered” — battered/crumbed coatings are wheat flour.",
+          "contains-egg": "The menu says “tartare sauce” — an egg emulsion.",
+          "contains-fish": "The menu says “Fish”."
+        },
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      }
+    },
+    {
+      "key": {
+        "section": "Larger Plates",
+        "sectionId": "mains",
+        "name": "Lamb Filo",
+        "code": null,
+        "dishId": "lamb-filo"
+      },
+      "item": {
+        "name": "Lamb Filo",
+        "dishId": "lamb-filo",
+        "desc": "Braised lamb & feta filo with potato rosti, winter salad, chickpeas & tzatziki sauce.",
+        "price": 26.5,
+        "tags": [
+          "contains-gluten",
+          "contains-dairy"
+        ],
+        "tagNotes": {
+          "contains-gluten": "The menu says “Filo”.",
+          "contains-dairy": "The menu says “feta”."
+        },
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      }
+    },
+    {
+      "key": {
+        "section": "Something Sweet",
+        "sectionId": "something-sweet",
+        "name": "Strawberry & White chocolate Cheesecake with vanilla bean ice-cream",
+        "code": null,
+        "dishId": "strawberry-white-chocolate-cheesecake-with-vanilla-bean-ice-cream"
+      },
+      "item": {
+        "name": "Strawberry & White chocolate Cheesecake with vanilla bean ice-cream",
+        "dishId": "strawberry-white-chocolate-cheesecake-with-vanilla-bean-ice-cream",
+        "desc": null,
+        "price": 10.0,
+        "tags": [
+          "contains-gluten",
+          "contains-dairy"
+        ],
+        "tagNotes": {
+          "contains-dairy": "The menu says “cream”."
+        },
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      }
+    },
+    {
+      "key": {
+        "section": "Tacos",
+        "sectionId": "tacos",
+        "name": "Beef Tacos",
+        "code": null,
+        "dishId": "beef-tacos"
+      },
+      "item": {
+        "name": "Beef Tacos",
+        "dishId": "beef-tacos",
+        "desc": "Two tortillas with beer braised beef, lettuce, salsa, pickled onion & BBQ sauce. Gluten free on request — corn tortilla.",
+        "price": 15.5,
+        "tags": [
+          "gf-option",
+          "contains-gluten"
+        ],
+        "tagNotes": {
+          "contains-gluten": "The menu says “beer” — beer is a barley product."
+        },
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      },
+      "sectionGone": {
+        "note": "two tacos each"
+      }
+    },
+    {
+      "key": {
+        "section": "Tacos",
+        "sectionId": "tacos",
+        "name": "Fried Chicken Tacos",
+        "code": null,
+        "dishId": "fried-chicken-tacos"
+      },
+      "item": {
+        "name": "Fried Chicken Tacos",
+        "dishId": "fried-chicken-tacos",
+        "desc": "Two tortillas with our house made fried chicken, lettuce, salsa, pickled onion & Alabama sauce.",
+        "price": 15.5,
+        "tags": [
+          "contains-gluten"
+        ],
+        "tagNotes": {
+          "contains-gluten": "The menu says “tortillas” — a wheat-flour wrapper."
+        },
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      },
+      "sectionGone": {
+        "note": "two tacos each"
+      }
+    },
+    {
+      "key": {
+        "section": "Tacos",
+        "sectionId": "tacos",
+        "name": "Fish Tacos",
+        "code": null,
+        "dishId": "fish-tacos"
+      },
+      "item": {
+        "name": "Fish Tacos",
+        "dishId": "fish-tacos",
+        "desc": "Two tortillas with lightly battered market fish pieces, lettuce, salsa, pickled onions & lemon coriander mayo. Gluten free on request — corn tortilla.",
+        "price": 15.5,
+        "tags": [
+          "df",
+          "gf-option",
+          "contains-gluten",
+          "contains-egg",
+          "contains-fish"
+        ],
+        "tagNotes": {
+          "contains-gluten": "The menu says “battered” — battered/crumbed coatings are wheat flour.",
+          "contains-egg": "The menu says “mayo” — an egg emulsion.",
+          "contains-fish": "The menu says “Fish”."
+        },
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      },
+      "sectionGone": {
+        "note": "two tacos each"
+      }
+    },
+    {
+      "key": {
+        "section": "Tacos",
+        "sectionId": "tacos",
+        "name": "Vege Tacos",
+        "code": null,
+        "dishId": "vege-tacos"
+      },
+      "item": {
+        "name": "Vege Tacos",
+        "dishId": "vege-tacos",
+        "desc": "Two tortillas, crispy cauliflower, lettuce, salsa, pickled onion with Alabama sauce. Gluten free on request — corn tortilla.",
+        "price": 15.5,
+        "tags": [
+          "v",
+          "vg",
+          "gf-option",
+          "contains-gluten"
+        ],
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      },
+      "sectionGone": {
+        "note": "two tacos each"
+      }
+    },
+    {
+      "key": {
+        "section": "WOAP Burger",
+        "sectionId": "woap-burger",
+        "name": "Heart-a-Stack",
+        "code": null,
+        "dishId": "heart-a-stack"
+      },
+      "item": {
+        "name": "Heart-a-Stack",
+        "dishId": "heart-a-stack",
+        "desc": "Double fried chicken, with a Belgium waffle, bacon, bourbon bacon jam, cheddar, sweet and spicy pickles, and picklenaise in a Cottage Lane seeded brioche bun, with 4 hash sticks. Beer match — Foul Hooked APA $12.00.",
+        "price": 32.0,
+        "tags": [
+          "contains-gluten",
+          "contains-dairy",
+          "contains-egg",
+          "contains-pork"
+        ],
+        "tagNotes": {
+          "contains-gluten": "The menu says “brioche”.",
+          "contains-dairy": "The menu says “cheddar”.",
+          "contains-pork": "The menu says “bacon”."
+        },
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      },
+      "sectionGone": {}
+    },
+    {
+      "key": {
+        "section": "Baylands Platters",
+        "sectionId": "baylands-platters",
+        "name": "Fried Chicken Sliders",
+        "code": null,
+        "dishId": "fried-chicken-sliders"
+      },
+      "item": {
+        "name": "Fried Chicken Sliders",
+        "dishId": "fried-chicken-sliders",
+        "desc": "6 brioche sliders with Paprika Lemon fried chicken, lettuce, cheese & pickles.",
+        "price": 35.0,
+        "tags": [
+          "contains-gluten",
+          "contains-dairy",
+          "contains-egg"
+        ],
+        "tagNotes": {
+          "contains-gluten": "The menu says “brioche”.",
+          "contains-dairy": "The menu says “cheese”."
+        },
+        "addOns": [
+          "add-fries"
+        ],
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      },
+      "sectionGone": {}
+    },
+    {
+      "key": {
+        "section": "Baylands Platters",
+        "sectionId": "baylands-platters",
+        "name": "Cheese Burger Sliders",
+        "code": null,
+        "dishId": "cheese-burger-sliders"
+      },
+      "item": {
+        "name": "Cheese Burger Sliders",
+        "dishId": "cheese-burger-sliders",
+        "desc": "6 brioche sliders with beef patty, cheddar cheese & pickles.",
+        "price": 35.0,
+        "tags": [
+          "contains-gluten",
+          "contains-dairy",
+          "contains-egg"
+        ],
+        "tagNotes": {
+          "contains-gluten": "The menu says “brioche”.",
+          "contains-dairy": "The menu says “Cheese”."
+        },
+        "addOns": [
+          "add-fries"
+        ],
+        "available": {
+          "offBy": "2026-11-16"
+        }
+      },
+      "sectionGone": {}
+    }
+  ]
+}

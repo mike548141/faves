@@ -8,6 +8,11 @@ content freshness separately from this file.
 
 ## [Unreleased]
 
+### Changed
+- **Baylands Brewery has its own menu again, and its opening hours.** What we held
+  was its Wellington on a Plate festival menu from August. It is now the brewery's
+  own, dated 16 November: pizzas, new small plates and current prices.
+
 ### Added
 - **A recipe step now says how much.** "Cream the butter, orange rind and sugar"
   reads "Cream the **125g** butter, **1 tablespoon** orange rind and **1 cup** sugar",

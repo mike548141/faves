@@ -721,7 +721,9 @@ When you transcribe a new menu for a venue that already has one:
 2. **A price that didn't change** → leave it as it is. There is no history to
    record, and the venue's `verified` date already says when we last looked.
 3. **A dish that has gone** → add `available.offBy` (the day you confirmed it
-   was gone). Do **not** delete it.
+   was gone). Do **not** delete it. Where a whole section has gone, mark every
+   dish in it and leave the section there: `split_data.py` moves the dishes and
+   takes the empty heading with them, marked so it can be put back.
 4. **A dish that was renamed** → change the `name` and **leave `dishId` exactly
    as it is** (ADR 0051). That is the whole procedure. The id is what carries
    the price history, every shared link, and every heart and rating on a family

@@ -178,9 +178,11 @@ def split_venue(doc):
     if not isinstance(menu, list):
         return doc, prices, departed
 
+    emptied = []
     for section in menu:
         if not isinstance(section, dict):
             continue
+        before = len(departed)
         kept = []
         for item in section.get("items", []) or []:
             if not isinstance(item, dict):
@@ -205,6 +207,18 @@ def split_venue(doc):
                                "superseded": p[:-1]})
             kept.append(item)
         section["items"] = kept
+        # The whole section left the menu (a taco list, a festival burger). An
+        # empty heading must not ship, so the section goes too, and each row says
+        # so and carries what else the section held (its note, its window), or
+        # nothing could put it back. The mark is what lets `reconstruct` tell a
+        # section that left from a row keyed to a section that never existed.
+        if not kept and len(departed) > before:
+            was = {k: v for k, v in section.items()
+                   if k not in ("section", "sectionId", "items")}
+            for row in departed[before:]:
+                row["sectionGone"] = was
+            emptied.append(id(section))
+    doc["menu"] = [s for s in menu if id(s) not in emptied]
     return doc, prices, departed
 
 
@@ -258,6 +272,7 @@ def reconstruct(doc, prices, departed):
     menu = doc.get("menu")
     if not isinstance(menu, list):
         return doc
+    live = len(menu)
     # Resolved against the WHOLE document rather than section by section, so the
     # live-id-beats-former-id order in `match_dish` can actually apply: a
     # per-section loop would take whichever match it reached first.
@@ -273,6 +288,20 @@ def reconstruct(doc, prices, departed):
             if same_section(row["key"], section):
                 items.append(row["item"])
         section["items"] = items
+    # A section that left whole is rebuilt from its rows, and only from rows that
+    # say it did. An unmarked row matching no section stays out of the document,
+    # so the round trip comes up short and `--check` names it, as it always has.
+    for row in departed:
+        if "sectionGone" not in row or any(
+                same_section(row["key"], s) for s in menu[:live] if isinstance(s, dict)):
+            continue
+        home = next((s for s in menu[live:] if same_section(row["key"], s)), None)
+        if home is None:
+            home = {"section": row["key"].get("section"),
+                    "sectionId": row["key"].get("sectionId"),
+                    **row["sectionGone"], "items": []}
+            menu.append(home)
+        home["items"].append(row["item"])
     return doc
 
 
@@ -330,6 +359,15 @@ def write_history(vid, kind, rows, note, doc=None):
                 row.get("superseded", [])
         else:
             prior["item"] = row["item"]   # a re-confirmed departure, not a new one
+            if "sectionGone" in row:
+                prior["sectionGone"] = row["sectionGone"]
+    # A dish that left this section on an earlier refresh has no mark, because the
+    # section was still there. It needs one now, or it alone could not go back.
+    for row in rows:
+        if "sectionGone" in row:
+            for r in existing:
+                if "sectionGone" not in r and same_section(r.get("key") or {}, row["key"]):
+                    r["sectionGone"] = row["sectionGone"]
     _write_rows(vid, kind, existing, note, doc)
 
 

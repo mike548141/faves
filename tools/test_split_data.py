@@ -265,6 +265,64 @@ def main(argv=None):
         else:
             print("  ✓ two rows on one live id: --check still refuses it")
 
+        # A whole section leaves the menu (Baylands' tacos and platters, roadmap
+        # 080/080): the first time any venue's did. The heading must not ship
+        # empty, and the record must still put the section back, its note included.
+        # One dish had left the section EARLIER, so its row predates the mark.
+        for label, mutation in (
+                ("a section that leaves whole goes, and can be put back", None),
+                ("…and the probe that leaves its rows unmarked is caught",
+                 ('row["sectionGone"] = was', "pass"))):
+            cases += 1
+            venue = copy.deepcopy(VENUE)
+            gone = {"offBy": "2026-11-16"}
+            venue["menu"].append({
+                "section": "Tacos", "sectionId": "tacos", "note": "two each",
+                "items": [{"name": "Beef Tacos", "dishId": "beef-tacos",
+                           "price": 15.5, "tags": [], "available": dict(gone)}]})
+            tree = fresh_tree(tmp, f"section{bool(mutation)}", mutation)
+            build(tree, venue)
+            hist = tree / "data/history/dishes/test-venue.json"
+            doc = json.loads(hist.read_text())
+            doc["rows"].append({
+                "key": {"section": "Tacos", "sectionId": "tacos",
+                        "name": "Fish Tacos", "code": None, "dishId": "fish-tacos"},
+                "item": {"name": "Fish Tacos", "dishId": "fish-tacos", "price": 15.5,
+                         "tags": [], "available": {"offBy": "2026-09-01"}}})
+            hist.write_text(json.dumps(doc, indent=2) + "\n")
+            run(tree, [], args.verbose)
+            shipped = [s["section"] for s in json.loads(
+                (tree / "site/data/restaurants/test-venue.json").read_text())["menu"]]
+            rows = [r for r in json.loads(hist.read_text())["rows"]
+                    if r["key"]["sectionId"] == "tacos"]
+            r = run(tree, ["--check"], args.verbose)
+            if mutation is None:
+                ok = (r.returncode == 0 and "Tacos" not in shipped and len(rows) == 2
+                      and all(x.get("sectionGone") == {"note": "two each"} for x in rows))
+            else:
+                ok = r.returncode != 0
+            if not ok:
+                holes.append(f"{label}: rc={r.returncode} shipped={shipped} rows={rows}")
+                print(f"  ✗ {label}")
+            else:
+                print(f"  ✓ {label}")
+
+        # The mark is a claim the WRITER makes. A departed row whose section simply
+        # does not exist (a typo in its key) must still be refused, not rebuilt.
+        cases += 1
+        tree = fresh_tree(tmp, "strayrow")
+        build(tree, copy.deepcopy(VENUE))
+        hist = tree / "data/history/dishes/test-venue.json"
+        doc = json.loads(hist.read_text())
+        doc["rows"][0]["key"].update(section="Manis", sectionId="manis")
+        hist.write_text(json.dumps(doc, indent=2) + "\n")
+        r = run(tree, ["--check"], args.verbose)
+        if r.returncode == 0 or "round trip yields" not in r.stdout:
+            holes.append("a departed row keyed to a section that never existed passed")
+            print("  ✗ a row in a section that never existed: not caught")
+        else:
+            print("  ✓ a row in a section that never existed: --check refuses it")
+
         # A refresh must APPEND (ADR 0023). Until 2026-09-08 the writer replaced
         # the file with whatever the current run moved, so refreshing one dish
         # deleted every other dish's history — and `--check --against` caught it

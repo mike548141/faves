@@ -1,0 +1,118 @@
+{
+  "venue": "baylands-brewery",
+  "note": "Price entries superseded by a later reading. Appended, never rewritten (ADR 0023); moved out of the payload by ADR 0047 because no screen renders them. The current price stays on the dish in site/data/.",
+  "rows": [
+    {
+      "key": {
+        "section": "Small Plates",
+        "sectionId": "snacks",
+        "name": "Lemon Pepper Calamari",
+        "code": null,
+        "dishId": "calamari-strips"
+      },
+      "superseded": [
+        {
+          "value": 15.5,
+          "recorded": "2026-08-16",
+          "method": "paper-menu"
+        }
+      ]
+    },
+    {
+      "key": {
+        "section": "Small Plates",
+        "sectionId": "snacks",
+        "name": "Paprika Lemon Fried Chicken",
+        "code": null,
+        "dishId": "paprika-lemon-fried-chicken"
+      },
+      "superseded": [
+        {
+          "value": 18.9,
+          "recorded": "2026-08-16",
+          "method": "paper-menu"
+        }
+      ]
+    },
+    {
+      "key": {
+        "section": "Small Plates",
+        "sectionId": "snacks",
+        "name": "Mushroom & Truffle Arancini",
+        "code": null,
+        "dishId": "arancini"
+      },
+      "superseded": [
+        {
+          "value": 14.5,
+          "recorded": "2026-08-16",
+          "method": "paper-menu"
+        }
+      ]
+    },
+    {
+      "key": {
+        "section": "Burgers",
+        "sectionId": "burgers",
+        "name": "Mutha Clucka",
+        "code": null,
+        "dishId": "mutha-clucka"
+      },
+      "superseded": [
+        {
+          "value": 22.9,
+          "recorded": "2026-08-16",
+          "method": "paper-menu"
+        }
+      ]
+    },
+    {
+      "key": {
+        "section": "Burgers",
+        "sectionId": "burgers",
+        "name": "Vegerama",
+        "code": null,
+        "dishId": "vegerama"
+      },
+      "superseded": [
+        {
+          "value": 19.9,
+          "recorded": "2026-08-16",
+          "method": "paper-menu"
+        }
+      ]
+    },
+    {
+      "key": {
+        "section": "Burgers",
+        "sectionId": "burgers",
+        "name": "The Smashie",
+        "code": null,
+        "dishId": "the-smashie"
+      },
+      "superseded": [
+        {
+          "value": 22.9,
+          "recorded": "2026-08-16",
+          "method": "paper-menu"
+        }
+      ]
+    },
+    {
+      "key": {
+        "section": "Keep The Kids Happy",
+        "sectionId": "keep-the-kids-happy",
+        "name": "Chicken Nuggets & Fries",
+        "code": null,
+        "dishId": "chicken-nuggets"
+      },
+      "superseded": [
+        {
+          "value": 12.0,
+          "recorded": "2026-08-16",
+          "method": "paper-menu"
+        }
+      ]
+    }
+  ]
+}

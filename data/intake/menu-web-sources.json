@@ -2,7 +2,7 @@
   "what": "Provenance of venue-menu rows re-read from a venue's OWN web page, on the owner's direction. menu-sources.json cannot hold these (its rebuild regenerates it from the photos and PDFs in intake/menus/, so a web row there would be deleted), and recipe-sources.json is recipes only. Same shape as recipe-sources.json: URL, fetch time, SHA-256 of the bytes as fetched. Not the pages: those are in each venue's folder under the primary checkout's gitignored intake/menus/<venue>/web/ (so the intake backup's menus/ tree covers them) and are not committed.",
   "written by": "by hand, one row per page read",
   "checked by": "nothing yet. A snapshot is backed up only if backup_intake.py's selection rule reads this file's sha256 rows as well as menu-sources.json's. They are deliberately NOT in menu-sources.json: check_provenance.py --rebuild regenerates that file from the photos and PDFs and would delete a web row",
-  "directedBy": "owner, 2026-10-16: 'Yes, from their own sites' (roadmap 200/180) And for Hei (roadmap 080/290): owner, 2026-10-16, 'I also want you to add the restaurant Hei on Cuba St in Wellington to Faves. The menu is here https://hei.co.nz/menu/'.",
+  "directedBy": "owner, 2026-10-16: 'Yes, from their own sites' (roadmap 200/180) And for Hei (roadmap 080/290): owner, 2026-10-16, 'I also want you to add the restaurant Hei on Cuba St in Wellington to Faves. The menu is here https://hei.co.nz/menu/'. And for Baylands Brewery (roadmap 080/080): the re-read that item scheduled when the owner-directed fetch of 2026-08-16 could find only a festival menu; made 2026-12-27 by work run 6440e5aa from the brewery's own site, on no new word from him.",
   "fetchedWindow": "2026-10-16T10:37:08Z, the batch's start; every page was fetched within the following minute",
   "tls": "verification on for every fetch (curl, no -k); every certificate verified OK",
   "verifiedNotBumped": "No venue's `verified` or `verifiedBy` changed: only the listed rows were read, not the whole menu, and a whole-menu date would overstate the reading. The exception is Hei, a NEW venue (080/290) whose whole menu was read from these pages: its `verified` is 2026-10-16, official-site.",
@@ -325,6 +325,42 @@
         "Online prices are not the counter's: Extra Meat $7 (record $6), Extra Falafel/Muciver/Halloumi $2.50 (record $3), Extra Cheese $1 (record $1.50), Shawarma Box $23.50 (record $22.50), Chicken/Lamb Shish Iskender and Salad listed but switched off."
       ],
       "result": "The venue's online channel attaches sauces more widely than our record (adds shawarma box, pitas, meat on chips) and extras more narrowly (not on Iskender except one, nor on pitas). It conflicts with the counter boards, which name sauce on neither Iskender nor Salad. Channel-specific and internally uneven; NOT used to change the record. See roadmap 200/180."
+    },
+    "baylands-brewery-food-menu-2026-11-16": {
+      "venue": "baylands-brewery",
+      "kind": "pdf",
+      "url": "https://cdn.shopify.com/s/files/1/2529/1854/files/Food_Menu_16_Nov_2026.pdf?v=1794954953",
+      "publisher": "Baylands Brewery's own site; linked as “our current food menu” from https://baylands.beer/pages/tasting-room",
+      "fetched": "2026-12-27T12:23:31Z",
+      "http": {
+        "status": 200,
+        "bytes": 910668
+      },
+      "sha256": "44404b881ca340b4db4e6fb44bd0650d3001975f283c429f24980486c2f7fb96",
+      "snapshot": "intake/menus/Baylands Brewery/web/baylands-food-menu-16-nov-2026.pdf (gitignored, primary checkout; raw bytes as fetched)",
+      "saw": [
+        "One page, 'Food Menu', 32 dishes with prices. File name says 16 Nov 2026; the PDF's own CreationDate is 2026-11-17T21:51:38Z.",
+        "The key prints V, VG, GF, DF and * (on request), and 'Our chefs do their best for dietaries, however some traces maybe present.' That line is about the whole menu, and the record has nowhere to hold a venue-wide trace statement (roadmap 490/070)."
+      ],
+      "result": "The whole menu replaced the festival menu read on 2026-08-16. `verified` is the menu's own date, 2026-11-16, not the day it was read."
+    },
+    "baylands-brewery-taproom-page-2026-12-27": {
+      "venue": "baylands-brewery",
+      "kind": "web",
+      "url": "https://baylands.beer/pages/tasting-room",
+      "publisher": "Baylands Brewery's own site",
+      "fetched": "2026-12-27T12:23:20Z",
+      "http": {
+        "status": 200,
+        "bytes": 152128
+      },
+      "sha256": "73def51e02d2fdadd25130a3dfec719bc3c182942464a400c89327ac3d3cd95b",
+      "snapshot": "intake/menus/Baylands Brewery/web/baylands-taproom-page.html (gitignored, primary checkout; raw bytes as fetched)",
+      "saw": [
+        "Normal opening hours: Monday and Tuesday closed; Wednesday 12.00pm-8.30pm; Thursday, Friday, Saturday 12.00pm-9pm; Sunday 12.00pm-7pm.",
+        "A Christmas table beside them (closed 25 to 29 December, shorter days either side). Not modelled: the record holds a normal week."
+      ],
+      "result": "Supplies the opening hours, which the record did not have."
     }
   }
 }

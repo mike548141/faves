@@ -21,7 +21,7 @@ line, so they overlap Open and Claimed.
 | ✅ [Owner rulings — 2026-07-23 (session Q&A, raw where quoted)](roadmap/050-owner-rulings-2026-07-23-session-q-a-raw-where/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Owner-reported — 2026-07-22](roadmap/060-owner-reported-2026-07-22/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 3 — UX & design pass](roadmap/070-theme-3-ux-design-pass/README.md) | 0 | 0 | 0 | 0 |
-| [Theme 4 — Content growth (ongoing, in parallel)](roadmap/080-theme-4-content-growth-ongoing-in-parallel/README.md) | 16 | 0 | 2 | 1 |
+| [Theme 4 — Content growth (ongoing, in parallel)](roadmap/080-theme-4-content-growth-ongoing-in-parallel/README.md) | 15 | 0 | 2 | 0 |
 | ✅ [Theme 4b — Meals vs dishes: pairings & "goes with"](roadmap/090-theme-4b-meals-vs-dishes-pairings-goes-with/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 4c — User contributions (request a place, report an update)](roadmap/100-theme-4c-user-contributions-request-a-place-re/README.md) | 0 | 0 | 0 | 0 |
 | [Theme 5 — Richer dish data](roadmap/110-theme-5-richer-dish-data/README.md) | 1 | 0 | 1 | 0 |
@@ -68,7 +68,7 @@ line, so they overlap Open and Claimed.
 | [Theme 40 — mobile venues: food trucks, roadside stalls and market days (owner-raised 2026-11-14)](roadmap/520-theme-40-mobile-venues-food-trucks-roadside-stalls-and-market-days-owner-raised-2026-11-14/README.md) | 3 | 0 | 0 | 0 |
 | [Theme 41 — provider, branch and menu, each with a time dimension (owner-raised 2026-11-15)](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/README.md) | 5 | 0 | 2 | 0 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 89 | 1 | 17 | 10 |
+| **All sections** | 88 | 1 | 17 | 9 |
 
 ## 🎯 TWO STRUCTURAL OWNER RULINGS — 2026-08-16 23:15 UTC
 
@@ -94,7 +94,6 @@ line, so they overlap Open and Claimed.
 - [ ] [Other venues with drinks nobody has captured](roadmap/080-theme-4-content-growth-ongoing-in-parallel/050-other-venues-with-drinks-nobody-has-captured.md)
 - [ ] [1841 — kids menu not transcribed](roadmap/080-theme-4-content-growth-ongoing-in-parallel/060-1841-kids-menu-not-transcribed.md)
 - [ ] [The Borough — phone is the one third-party detail](roadmap/080-theme-4-content-growth-ongoing-in-parallel/070-the-borough-phone-is-the-one-third-party-detai.md)
-- [ ] ⏳ [Baylands — the food menu we hold is a festival menu](roadmap/080-theme-4-content-growth-ongoing-in-parallel/080-baylands-the-food-menu-we-hold-is-a-festival-m.md)
 - [ ] [🚩 Baylands has no drinks, and that is deliberate](roadmap/080-theme-4-content-growth-ongoing-in-parallel/090-baylands-has-no-drinks-and-that-is-deliberate.md)
 - [ ] 🎯 [Owner calls the menu fetch left owing](roadmap/080-theme-4-content-growth-ongoing-in-parallel/100-owner-calls-the-menu-fetch-left-owing.md)
 - [ ] [🚩 Every chain we hold should carry all its Wellington-region branches](roadmap/080-theme-4-content-growth-ongoing-in-parallel/120-every-chain-we-hold-should-carry-all-its-welli.md)
