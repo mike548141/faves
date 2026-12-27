@@ -1677,6 +1677,27 @@ STORE_CASES = {
 }
 
 
+def _two_menus(edit=None):
+    """Pandan with a second menu at its second branch (ADR 0180), then `edit`ed.
+    Built through JSON, because it touches three places at once: the menus, one
+    tag per section, and a section that belongs to the second menu."""
+    def mutate(s):
+        d = json.loads(s)
+        first, second = (b["id"] for b in d["locations"][:2])
+        d["menus"] = [
+            {"id": "restaurant", "name": "Restaurant", "branches": [first]},
+            {"id": "stall", "name": "Stall", "branches": [second],
+             "verified": "2026-08-15", "verifiedBy": "in-store"},
+        ]
+        for section in d["menu"]:
+            section["menu"] = "restaurant"
+        d["menu"][-1]["menu"] = "stall"
+        if edit:
+            edit(d)
+        return json.dumps(d, indent=2, ensure_ascii=False) + "\n"
+    return mutate
+
+
 # Mutations to a SOURCE file rather than to a record. The gates that hold two
 # hand-maintained tables in step live in the code, so no amount of breaking a
 # menu could ever exercise them — and a drift gate that cannot fire is the
@@ -1980,6 +2001,42 @@ SOURCE_CASES = {
             ),
             "error", 'locations\\[0\\]: detailsVerified must be null or an ISO date',
         ),
+        # ADR 0180. No venue has two menus yet, so the positive case is what proves
+        # the shape is legal at all, and the rest have no symptom on any screen.
+        "two menus at two branches is legal": (_two_menus(), "clean", None),
+        "a branch may serve both menus": (
+            _two_menus(lambda d: d["menus"][1]["branches"].insert(0, d["menus"][0]["branches"][0])),
+            "clean", None),
+        "one menu dressed as `menus`": (
+            _two_menus(lambda d: d["menus"].pop()), "error", "menus must list two or more"),
+        "a section naming a menu nobody declared": (
+            _two_menus(lambda d: d["menu"][0].update(menu="stal")),
+            "error", r"menu 'stal' is not one of \['restaurant', 'stall'\]"),
+        "a section that names no menu": (
+            _two_menus(lambda d: d["menu"][0].pop("menu")), "error", "menu None is not one of"),
+        "a section's menu with no `menus` at all": (
+            _two_menus(lambda d: d.pop("menus")), "error", "the venue declares no `menus`"),
+        "a menu nobody serves food from": (
+            _two_menus(lambda d: d["menu"][-1].update(menu="restaurant")),
+            "error", "menu 'stall' has no sections"),
+        "a branch that serves no menu": (
+            _two_menus(lambda d: d["menus"][1].update(branches=d["menus"][0]["branches"])),
+            "error", "serves none of the venue's menus"),
+        "a menu at a branch that is not there": (
+            _two_menus(lambda d: d["menus"][1]["branches"].append("melling-road")),
+            "error", r"menus\[1\]: branch 'melling-road' is not one of"),
+        "two menus one reader could not tell apart": (
+            _two_menus(lambda d: d["menus"][1].update(name="Restaurant")),
+            "error", "two menus are both called 'Restaurant'"),
+        "a second menu leaning on the venue's date": (
+            _two_menus(lambda d: d["menus"][1].pop("verified")),
+            "error", r"menus\[1\]: verified is missing"),
+        "a second menu read off a Maps listing": (
+            _two_menus(lambda d: d["menus"][1].update(verifiedBy="google-maps")),
+            "error", r"menus\[1\]: verifiedBy 'google-maps' not in"),
+        "the first menu dated twice": (
+            _two_menus(lambda d: d["menus"][0].update(verified="2026-08-15")),
+            "error", r"menus\[0\]: the first menu's verified is the venue's own"),
         # ADR 0103. A branch id has NO visible symptom when it is wrong —
         # nothing on any screen renders one — so unlike a duplicate `sectionId`
         # (which at least makes a link land in the wrong place) these four

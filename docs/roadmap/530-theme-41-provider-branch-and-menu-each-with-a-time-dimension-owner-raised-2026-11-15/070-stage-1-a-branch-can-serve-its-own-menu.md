@@ -1,12 +1,19 @@
-- [~] 🎯 **Stage 1: a branch can serve its own menu**
+- [ ] 🎯 **Stage 1: a branch can serve its own menu**
       `[L][schema][ux][data]` — filed 2026-12-27 by work run `6440e5aa`. The
       first build stage of
       [ADR 0169](../../decisions/0169-provider-branch-and-menu-are-three-independent-objects.md)
       (decision 9), and the one a real record waits on. Until now it was only in
       that ADR and in `010`'s closing line, so no queue could offer it.
 
-  (claimed 2026-12-27-2207 UTC, session 6440e5aa, worktree
-  faves-qr-6440-menus: slice 1 only, the shape and its gate, no data moved)
+  ✅ **Slice 1 done 2026-12-27 (work run `6440e5aa`),
+  [ADR 0180](../../decisions/0180-a-second-menu-is-a-label-on-sections-never-a-second-list.md);
+  claim released.** `menus` names a venue's menus and the branches that serve each;
+  every section stays in `menu` and names its own, so search, hearts, links and
+  orders need no change. `validate.py` refuses the shapes that would fail silently
+  (13 cases in `test_validate.py`), an undated price takes its own menu's date, and
+  `tests/menus.test.js` folds the real truck into the real restaurant to prove it
+  holds. No venue ships it and nothing on screen changed. **Slices 2 to 4 are open,
+  and 2 and 3 wait on the questions below.**
 
   **What is already settled, and by whom.**
   - The model: the owner said go on 2026-11-16, and corrected it to three
@@ -42,7 +49,7 @@
   **Slices, each landing on its own and leaving every current file valid.**
   1. *The shape and its gate, with no data moved.* An ADR, `validate.py` rules,
      and `data.js` giving every screen the same object it has now for the 66
-     venues with one menu.
+     venues with one menu. ✅ Done, above.
   2. *The menu page.* The switch, the menu's own date and add-ons, and a
      `*_check.mjs` that opens each menu. A dish on both menus is two rows with one
      heart or two: decide it in the ADR, on ADR 0051's terms.
@@ -58,3 +65,7 @@
   truck in retires one, so slice 4 needs an entry in `site/js/renames.js`'s
   `RENAMED` table, and the venue-level `formerIds` that `validate.py` holds it to.
   Following the ADR as written would leave every truck heart dark.
+  🚩 **And the `RENAMED` entry alone is worse than dark** (found building slice 1,
+  ADR 0180). It keeps a heart's dish id, and three of the truck's seven ids already
+  belong to the restaurant, so a heart on the truck's $14 vermicelli would arrive on
+  the restaurant's $29 one. Slice 4 needs a move that names the dish as well.

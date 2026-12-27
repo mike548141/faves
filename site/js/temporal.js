@@ -492,6 +492,17 @@ export function isRetired(obj, asOf) {
 // ————————————————————————————————— 4. Resolution ——————————————————————————————
 
 /**
+ * When, and how, the menu a section belongs to was read. A venue with one menu, and
+ * the first menu of a venue with several, is the venue's own `verified`; any other
+ * menu has its own (ADR 0180), null included. An undated price inherits this as its
+ * date, so the venue's would claim a reading nobody made.
+ */
+export function menuReading(record, section) {
+  const at = Array.isArray(record.menus) ? record.menus.findIndex((m) => m.id === section?.menu) : 0;
+  return at > 0 ? record.menus[at] : record;
+}
+
+/**
  * Resolve one menu item to its "today" form: current price, plus the dated
  * extras a future price-trend view needs. Non-temporal items pass through with
  * those extras absent, so every existing consumer (price.js, menu.js, cart.js,
@@ -533,7 +544,6 @@ export function resolveRecord(record, asOf = todayIn(), hemisphere = "south") {
   // its menu, and `verifiedBy` its derivation: "this is what the menu said when
   // we last read it, and this is how we read it" (ADR 0031).
   const recorded = record.verified;
-  const recordedBy = record.verifiedBy;
 
   // Fields that may carry a dated series, at the top level and per branch.
   for (const f of ["address", "phone"]) {
@@ -564,7 +574,7 @@ export function resolveRecord(record, asOf = todayIn(), hemisphere = "south") {
         ...s,
         items: (s.items || [])
           .filter((i) => isAvailable(i, asOf, hemisphere))
-          .map((i) => resolveItem(i, asOf, recorded, recordedBy)),
+          .map((i) => resolveItem(i, asOf, menuReading(record, s).verified, menuReading(record, s).verifiedBy)),
       }))
       // A section whose dishes are all out of season is an empty heading; a
       // section that genuinely ships no items is a data error validate.py

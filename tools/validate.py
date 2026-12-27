@@ -194,9 +194,11 @@ VENUE_KEYS = {
     "image", "alt", "vibe", "picks", "priceBand", "pricePerPerson",
     "verified", "verifiedBy", "detailsVerified", "detailsVerifiedBy",
     "rating", "status", "addOnGroups", "priceChannels", "menu",
+    # Only where a venue's branches serve different menus (ADR 0180): see check_menus.
+    "menus",
 }
 SECTION_KEYS = {
-    "section", "sectionId", "note", "served", "available",
+    "section", "sectionId", "menu", "note", "served", "available",
     "addOns", "addOnsOnly", "items", "translations",
 }
 ITEM_KEYS = {
@@ -216,6 +218,8 @@ ITEM_KEYS = {
     # recipe can say what tin to use instead (roadmap 250/090, ADR 0175).
     "vessels",
 }
+# One of a venue's menus, where it has more than one (roadmap 530/070, ADR 0180).
+MENU_KEYS = {"id", "name", "branches", "verified", "verifiedBy"}
 # What a price is FOR - the closed vocabulary site/js/dish-rules.js UNITS reads.
 # Closed on purpose: a free-text unit is a string the page would print as the
 # venue's own words, and "per 100g" against "per 100 g" would then be two units.
@@ -1193,6 +1197,96 @@ def check_section_ids(rid, menu):
                      "— one anchor cannot address two sections")
         else:
             seen[sid] = section.get("section")
+
+
+def check_menus(rid, data, menu, is_recipes):
+    """`menus`: a venue whose branches serve different menus (ADR 0180, stage 1 of
+    ADR 0169's model). The sections stay in one list, `menu`, and each names the
+    menu it belongs to, so every reader of `menu` still sees the whole venue.
+
+    Absent is the ordinary venue, one menu served at every branch, and then nothing
+    here applies except that no section may name a menu. Everything refused below
+    has no symptom on a screen: a section naming a menu that does not exist would
+    simply never be shown, and a branch serving none would show another's prices."""
+    menus = data.get("menus")
+    named = [s for s in menu if isinstance(s, dict) and "menu" in s]
+    if menus is None:
+        for s in named:
+            err(rid, f"section {s.get('section')!r} names menu {s['menu']!r}, but the "
+                     "venue declares no `menus`")
+        return
+    if is_recipes:
+        err(rid, "a recipe collection has no `menus`: its recipes are not served at a branch")
+        return
+    if not isinstance(menus, list) or len(menus) < 2:
+        err(rid, "menus must list two or more: one menu served everywhere is the "
+                 "ordinary venue, and says nothing")
+        return
+    branches = [b.get("id") for b in data.get("locations") or [] if isinstance(b, dict)]
+    if not branches:
+        err(rid, "menus needs `locations`: a menu is served at a branch")
+    ids, names, served = set(), set(), set()
+    for i, m in enumerate(menus):
+        where = f"menus[{i}]"
+        if not isinstance(m, dict):
+            err(rid, f"{where} must be an object")
+            continue
+        check_keys(rid, m, MENU_KEYS, where)
+        mid, name = m.get("id"), m.get("name")
+        if not (isinstance(mid, str) and mid and mid == slug(mid)):
+            err(rid, f"{where}: id must be a slug, got {mid!r}")
+        elif mid in ids:
+            err(rid, f"{where}: menu id {mid!r} is used twice")
+        ids.add(mid)
+        if not (isinstance(name, str) and name.strip()):
+            err(rid, f"{where}: name must be a non-empty string: a reader chooses by it")
+        elif name in names:
+            err(rid, f"{where}: two menus are both called {name!r}, so nobody could choose")
+        names.add(name)
+        at = m.get("branches")
+        if not isinstance(at, list) or not at:
+            err(rid, f"{where}: branches must name at least one branch that serves it")
+            at = []
+        for b in at:
+            if b not in branches:
+                err(rid, f"{where}: branch {b!r} is not one of this venue's {branches}")
+        if len(set(map(str, at))) != len(at):
+            err(rid, f"{where}: a branch is listed twice")
+        served.update(map(str, at))
+        # The venue's own `verified` is the FIRST menu's reading, because that is
+        # what every screen already dates. A second menu read on another day must
+        # say so itself: borrowing the venue's date would claim a reading nobody made.
+        if i == 0:
+            for k in ("verified", "verifiedBy"):
+                if k in m:
+                    err(rid, f"{where}: the first menu's {k} is the venue's own; "
+                             "say it once, there")
+        else:
+            for k in ("verified", "verifiedBy"):
+                if k not in m:
+                    err(rid, f"{where}: {k} is missing: write null if this menu's "
+                             "reading is not known, never leave it to the venue's")
+            when, by = m.get("verified"), m.get("verifiedBy")
+            if when is not None and not (isinstance(when, str) and DATE_RE.match(when)):
+                err(rid, f"{where}: verified must be null or an ISO date, got {when!r}")
+            if by is not None and by not in MENU_METHODS:
+                err(rid, f"{where}: verifiedBy {by!r} not in {sorted(MENU_METHODS)}")
+            if by is not None and when is None:
+                err(rid, f"{where}: verifiedBy is set but verified is null")
+    for b in branches:
+        if b not in served:
+            err(rid, f"branch {b!r} serves none of the venue's menus; a reader there "
+                     "would be shown another branch's prices")
+    used = set()
+    for s in menu:
+        if not isinstance(s, dict):
+            continue
+        if s.get("menu") not in ids:
+            err(rid, f"section {s.get('section')!r}: menu {s.get('menu')!r} is not one "
+                     f"of {sorted(map(str, ids))}; with `menus` every section names its own")
+        used.add(s.get("menu"))
+    for mid in sorted(map(str, ids - used)):
+        err(rid, f"menu {mid!r} has no sections")
 
 
 def check_branch_id(rid, branch, where, seen):
@@ -3041,6 +3135,7 @@ def check_restaurant(path):
         err(rid, "menu must be a list")
         menu = []
     check_section_ids(rid, menu)
+    check_menus(rid, data, menu, is_recipes)
     # The hours a section's serving window is sanity-checked against, and the
     # ones a null `served` open ("from opening") resolves to in the app: the
     # venue's own, or — for a venue that keeps its hours per branch, as
