@@ -102,11 +102,11 @@
   **The mechanism, and it is a good one to know.** Section 12 opened the
   recipe on the Cook at Home list by *substring-matching the recipe's NAME*
   against each card's `textContent`, with `|| d[0]` behind it. But **`goesWith`
-  prints OTHER dishes' names onto a card** (Theme 4b pairings) — **Shane's Ribs
+  prints OTHER dishes' names onto a card** (Theme 4b pairings) — **Sticky Ribs
   lists `"Sticky Date Pudding"` as a pairing and sits at index 12, five places
   ahead of the real recipe at 17.** So the match won on the ribs, the tool
   opened the wrong recipe, started cook mode on it, and then correctly observed
-  that step 1 of *Shane's Ribs* was never ticked. Upside-Down Plum Cake passed
+  that step 1 of *Sticky Ribs* was never ticked. Upside-Down Plum Cake passed
   the same assertion because its name appears exactly once in the corpus.
 
   🔑 **Which recipes this hides is decided by the PAIRINGS CORPUS, so it grows

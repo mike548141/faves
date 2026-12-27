@@ -28,7 +28,7 @@ function fakeStorage(initial = null) {
 
 const venue = { type: "venue", venueId: "kk-malaysian", venueName: "KK Malaysian" };
 const dish = { type: "dish", venueId: "kk-malaysian", venueName: "KK Malaysian", name: "Mee Goreng" };
-const recipe = { type: "dish", venueId: "cook-at-home", venueName: "Cook at Home", name: "Shane's Ribs", isRecipe: true };
+const recipe = { type: "dish", venueId: "cook-at-home", venueName: "Cook at Home", name: "Sticky Ribs", isRecipe: true };
 
 test("favKey: venue vs dish identity", () => {
   assert.equal(favKey(venue), "v:kk-malaysian");
@@ -38,7 +38,7 @@ test("favKey: venue vs dish identity", () => {
 test("favHref: venue, restaurant dish, and recipe dish", () => {
   assert.equal(favHref(venue), "restaurant.html?id=kk-malaysian");
   assert.equal(favHref(dish), "restaurant.html?id=kk-malaysian#dish-mee-goreng");
-  assert.equal(favHref(recipe), "recipe.html?id=cook-at-home&dish=shane-s-ribs");
+  assert.equal(favHref(recipe), "recipe.html?id=cook-at-home&dish=sticky-ribs");
 });
 
 // --- dish ids (ADR 0051) --------------------------------------------------
@@ -105,7 +105,7 @@ test("venues() and dishes() partition the list", () => {
   f.toggle(dish);
   f.toggle(recipe);
   assert.deepEqual(f.venues().map((v) => v.venueId), ["kk-malaysian"]);
-  assert.deepEqual(f.dishes().map((d) => d.name), ["Mee Goreng", "Shane's Ribs"]);
+  assert.deepEqual(f.dishes().map((d) => d.name), ["Mee Goreng", "Sticky Ribs"]);
 });
 
 test("removeKey drops a specific favourite", () => {
@@ -181,7 +181,7 @@ test("groupForShare groups by venue with venueFav and dish names", () => {
   const cah = groups[1];
   assert.equal(cah.venueFav, false); // only a dish of it is hearted
   assert.equal(cah.isRecipe, true);
-  assert.deepEqual(cah.dishes, [{ name: "Shane's Ribs" }]);
+  assert.deepEqual(cah.dishes, [{ name: "Sticky Ribs" }]);
 });
 
 test("groupForShare carries a hearted dish's id, so a share can disambiguate it (ADR 0051)", () => {

@@ -14,6 +14,13 @@ content freshness separately from this file.
   lemak, gluten in everything that comes with tabouli, fish in miso soup, butter in
   hollandaise. A dish with no warning still means nobody has said, never that it is
   free of it.
+- **Old opening hours say so.** Once a place's hours have gone six months without
+  being checked, or its phone and address two years, the mark beside its name turns
+  amber and says which.
+- **Wellington Kebab Grill's sauces can be chosen on 28 more plates**: the shawarma
+  box, both pitas and meat on chips, as its boards say.
+- Abrakebabra is found under Delivery. Liège Waffles says how much flour is left for
+  the second step.
 - **Baylands Brewery has its own menu again, and its opening hours.** What we held
   was its Wellington on a Plate festival menu from August. It is now the brewery's
   own, dated 16 November: pizzas, new small plates and current prices.
@@ -386,8 +393,8 @@ content freshness separately from this file.
   listed, as a published recipe goes back to its place. It used to go to the home
   screen.
 - **Five family recipes moved out of the public Cook at Home list and into the
-  owner's own cookbook.** Booth's Ginger Crunch, Jesse's Garlic Chicken Thighs,
-  Shane's Ribs, Famous Brade Green Chicken Curry and Chocolate Self-Saucing
+  owner's own cookbook.** Ginger Crunch, Garlic Chicken Thighs,
+  Sticky Ribs, Green Chicken Curry and Chocolate Self-Saucing
   Pudding are no longer published; they live under "My recipes" on his own
   devices, with their hearts, ratings and notes. Cook at Home keeps the other
   recipes, and its "first time, try…" picks now name only Easy Pad Thai and
@@ -2206,7 +2213,7 @@ between first commit and today.
   "open").
 - Recommended pairings: a menu item can carry a `goesWith` list ("goes
   well with…") shown as deep-link chips to the paired dishes, in the same
-  record or cross-record. Seeded on Cook-at-Home mains (e.g. Shane's Ribs
+  record or cross-record. Seeded on Cook-at-Home mains (e.g. Sticky Ribs
   → Creamy Mushrooms, Turkish Flatbread, Sticky Date Pudding). See ADR
   0007 (chosen over reorganising Cook-at-Home around meals).
 - Dish & venue photos: schema + rendering are in place — an optional

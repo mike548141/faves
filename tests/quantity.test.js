@@ -121,7 +121,7 @@ test("only the LEADING quantity moves, never a later number", () => {
 });
 
 test("a second amount JOINED ON by a conjunction is refused, not half-scaled", () => {
-  // CORPUS (Famous Brade, Green Chicken Curry). Until 2026-08-17 this line
+  // CORPUS (Green Chicken Curry). Until 2026-08-17 this line
   // doubled to "2 cans coconut cream and 1 can coconut milk", status scaled —
   // half the line moved and nothing on screen said so, which is the exact
   // outcome "blocked" exists to prevent. The wedges and pie-crust lines above

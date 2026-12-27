@@ -14,7 +14,8 @@
   "lng": 174.77652,
   "orderMode": [
     "dine-in",
-    "takeaway"
+    "takeaway",
+    "delivery"
   ],
   "phone": "04 473 3311",
   "website": "https://kebabcentral.co.nz",

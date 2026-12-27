@@ -29,7 +29,7 @@ test("only a timer OVER fifteen minutes earns a notification", () => {
   assert.equal(NOTIFY_OVER_SECONDS, 900);
   assert.equal(wantsNotification(901), true);
   assert.equal(wantsNotification(1800), true);
-  // The boundary is real, not theoretical: Jesse's Garlic Chicken Thighs and
+  // The boundary is real, not theoretical: Garlic Chicken Thighs and
   // Chocolate Chewy Cookies each state a step of exactly 900 seconds, and
   // fifteen minutes exactly is not "over fifteen minutes".
   assert.equal(wantsNotification(900), false);

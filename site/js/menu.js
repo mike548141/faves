@@ -41,7 +41,7 @@ import { isRecipeKind, kindOf, labelsOf } from "./kinds.js";
 // fed was removed 2026-08-16 as a duplicate of the ⓘ note. It stays exported
 // and tested in temporal.js because it is the canonical phrasing of "how we
 // know", and the ⓘ would need it back if the date ever left that note.
-import { todayIn, isBranchTrading, branchClosure, refreshCaveat, detailsVerification, detailsClaim } from "./temporal.js";
+import { todayIn, isBranchTrading, branchClosure, refreshCaveat, detailsVerification, detailsClaim, agedDetails } from "./temporal.js";
 import {
   branchTimezone,
   displayCurrency,
@@ -900,11 +900,26 @@ function convertedNote(record) {
 // open. Whether we re-read the menu recently has nothing to do with what the
 // shop prices it in.
 function caveatDisclosure(id, caveat, record, branch) {
-  const warn = caveat.show;
+  // Opening hours older than 6 months, or a phone number and address older than
+  // 24, turn the control amber by themselves (owner, 2026-08-16): a fresh menu
+  // must not lend its credit to hours nobody has looked at since.
+  const aged = agedDetails(
+    detailsVerification(record, branch),
+    todayIn(venueTimezone(record)),
+    Boolean(branch?.hours)
+  );
+  const warn = caveat.show || aged !== null;
+  const label = caveat.show
+    ? "Why this menu needs a refresh"
+    : aged
+      ? `${aged} may be out of date`
+      : "When we last checked this menu";
   const [btn, note] = disclosure({
     noteId: `menu-caveat-${id}`,
-    label: warn ? "Why this menu needs a refresh" : "When we last checked this menu",
-    text: warn ? cautionNote(caveat, record, branch) : confidenceNote(caveat, record, branch),
+    label,
+    text: caveat.show
+      ? cautionNote(caveat, record, branch, aged)
+      : confidenceNote(caveat, record, branch, aged),
     // Shape first, colour second — see disclosure.js.
     glyph: warn ? "⚠" : "ⓘ",
   });
@@ -949,8 +964,12 @@ const CHECKED_PHRASE = {
  * also the branch whose hours drive the open/closed status this reader is
  * looking at (locations.js `venueHours`). Describing one branch while the card
  * shows another's hours would be the same borrowed credit one level down.
+ *
+ * `aged` names the details that have aged out (temporal.js `agedDetails`), or
+ * null. Then the note opens with THAT, and keeps the two dates apart even when
+ * they are the same day: one of them is fine and the other is the warning.
  */
-function confidenceNote(caveat, record, branch) {
+function confidenceNote(caveat, record, branch, aged) {
   const how = CHECKED_PHRASE[caveat.method] || "checked";
   const when = niceDate(caveat.date);
   const details = detailsVerification(record, branch);
@@ -971,7 +990,7 @@ function confidenceNote(caveat, record, branch) {
     // when the reading is one branch's, though: the merged sentence claims the
     // venue's details entire, which is exactly what per-branch provenance is
     // for not saying.
-    if (!named && details.date === caveat.date && details.method === caveat.method && details.method !== "google-maps") {
+    if (!aged && !named && details.date === caveat.date && details.method === caveat.method && details.method !== "google-maps") {
       lead = `Menu, prices and the venue’s details — phone, address and opening hours — ${how} on ${when}.`;
     } else {
       const dHow = CHECKED_PHRASE[details.method] || "checked";
@@ -982,8 +1001,11 @@ function confidenceNote(caveat, record, branch) {
   }
 
   return el("span", {}, [
-    el("strong", { textContent: "✅ Up to date. " }),
+    el("strong", {
+      textContent: aged ? `⚠ ${aged} may be out of date. ` : "✅ Up to date. ",
+    }),
     lead,
+    aged ? " Check with the place before you go." : null,
     // Leading space is for the accessibility tree, not the layout: the span is
     // display:block so the space collapses visually, but without it a screen
     // reader runs the two sentences together ("…2026.All prices…").
@@ -1035,32 +1057,36 @@ function caveatText(caveat) {
  * two sentences apart in the accessibility tree where the block collapses it.
  * The caution's own wording is untouched (ADR 0036: one sentence per reason).
  */
-function cautionNote(caveat, record, branch) {
+function cautionNote(caveat, record, branch, aged) {
   return el("span", {}, [
     caveatText(caveat),
     el("span", { className: "caveat-currency", textContent: currencyLine(record) }),
-    mapsHoursLine(record, branch),
+    detailsLine(record, branch, aged),
   ]);
 }
 
 /**
- * A Google Maps hours reading, as its own line BESIDE the amber caution (ADR
- * 0161) — never in place of it. The caution is about the MENU ("never read");
+ * What the amber caution adds about the phone, address and hours, as its own
+ * line BESIDE it. Two cases earn one: details that have aged out, whoever they
+ * came from, and a Google Maps hours reading of any age (ADR 0161) — never in
+ * place of the caution. The caution is about the MENU ("never read");
  * the hours on the card beside it came from somewhere else, and McDonald's has
  * no menu reading at all, so without this line its hours would carry no source
  * on any screen. Only that one method is added here on purpose: every other
  * details reading already renders on the blue path, and widening this to them
  * would change the amber note on venues nobody asked about.
  */
-function mapsHoursLine(record, branch) {
+function detailsLine(record, branch, aged) {
   const d = detailsVerification(record, branch);
-  if (d?.method !== "google-maps") return null;
+  if (!aged && d?.method !== "google-maps") return null;
   const where =
     d.scope === "branch" && isMultiLocation(record) && branch?.label ? ` at ${branch.label}` : "";
   return el("span", {
     className: "caveat-details",
     // Leading space for the accessibility tree, as `currencyLine`'s has.
-    textContent: ` ${detailsClaim(d.method)}${where} ${CHECKED_PHRASE[d.method]} on ${niceDate(d.date)}.`,
+    textContent: ` ${detailsClaim(d.method)}${where} ${CHECKED_PHRASE[d.method] || "checked"} on ${niceDate(d.date)}${
+      aged ? `, so ${aged.toLowerCase()} may be out of date` : ""
+    }.`,
   });
 }
 

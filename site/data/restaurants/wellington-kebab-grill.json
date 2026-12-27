@@ -905,6 +905,9 @@
     {
       "section": "Shawarmama box",
       "sectionId": "shawarmama-box",
+      "addOns": [
+        "sauces"
+      ],
       "items": [
         {
           "name": "Chicken shawarmama box",
@@ -994,6 +997,9 @@
     {
       "section": "Greek pitas",
       "sectionId": "greek-pitas",
+      "addOns": [
+        "sauces"
+      ],
       "items": [
         {
           "name": "Chicken Greek pita",
@@ -1083,6 +1089,9 @@
     {
       "section": "Turkish pita",
       "sectionId": "turkish-pita",
+      "addOns": [
+        "sauces"
+      ],
       "items": [
         {
           "name": "Chicken Turkish pita",
@@ -1181,7 +1190,10 @@
           "tags": [
             "contains-dairy"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cheese”."}
+          "tagNotes": {"contains-dairy": "The menu says “cheese”."},
+          "addOns": [
+            "sauces"
+          ]
         },
         {
           "name": "Lamb on chips",
@@ -1191,7 +1203,10 @@
           "tags": [
             "contains-dairy"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cheese”."}
+          "tagNotes": {"contains-dairy": "The menu says “cheese”."},
+          "addOns": [
+            "sauces"
+          ]
         },
         {
           "name": "Mixed on chips",
@@ -1201,7 +1216,10 @@
           "tags": [
             "contains-dairy"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cheese”."}
+          "tagNotes": {"contains-dairy": "The menu says “cheese”."},
+          "addOns": [
+            "sauces"
+          ]
         },
         {
           "name": "Falafel on chips",
@@ -1212,7 +1230,10 @@
             "v",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cheese”."}
+          "tagNotes": {"contains-dairy": "The menu says “cheese”."},
+          "addOns": [
+            "sauces"
+          ]
         },
         {
           "name": "Muciver on chips",
@@ -1225,7 +1246,10 @@
             "contains-gluten",
             "contains-egg"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cheese”.", "contains-gluten": "The menu says “Muciver” — mucver is a fritter bound with flour.", "contains-egg": "The menu says “Muciver” — mucver is a fritter bound with egg."}
+          "tagNotes": {"contains-dairy": "The menu says “cheese”.", "contains-gluten": "The menu says “Muciver” — mucver is a fritter bound with flour.", "contains-egg": "The menu says “Muciver” — mucver is a fritter bound with egg."},
+          "addOns": [
+            "sauces"
+          ]
         },
         {
           "name": "Mix vege on chips",
@@ -1236,7 +1260,10 @@
             "v",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “cheese”."}
+          "tagNotes": {"contains-dairy": "The menu says “cheese”."},
+          "addOns": [
+            "sauces"
+          ]
         },
         {
           "name": "Halloumi on chips",
@@ -1247,7 +1274,10 @@
             "v",
             "contains-dairy"
           ],
-          "tagNotes": {"contains-dairy": "The menu says “Halloumi”."}
+          "tagNotes": {"contains-dairy": "The menu says “Halloumi”."},
+          "addOns": [
+            "sauces"
+          ]
         },
         {
           "name": "Add salad",

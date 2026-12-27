@@ -50,7 +50,7 @@ import { ingredientName } from "./quantity.js";
  * `item.ingredients` normalised to blocks, in the recipe's own order.
  *
  * Consecutive ungrouped strings collapse into a single leading block with a
- * null component, which is how the corpus actually reads: Booth's Ginger Crunch
+ * null component, which is how the corpus actually reads: Ginger Crunch
  * lists the base unlabelled and then names "Ginger icing". Rendering that first
  * block without a heading is what a cookbook does, and it saves inventing a
  * component name — "Base", "Pudding" — that no owner ever supplied.

@@ -1,4 +1,4 @@
-- [~] **Data defects the configuration survey saw in passing** `[S][data]` —
+- [ ] **Data defects the configuration survey saw in passing** `[S][data]` —
   found by `200/100`'s survey and listed in full in
   [its review](../../reviews/2026-10-03-0759-dish-configuration-survey.md)
   § *Defects seen in passing*.
@@ -7,8 +7,11 @@
   change appends (CLAUDE.md, *Refreshing a menu*). So open the intake for
   each one before touching it.
 
-  (claimed 2026-12-27-2254 UTC, session 6440e5aa, worktree
-  faves-qr-6440-allergens)
+  ✅ **The sauces gap is closed, 2026-12-28 NZ (2026-12-27 UTC, work run
+  `6440e5aa`).** The boards were read again: *"SAUCE"* is printed on Shawarmama box,
+  Greek pitas, Turkish pita and Meat on chips (*"only comes with cheese and sauce"*).
+  28 dishes now offer the counter card's twelve sauces, up to three. Not 30: the *Add
+  salad* and *Add rice* lines under Meat on chips are extras, not plates.
 
   **Re-checked 2026-12-27 (work run `6440e5aa`):** **no decision here is left for
   the owner.** Three things came out of reading the 🎯 rows below again:

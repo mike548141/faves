@@ -1,4 +1,7 @@
-- [ ] 🎯 **Cold review owed: ADR 0169 and the HEIC EXIF reader**
+- [x] **Cold review: ADR 0169 and the HEIC EXIF reader**
+      ✅ **Closed 2026-12-27 (work run `6440e5aa`).** F1, the last finding, is not a
+      conflict: a stub's empty menu says Faves has not got it, not that the place has
+      none. Written into ADR 0180 as a session's reading of his rule. F2 is on `070`.
       ✅ **PASS RAN 2026-11-22 (UTC), Fable 5.1, act 1 and act 2, sibling
       folded.** Verdict: the ADR stands as the owner's model and the reader
       returns what the file holds on every real file; not yet fail-closed on
@@ -7,7 +10,7 @@
       Verdict, findings F1–F12, the folded sibling and the reviewer's log:
       `docs/reviews/2026-11-15-1855-adr-0169-and-heic-exif-reader-cold.md`.
 
-      🎯 **Owed to the owner (asked here, not waited on), F1, MINOR:** ADR
+      **F1, MINOR (answered at the top):** ADR
       0169 says a provider has at least one Branch and one Menu, but 10 of
       66 venue files are stubs with an empty menu. (a) an empty Menu counts:
       the rule is on the relationship, `validate.py` checks "at least one

@@ -98,6 +98,11 @@ review caught that hearts would go dark (F2); this is the quieter half.
 
 ## Consequences
 
+- **A venue whose menu we do not hold still has one.** Ten files are stubs with an
+  empty `menu`. That records that Faves has not got it, not that the place has none, so
+  they meet ADR 0169's "at least one menu" and nothing changes for them. This is a
+  session's reading of the owner's rule (the review of 0169 raised it as F1), and he is
+  told rather than asked.
 - When a menu is served (lunch, summer) is not here. A section's `served` and
   `available` say it today; ADR 0169 §4's one availability model is stage 3's.
 - A branch's own way of ordering and its own style (the truck is takeaway, and a

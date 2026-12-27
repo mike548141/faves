@@ -33,14 +33,14 @@ line, so they overlap Open and Claimed.
 | ✅ [Theme 11 — Recipes as personal content (owner-raised 2026-07-29) — owner-gated](roadmap/170-theme-11-recipes-as-personal-content-owner-rai/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 12 — Export your data (owner-raised 2026-08-08)](roadmap/180-theme-12-export-your-data-owner-raised-2026-08/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 13 — What the time dimension unlocks (owner-raised 2026-08-08)](roadmap/190-theme-13-what-the-time-dimension-unlocks-owner/README.md) | 0 | 0 | 0 | 0 |
-| [Theme 14 — Order it the way you eat it: add-ons & customisation (owner-raised 2026-08-09)](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/README.md) | 5 | 1 | 1 | 0 |
+| [Theme 14 — Order it the way you eat it: add-ons & customisation (owner-raised 2026-08-09)](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/README.md) | 6 | 0 | 1 | 0 |
 | ✅ [Theme 27 — Search ranking: a name match is not a cuisine match (2026-08-16)](roadmap/210-theme-27-search-ranking-a-name-match-is-not-a/README.md) | 0 | 0 | 0 | 0 |
 | [Theme 26 — Saved orders: the usual (owner-raised 2026-08-16)](roadmap/220-theme-26-saved-orders-the-usual-owner-raised-2/README.md) | 1 | 0 | 0 | 1 |
 | [Theme 15 — UI consistency, navigation & layout (owner-raised 2026-08-09)](roadmap/230-theme-15-ui-consistency-navigation-layout-owne/README.md) | 3 | 0 | 0 | 0 |
 | ✅ [Theme 16 — Staying current: PWA updates & a manual refresh (owner-raised 2026-08-09)](roadmap/240-theme-16-staying-current-pwa-updates-a-manual/README.md) | 0 | 0 | 0 | 0 |
 | [Theme 17 — Cook mode: recipes you can actually cook from (owner-raised 2026-08-09)](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/README.md) | 5 | 0 | 1 | 2 |
 | [Theme 18 — Metric or imperial, the reader's choice (owner-raised 2026-08-09)](roadmap/260-theme-18-metric-or-imperial-the-reader-s-choic/README.md) | 1 | 0 | 0 | 0 |
-| [Theme 19 — from the 2026-08-15 Johnsonville intake](roadmap/270-theme-19-from-the-2026-08-15-johnsonville-inta/README.md) | 1 | 1 | 0 | 0 |
+| [Theme 19 — from the 2026-08-15 Johnsonville intake](roadmap/270-theme-19-from-the-2026-08-15-johnsonville-inta/README.md) | 1 | 0 | 0 | 0 |
 | ✅ [Automating the FX refresh — ✅ shipped 2026-08-16](roadmap/280-automating-the-fx-refresh-shipped-2026-08-16/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 25 — Should a dish have an id? (owner-raised 2026-08-16)](roadmap/290-theme-25-should-a-dish-have-an-id-owner-raised/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 29 — things pinned over the menu (owner-raised 2026-08-16, from a phone)](roadmap/300-theme-29-things-pinned-over-the-menu-owner-rai/README.md) | 0 | 0 | 0 | 0 |
@@ -59,16 +59,16 @@ line, so they overlap Open and Claimed.
 | ✅ [Owner rulings — 2026-08-16 (end of the branch-picker session)](roadmap/430-owner-rulings-2026-08-16-end-of-the-branch-pic/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Recommended sequence](roadmap/440-recommended-sequence/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 35 — the search box as a split-flap board (owner-raised 2026-08-16)](roadmap/450-theme-35-the-search-box-as-a-split-flap-board/README.md) | 0 | 0 | 0 | 0 |
-| [Theme 36 — cooking is not ordering (owner-raised 2026-08-16)](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/README.md) | 1 | 1 | 0 | 0 |
+| [Theme 36 — cooking is not ordering (owner-raised 2026-08-16)](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/README.md) | 1 | 0 | 0 | 0 |
 | [Theme 37 — cook mode and the recipe page, as the owner reads them (owner-raised 2026-08-16)](roadmap/470-theme-37-cook-mode-and-the-recipe-page-as-the/README.md) | 3 | 0 | 0 | 1 |
 | ✅ [What the owner wants moved next (asked and answered 2026-08-16) — ✅ BOTH DONE](roadmap/480-what-the-owner-wants-moved-next-asked-and-answ/README.md) | 0 | 0 | 0 | 0 |
 | [Theme 38 — a cold review of the data model AND the features, developed and planned (owner-raised 2026-09-07)](roadmap/490-cold-review-of-the-data-model-owner-raised-2026-09-07/README.md) | 4 | 0 | 4 | 0 |
 | [Intake harvest audit — owner-raised 2026-09-08](roadmap/500-intake-harvest-audit-owner-raised-2026-09-08/README.md) | 2 | 0 | 0 | 0 |
-| [Theme 39 — scaling: partitions, deltas and user data (owner-raised 2026-09-30)](roadmap/510-theme-39-scaling-partitions-deltas-and-user-data-owner-raised-2026-09-30/README.md) | 5 | 1 | 0 | 2 |
+| [Theme 39 — scaling: partitions, deltas and user data (owner-raised 2026-09-30)](roadmap/510-theme-39-scaling-partitions-deltas-and-user-data-owner-raised-2026-09-30/README.md) | 5 | 0 | 0 | 2 |
 | [Theme 40 — mobile venues: food trucks, roadside stalls and market days (owner-raised 2026-11-14)](roadmap/520-theme-40-mobile-venues-food-trucks-roadside-stalls-and-market-days-owner-raised-2026-11-14/README.md) | 3 | 0 | 0 | 0 |
-| [Theme 41 — provider, branch and menu, each with a time dimension (owner-raised 2026-11-15)](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/README.md) | 5 | 0 | 2 | 0 |
+| [Theme 41 — provider, branch and menu, each with a time dimension (owner-raised 2026-11-15)](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/README.md) | 4 | 0 | 1 | 0 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 78 | 4 | 13 | 8 |
+| **All sections** | 78 | 0 | 12 | 8 |
 
 ## 🎯 TWO STRUCTURAL OWNER RULINGS — 2026-08-16 23:15 UTC
 
@@ -132,7 +132,7 @@ line, so they overlap Open and Claimed.
 - [ ] [14g — Extras you cannot configure until the dish is ordered](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/030-14g-extras-you-cannot-configure-until-the-dish.md)
 - [ ] [A fee that is not a dish: takeaway containers and cups](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/150-a-fee-that-is-not-a-dish.md)
 - [ ] 🎯 [A swap is not an extra: name what it replaces](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/160-a-swap-is-not-an-extra.md)
-- [~] [Data defects the configuration survey saw in passing](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/180-data-defects-the-configuration-survey-saw.md)
+- [ ] [Data defects the configuration survey saw in passing](roadmap/200-theme-14-order-it-the-way-you-eat-it-add-ons-c/180-data-defects-the-configuration-survey-saw.md)
 
 ## Theme 26 — Saved orders: the usual (owner-raised 2026-08-16)
 
@@ -168,7 +168,6 @@ line, so they overlap Open and Claimed.
 
 *[Narrative](roadmap/270-theme-19-from-the-2026-08-15-johnsonville-inta/README.md)*
 
-- [~] [Say when a place's hours, phone or address are old: ruled, ready to…](roadmap/270-theme-19-from-the-2026-08-15-johnsonville-inta/010-age-detailsverified-the-way-refreshcaveat-ages.md)
 - [ ] [Pandan's pin is a street centroid](roadmap/270-theme-19-from-the-2026-08-15-johnsonville-inta/020-pandan-s-pin-is-a-street-centroid.md)
 
 ## Theme 28 — one dish or three? sizes, portions and conditional prices (owner-raised 2026-08-16)
@@ -217,7 +216,6 @@ line, so they overlap Open and Claimed.
 
 *[Narrative](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/README.md)*
 
-- [~] [36b — the quantity used at this step](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/020-36b-the-quantity-used-at-this-step-l-schema-da.md)
 - [ ] [36e — one place to look, not two](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/050-36e-one-place-to-look-not-two-m-ux.md)
 
 ## Theme 37 — cook mode and the recipe page, as the owner reads them (owner-raised 2026-08-16)
@@ -254,7 +252,6 @@ line, so they overlap Open and Claimed.
 - [ ] [Sync write cadence](roadmap/510-theme-39-scaling-partitions-deltas-and-user-data-owner-raised-2026-09-30/240-sync-write-cadence.md)
 - [ ] ⏳ [Turn the KV mirror off after a clean week](roadmap/510-theme-39-scaling-partitions-deltas-and-user-data-owner-raised-2026-09-30/410-turn-the-kv-mirror-off-after-a-clean-week.md)
 - [ ] 🔎 [Two flakes seen under heavy load on 2026-10-02, neither named](roadmap/510-theme-39-scaling-partitions-deltas-and-user-data-owner-raised-2026-09-30/420-flakes-under-load-2026-10-02.md)
-- [~] [Take the retired family-attributed dish titles out of live docs,…](roadmap/510-theme-39-scaling-partitions-deltas-and-user-data-owner-raised-2026-09-30/440-neutralise-the-approved-dish-title-in-docs-too.md)
 
 ## Theme 40 — mobile venues: food trucks, roadside stalls and market days (owner-raised 2026-11-14)
 
@@ -271,5 +268,4 @@ line, so they overlap Open and Claimed.
 - [ ] [A branch has a kind: mobile, temporary or permanent](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/020-a-branch-has-a-kind-mobile-temporary-or-permanent.md)
 - [ ] [A menu is versioned like code](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/030-a-menu-is-versioned-like-code.md)
 - [ ] [Cook at Home is a provider; a recipe is a dish with a method](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/040-cook-at-home-is-a-provider-a-recipe-is-a-dish-with-a-method.md)
-- [ ] 🎯 [Cold review owed: ADR 0169 and the HEIC EXIF reader](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/050-cold-review-owed-adr-0169-and-the-heic-exif-reader.md)
 - [ ] 🎯 [Stage 1: a branch can serve its own menu](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/070-stage-1-a-branch-can-serve-its-own-menu.md)

@@ -53,7 +53,7 @@
 // run, because a stale service worker will happily serve the last run's modules
 // and a hard reload does not bust it.
 
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -380,6 +380,71 @@ async function checkDeepLink(driver, report, fx, url) {
   );
 }
 
+// ————————— Old opening hours say so (roadmap 270/010), on the same frozen clock —
+// The fixture is CHOSEN FROM THE DATA, never named: a venue whose menu and
+// details were read on one day, so five months on nothing is old and seven
+// months on only the hours are. Naming one would break at its next refresh.
+async function agedFixture() {
+  const dir = join(SITE, "data", "restaurants");
+  const trusted = ["in-store", "paper-menu", "official-site", "phone"];
+  for (const f of (await readdir(dir)).sort()) {
+    const r = JSON.parse(await readFile(join(dir, f), "utf8"));
+    if (r.locations?.length || !r.hours || !/^\d{4}-\d\d-\d\d$/.test(r.detailsVerified || "")) continue;
+    if (r.verified === r.detailsVerified && r.verifiedBy === r.detailsVerifiedBy && trusted.includes(r.verifiedBy)) return r;
+  }
+  return null;
+}
+
+async function checkAgedDetails(driver, report, port, setClock) {
+  const r = await agedFixture();
+  if (!report.check("old hours: the data holds a venue to test with", r !== null)) return;
+  const later = (months) => {
+    const d = new Date(`${r.detailsVerified}T00:00:00Z`);
+    d.setUTCMonth(d.getUTCMonth() + months);
+    return d.toISOString();
+  };
+  const noteAt = async (months) => {
+    await setClock(later(months));
+    await driver.cdpNavigate(`http://127.0.0.1:${port}/restaurant.html?id=${r.id}`);
+    await untilPresent(
+      async () => await driver.evalPage(`!!document.querySelector(".menu-title-group .caveat-btn")`),
+      { label: `${r.id}'s freshness note, ${months} months on` },
+    );
+    return driver.evalPage(`(() => {
+      const b = document.querySelector(".menu-title-group .caveat-btn");
+      b.click();
+      const n = document.querySelector(".menu-title-group .caveat-note");
+      const box = n.getBoundingClientRect();
+      return {
+        label: b.getAttribute("aria-label"),
+        info: b.classList.contains("is-info"),
+        text: n.textContent.replace(/\\s+/g, " ").trim(),
+        shown: box.height > 0 && box.left >= 0 && box.right <= innerWidth,
+      };
+    })()`);
+  };
+  // The control: without it, a note that ALWAYS warned would pass the rest.
+  const fresh = await noteAt(5);
+  report.check(
+    `${r.id}, 5 months on: still "Up to date", in the calm tone`,
+    fresh.info && fresh.text.includes("Up to date") && !/out of date/i.test(fresh.text + fresh.label),
+    JSON.stringify(fresh),
+  );
+  const old = await noteAt(7);
+  report.check(
+    `${r.id}, 7 months on: the button and the note both say the hours may be old`,
+    !old.info && old.label === "Opening hours may be out of date" &&
+      old.text.includes("Opening hours may be out of date") && !old.text.includes("Up to date"),
+    JSON.stringify(old),
+  );
+  report.check(
+    `${r.id}, 7 months on: the menu keeps its own date, and nothing is said against the phone or address`,
+    /Menu and prices .* on /.test(old.text) && /Phone, address and opening hours .* on /.test(old.text) &&
+      !/address and opening hours may be/i.test(old.text) && old.shown,
+    JSON.stringify(old),
+  );
+}
+
 async function run(opts) {
   const report = new Report(opts.verbose);
   const fixtures = opts.ids ? FIXTURES.filter((f) => opts.ids.includes(f.id)) : FIXTURES;
@@ -441,6 +506,7 @@ async function run(opts) {
       // have taken the fragment down with it.
       await checkDeepLink(driver, report, fx, url);
     }
+    if (!opts.ids) await checkAgedDetails(driver, report, port, setClock);
 
     return report.summary(SITE) ? 0 : 1;
   } finally {

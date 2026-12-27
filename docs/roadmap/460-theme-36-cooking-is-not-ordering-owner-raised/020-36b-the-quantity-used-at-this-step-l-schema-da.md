@@ -1,7 +1,9 @@
-- [~] **36b — the quantity used at this step** `[L][schema][data]`
+- [x] **36b — the quantity used at this step** `[L][schema][data]`
 
-(claimed 2026-12-27-2254 UTC, session 6440e5aa, worktree
-faves-qr-6440-allergens)
+✅ **Closed 2026-12-28 NZ (2026-12-27 UTC, work run `6440e5aa`).** Liège Waffles
+step 2 reads "the remaining 1¾ cups of flour and the salt". That is the recipe's own
+2¾ less the 1 in step 1, and a test holds the two together at every scale. The owner
+is told, because it is a sentence in his recipe. No schema. review: not warranted.
 
 **Re-checked 2026-12-27 (work run `6440e5aa`): the question is answered by
 measurement, and nothing is left to ask the owner.** The question left was whether

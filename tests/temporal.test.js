@@ -28,6 +28,7 @@ import {
   verificationText,
   detailsVerification,
   detailsClaim,
+  agedDetails,
   refreshCaveat,
 } from "../site/js/temporal.js";
 
@@ -656,6 +657,38 @@ test("resolveRecord: priceSeries carries the venue's derivation onto each readin
 });
 
 // ---------- the refresh caveat: read the method, not the date (ADR 0036) ----------
+
+// The owner's two numbers, 2026-08-16: hours after 6 months, phone and address
+// after 24. Written as dates here, not as the constants, so a retuned constant
+// fails this test and has to be a decision.
+const read = (date, method = "official-site") => ({ date, method, label: "", scope: "venue" });
+
+test("agedDetails: hours go old after 6 months, and the boundary day is still fresh", () => {
+  assert.equal(agedDetails(read("2026-08-15"), "2027-02-15"), null, "exactly 6 months");
+  assert.equal(agedDetails(read("2026-08-15"), "2027-02-16"), "Opening hours", "a day past it");
+  assert.equal(agedDetails(read("2026-08-15"), "2026-12-28"), null);
+});
+
+test("agedDetails: phone and address go old after 24 months, not with the hours", () => {
+  assert.equal(agedDetails(read("2026-08-15"), "2028-08-15"), "Opening hours", "exactly 24 months");
+  assert.equal(agedDetails(read("2026-08-15"), "2028-08-16"), "Phone, address and opening hours");
+});
+
+test("agedDetails: a branch showing no hours has none to go old", () => {
+  assert.equal(agedDetails(read("2026-08-15"), "2027-12-01", false), null);
+  assert.equal(agedDetails(read("2026-08-15"), "2028-08-16", false), "Phone and address");
+});
+
+test("agedDetails: a Maps listing never spoke for the phone or address, however old", () => {
+  assert.equal(agedDetails(read("2026-08-15", "google-maps"), "2030-01-01"), "Opening hours");
+  assert.equal(agedDetails(read("2026-08-15", "google-maps"), "2030-01-01", false), null);
+});
+
+test("agedDetails: no reading is not an old reading, and a partial date reads as its earliest day", () => {
+  assert.equal(agedDetails(null, "2030-01-01"), null);
+  assert.equal(agedDetails(read("2026"), "2026-07-01"), null, "1 January, exactly 6 months");
+  assert.equal(agedDetails(read("2026"), "2026-07-02"), "Opening hours");
+});
 
 test("refreshCaveat: never read is its own reason, not just 'unverified'", () => {
   assert.deepEqual(refreshCaveat({ verified: null }, "2026-08-09"), {

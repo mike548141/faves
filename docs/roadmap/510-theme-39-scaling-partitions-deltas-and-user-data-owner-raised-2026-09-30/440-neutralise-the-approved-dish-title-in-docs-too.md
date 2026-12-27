@@ -1,10 +1,13 @@
-- [~] **Take the retired family-attributed dish titles out of live docs,
+- [x] **Take the retired family-attributed dish titles out of live docs,
       comments and tests** `[S][docs]` — raised 2026-11-21 as a question by the
       family-name neutralisation sweep
       ([its log](../../sessions/2026-11-21-0526-family-name-neutralisation-sweep.md)).
 
-  (claimed 2026-12-27-2254 UTC, session 6440e5aa, worktree
-  faves-qr-6440-allergens)
+  ✅ **Done 2026-12-28 NZ (2026-12-27 UTC, work run `6440e5aa`).** Two shipped
+  comments, five test files, two tool comments, the changelog and two board files now
+  use the dish without the name. Left as they are: closed records, and the entries the
+  recipe-move and redaction tools match on. Git history still holds the old wording.
+  review: not warranted, wording only.
 
   **Re-checked 2026-12-27 (work run `6440e5aa`):** **ready to build, not a
   question any more.** The case for leaving them was that the title was an

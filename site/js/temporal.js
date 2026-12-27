@@ -178,6 +178,33 @@ export function detailsClaim(method) {
   return method === "google-maps" ? "Opening hours" : "Phone, address and opening hours";
 }
 
+// OWNER'S NUMBERS, 2026-08-16: opening hours count as old after 6 months, a
+// phone number and an address after 24. Two limits because the two drift at
+// different rates: hours change with the season, an address hardly ever does.
+export const HOURS_MAX_AGE_MONTHS = 6;
+export const CONTACT_MAX_AGE_MONTHS = 24;
+
+/**
+ * Which half of a details reading has aged out, as the subject of the sentence
+ * that says so, or `null` when neither has. `details` is what
+ * `detailsVerification` returned; `hasHours` is whether the branch shows any,
+ * because hours nobody shows cannot be out of date.
+ *
+ * Same edges as `refreshCaveat`: a partial date widens to its EARLIEST day, and
+ * a reading exactly at the limit is still fresh. No reading is not an old one,
+ * so an absent `details` answers `null` and the caller says that differently.
+ */
+export function agedDetails(details, asOf, hasHours = true) {
+  if (!details) return null;
+  const older = (months) => startOf(details.date) < minusMonths(asOf, months);
+  // A Maps listing never spoke for the phone or address (ADR 0161), so there is
+  // no claim about them here to age.
+  if (details.method !== "google-maps" && older(CONTACT_MAX_AGE_MONTHS)) {
+    return hasHours ? "Phone, address and opening hours" : "Phone and address";
+  }
+  return hasHours && older(HOURS_MAX_AGE_MONTHS) ? "Opening hours" : null;
+}
+
 /** The shared shape behind both readings above. */
 function reading(date, by) {
   if (!isDate(date)) return null;

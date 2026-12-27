@@ -49,7 +49,7 @@ const FIXTURE = [
       {
         section: "Mains",
         items: [
-          { name: "Shane's Ribs", ingredients: ["pork ribs", "lemon", "honey"] },
+          { name: "Sticky Ribs", ingredients: ["pork ribs", "lemon", "honey"] },
         ],
       },
     ],
@@ -106,13 +106,13 @@ test("search: macrons fold both ways — kumara finds kūmara and kūmara finds 
 
 test("search: a recipe dish deep-links to the recipe page", () => {
   const { dishes } = search(index, "ribs");
-  assert.equal(dishes.items[0].href, "recipe.html?id=cook-at-home&dish=shane-s-ribs");
+  assert.equal(dishes.items[0].href, "recipe.html?id=cook-at-home&dish=sticky-ribs");
   assert.equal(dishes.items[0].isRecipe, true);
 });
 
 test("search: ingredients are searchable (menu.js parity)", () => {
   const { dishes } = search(index, "lemon");
-  assert.deepEqual(dishes.items.map((d) => d.name), ["Shane's Ribs"]);
+  assert.deepEqual(dishes.items.map((d) => d.name), ["Sticky Ribs"]);
 });
 
 test("search: a venue order-code matches its dish", () => {
@@ -319,12 +319,12 @@ test("search: a recipe with an explicit id links by that id", () => {
       kind: "recipes",
       name: "Cook at Home",
       cuisine: [],
-      menu: [{ section: "Mains", items: [{ name: "Ribs", dishId: "shane-s-ribs" }] }],
+      menu: [{ section: "Mains", items: [{ name: "Ribs", dishId: "sticky-ribs" }] }],
     },
   ]);
   assert.equal(
     search(idx, "ribs").dishes.items[0].href,
-    "recipe.html?id=cook-at-home&dish=shane-s-ribs",
+    "recipe.html?id=cook-at-home&dish=sticky-ribs",
   );
 });
 
@@ -758,7 +758,7 @@ const MINE = {
     desc: "Grandma's slice", ingredients: ["125g butter", "golden syrup"],
   },
   "u:famous-curry": {
-    dishId: "u:famous-curry", name: "Famous Brade Green Chicken Curry",
+    dishId: "u:famous-curry", name: "Green Chicken Curry",
     ingredients: ["chicken thighs", "green curry paste"],
   },
 };
@@ -780,13 +780,13 @@ test("withCookbook: your recipes are found by the published rules, and ranked wi
   // name, description, ingredient — the same fields a published dish is found by
   assert.equal(search(merged, "ginger crunch").dishes.items[0].name, "Ginger Crunch");
   assert.equal(search(merged, "grandma").dishes.items[0].name, "Ginger Crunch");
-  assert.equal(search(merged, "green curry paste").dishes.items[0].name, "Famous Brade Green Chicken Curry");
+  assert.equal(search(merged, "green curry paste").dishes.items[0].name, "Green Chicken Curry");
   // …ranked beside a published dish by the one ranker: the name-start hit leads
   const both = search(merged, "ribs").dishes.items.map((d) => d.name);
-  assert.deepEqual(both, ["Shane's Ribs"]);
+  assert.deepEqual(both, ["Sticky Ribs"]);
   const lemon = withCookbook(idx, { "u:l": { dishId: "u:l", name: "Lemon ribs", ingredients: ["lemon"] } });
   const r = search(lemon, "lemon").dishes.items.map((d) => [d.name, d.owner ?? null]);
-  assert.deepEqual(r, [["Lemon ribs", "mine"], ["Shane's Ribs", null]]);
+  assert.deepEqual(r, [["Lemon ribs", "mine"], ["Sticky Ribs", null]]);
 });
 
 test("withCookbook: macrons and case fold as they do for a published dish", () => {
@@ -798,7 +798,7 @@ test("withCookbook: an untagged recipe is never found by a diet word — not sta
   const m = withCookbook(buildIndex(FIXTURE), MINE);
   const names = search(m, "vegetarian").dishes.items.map((d) => d.name);
   assert.ok(names.includes("Ginger Crunch"), "a recipe that states `v` is found");
-  assert.ok(!names.includes("Famous Brade Green Chicken Curry"), "an untagged one is not");
+  assert.ok(!names.includes("Green Chicken Curry"), "an untagged one is not");
   assert.equal(search(m, "gluten free").dishes.total, 0);
 });
 

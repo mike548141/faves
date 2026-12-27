@@ -217,7 +217,7 @@ const ALTERNATIVE = /\(\s*or\b[^)]*\d/i;
 // the head parser scales the cream and leaves the milk, and the line reads
 // "2 cans coconut cream and 1 can coconut milk", status scaled, nothing on
 // screen to say half of it moved. Found by this repo's 2026-08-17 cold review
-// on a real corpus line (Famous Brade, Green Chicken Curry); the ranged and
+// on a real corpus line (Green Chicken Curry); the ranged and
 // bracketed shapes above were caught and this one, a conjunction, was not.
 // Only a quantity INTRODUCED BY a joining word is refused: "4 plums, cut into
 // 6 wedges each" carries a second number that is not an amount to scale, and

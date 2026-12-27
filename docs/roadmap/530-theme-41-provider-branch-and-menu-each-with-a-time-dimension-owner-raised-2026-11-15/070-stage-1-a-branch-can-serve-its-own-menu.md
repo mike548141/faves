@@ -42,9 +42,16 @@
   2. **On the menu page, how does a reader change menu?** (a) **The page opens on
      the menu of the branch that leads the contact card, with a plain two-way
      switch above the menu, "Restaurant" and "Food truck"**, shown only where a
-     venue has more than one menu. (b) Choosing a branch in the contact card
-     changes the menu, with no switch. Recommended: (a), because (b) hides it: on
-     a phone the card and the menu are not on screen together.
+     venue has more than one menu; a reader who came from the "Food truck" filter
+     lands on the truck's menu, because the truck has no hours and so never leads the
+     card by itself. (b) Choosing a branch in the contact card
+     changes the menu, with no switch. (c) Both menus down one page: simplest, but
+     the baguette appears twice, which invites ordering from the wrong one.
+     Recommended: (a), because (b) hides it: on a phone the card and the menu are not
+     on screen together.
+
+  🚩 **Tell him with it:** three dishes are on both menus (baguette, vermicelli, roti
+  rolls), so whether one heart covers both is something he would see too.
 
   **Slices, each landing on its own and leaving every current file valid.**
   1. *The shape and its gate, with no data moved.* An ADR, `validate.py` rules,

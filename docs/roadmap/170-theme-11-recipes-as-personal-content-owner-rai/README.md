@@ -53,15 +53,16 @@ from the rest.
   family-attributed recipes go PRIVATE by default.** Any recipe whose title
   carries a person's name moves out of `site/data/`; the rest stay public. The
   owner may override per recipe. 🚩 **Name the affected set before building
-  anything** — on a first read that is at least *Booth's Ginger Crunch*,
-  *B's Dope-As Brownie*, *Shane's Ribs*, *Jesse's Garlic Chicken Thighs* and
-  *Famous Brade Green Chicken Curry*, which includes several of the collection's
+  anything** — on a first read (names left out here, `510/440`) that is at
+  least *Ginger Crunch*,
+  *B's Dope-As Brownie*, *Sticky Ribs*, *Garlic Chicken Thighs* and
+  *Green Chicken Curry*, which includes several of the collection's
   best. This ruling also settles the pending family-texture question from Theme
   8's review: first names in titles leave the public site with the recipes.
   ~~⚑ **Owner call.**~~ The
   steer was "publish some, move some private". 🚩 This intersects the
   **pending family-texture rulings** (Theme 8): the review's open question on
-  the `Shane's Ribs` / `Jesse's ...` attributions (first names of people
+  the `Sticky Ribs` / `…` attributions (first names of people
   *outside* the immediate family, which the 2026-07-06 exception doesn't
   cover) currently has two answers on the table — keep, or rename. Moving
   those recipes into the private layer is a **third** answer, and a better

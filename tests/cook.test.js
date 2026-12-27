@@ -40,7 +40,7 @@ test("a recipe is cookable only when it has real steps", () => {
   assert.equal(canCook({ steps: [] }), false);
   assert.equal(canCook({}), false);
   assert.equal(canCook(null), false);
-  // Booth's Ginger Crunch is the 1-of-24 with ingredients but no method.
+  // Ginger Crunch is the 1-of-24 with ingredients but no method.
   assert.equal(canCook({ ingredients: ["butter"], steps: [] }), false);
 });
 

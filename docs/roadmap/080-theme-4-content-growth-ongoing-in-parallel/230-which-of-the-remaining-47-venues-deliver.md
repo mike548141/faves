@@ -33,7 +33,8 @@
       🔎 **One needs no answer.** Abrakebabra's own home page, saved 2026-10-16
       on his direction for `200/180`, says *"We now have delivery and online
       ordering options available"* and names Uber Eats, Delivereasy and
-      DoorDash. A session can mark it from the saved page. The saved pages for
+      DoorDash. ✅ Marked 2026-12-27 from the saved page (work run
+      `6440e5aa`), so 11 of 65 carry it. The saved pages for
       The Catch and Satay Kingdom do not settle those two.
 
       ⚠️ **Do not "fix" this by deriving the answer.** ADR 0117 §2 rejects

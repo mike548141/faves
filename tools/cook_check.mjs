@@ -538,7 +538,7 @@ async function run(opts) {
   // the shape on disk.
   const ingredientLines = ingredientKeys(recipe.ingredients);
   // A recipe with ingredients but no method must offer nothing at all. The
-  // published 1-of-24 that proved it (Booth's Ginger Crunch) left site/data/ on
+  // published 1-of-24 that proved it (Ginger Crunch) left site/data/ on
   // 2026-10-01 for the owner's own cookbook (roadmap 510/050), so nothing
   // published has the shape any more. Section 13 therefore falls back to a
   // PERSONAL recipe seeded into the cookbook — the same shape, and the shape a
@@ -1205,7 +1205,7 @@ async function run(opts) {
     await goto(`${base}/restaurant.html?id=${COLLECTION}`, ".recipe-detail");
     // Scope by the dish's OWN id (ADR 0051), never by its NAME: a name match
     // reads the whole card, and `goesWith` prints OTHER dishes' names onto a
-    // card (measured 2026-08-19 — Shane's Ribs lists "Sticky Date Pudding").
+    // card (measured 2026-08-19 — Sticky Ribs lists "Sticky Date Pudding").
     const listDetail = need(".recipe-detail", need(`#dish-${recipe.dishId}`));
     await evalPage(`(() => { const one = ${listDetail}; one.open = true; })()`);
     await settle();

@@ -1,10 +1,23 @@
-- [~] **Say when a place's hours, phone or address are old: ruled, ready to
+- [x] **Say when a place's hours, phone or address are old: ruled, ready to
   build** `[S][js]`
   — today a venue whose details are stale and one whose details were never
   checked both render the same (the note simply omits them).
 
-  (claimed 2026-12-27-2254 UTC, session 6440e5aa, worktree
-  faves-qr-6440-allergens)
+  ✅ **Built 2026-12-28 NZ (2026-12-27 UTC, work run `6440e5aa`).** `agedDetails` in
+  `temporal.js` holds his two numbers; the ⓘ beside a place's name turns amber and
+  says which half is old.
+  - The wording, for him to see: *"⚠ Opening hours may be out of date. Menu and
+    prices checked in store on … Phone, address and opening hours checked in store
+    on … Check with the place before you go."* Nothing shows until mid-February 2027.
+  - It describes the branch the page is about. A Google Maps reading never ages a
+    phone or address, because it never spoke for them (ADR 0161).
+  - **Not built: words for "no date at all".** 14 places with a trusted menu show
+    hours that nobody dated. ADR 0037 keeps the note silent there, and saying more
+    would need that record replaced.
+  - Tests: `tests/temporal.test.js`, and `served_check` opens a real place five and
+    seven months after its reading.
+  - review: not warranted. It adds a warning, the numbers are the owner's, and a wrong
+    one is one line to change.
 
   **Re-checked 2026-12-27 (work run `6440e5aa`):** **the owner answered this on
   2026-08-16 and the item went on asking.** Two picks from options:

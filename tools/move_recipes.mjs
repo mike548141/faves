@@ -69,8 +69,8 @@
 //     now once more on A and B — nothing should change.
 //  7. Only then remove the five published copies from site/data/ by ADR
 //     0047's route (they move whole to data/history/dishes/cook-at-home.json).
-//     That edit also has to drop "Booth's Ginger Crunch" and "Shane's Ribs"
-//     from the venue's `picks`, and update every check and test that uses
+//     That edit also has to drop the two of them named in the venue's
+//     `picks`, and update every check and test that uses
 //     one of the five as a fixture.
 //     The published copies and the history rows were removed on 2026-11-24
 //     (roadmap 340/400, ADR 0171), so this tool now refuses for the five by

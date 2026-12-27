@@ -113,6 +113,18 @@ test("odd input is left alone", () => {
   assert.deepEqual(stepParts(null), []);
 });
 
+// The one published recipe that splits a measured line across two steps (36b). The
+// two figures have to add up to the line at every scale, or the waffles do not work.
+test("Liège Waffles: the flour in step 1 and the flour left for step 2 make the line", () => {
+  const r = RECIPES.find((x) => x.dishId === "li-ge-waffles");
+  const flour = (scale) => say(r.steps, linesOf(r), scale).slice(0, 2)
+    .map((s) => s.match(/(\S+) cups? of flour/)?.[1]);
+  assert.ok(linesOf(r).includes("2¾ cups flour"));
+  assert.deepEqual(flour(ONE), ["1", "1¾"]);
+  assert.deepEqual(flour(TWO), ["2", "3½"]);
+  assert.deepEqual(flour(HALF), ["½", "⅞"]);
+});
+
 // Every amount this writes into a published recipe, read by a person when the list
 // was made. A new recipe or an edited step changes it, and the test then asks for
 // the new line to be read against the recipe before the fixture is updated.
