@@ -432,6 +432,24 @@ def as_prose(raw):
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n" if changed else None
 
 
+
+
+def with_beer_match(raw):
+    """The sentence `PAIRING` was written for, planted in this copy of the data.
+
+    It was Baylands' festival burger, live in the corpus until the brewery's own
+    menu replaced it on 2026-12-27 and this case went silent with it. A menu is the
+    venue's to change; what the tool must do with that sentence is not.
+    """
+    doc = json.loads(raw)
+    doc["menu"][0]["items"].append({
+        "name": "Heart-a-Stack", "dishId": "heart-a-stack", "price": 32.0, "tags": [],
+        "desc": "Double fried chicken in a brioche bun. "
+                "Beer match — Foul Hooked APA $12.00."})
+    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+
+
+BAYLANDS = "site/data/restaurants/baylands-brewery.json"
 VICTORIA = "site/data/restaurants/the-victoria-tavern.json"
 BOROUGH = "site/data/restaurants/the-borough-tawa.json"
 
@@ -445,7 +463,8 @@ CASES = {
     "a beer pour ladder is 28b": (
         ["--only", "the-borough-tawa"], [(BOROUGH, None, as_prose)], 0, check_beer_pours_are_28b),
     "a priced pairing is vetoed, visibly": (
-        ["--only", "baylands-brewery"], [], 0, check_priced_pairing_is_thrown_away),
+        ["--only", "baylands-brewery"], [(BAYLANDS, None, with_beer_match)], 0,
+        check_priced_pairing_is_thrown_away),
     "a whole-dish alternate price is not a surcharge": (
         ["--only", "charley-noble"], [UNCONVERTED["charley-noble"], UNCONVERTED["charley-noble-ref"]], 0,
         check_alternate_price_is_not_a_surcharge),

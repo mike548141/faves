@@ -27,6 +27,7 @@ import { fileURLToPath } from "node:url";
 const BROWSER = fileURLToPath(new URL("../tools/lib/browser.mjs", import.meta.url));
 
 const FAKE_CHROME = `#!/bin/sh
+[ -n "$FAKE_SLOW" ] && sleep "$FAKE_SLOW"
 for a in "$@"; do case "$a" in --user-data-dir=*) dir="\${a#--user-data-dir=}";; esac; done
 n=$(cat "$FAKE_STATE/count" 2>/dev/null || echo 0); n=$((n+1)); echo $n > "$FAKE_STATE/count"
 # A leftover from the previous attempt still in the profile means it was not emptied.
@@ -59,8 +60,8 @@ try {
  * the fake could not keep up is made again, ONCE, with four times the wait. A harness
  * that really retries too little, or too often, fails that run just the same.
  */
-function run(hangFirst, waitMs = 5000) {
-  const r = attempt(hangFirst, waitMs);
+function run(hangFirst, { waitMs = 5000, slow = "" } = {}) {
+  const r = attempt(hangFirst, waitMs, slow);
   return starved(r, hangFirst) ? { ...attempt(hangFirst, 20_000), again: true } : r;
 }
 
@@ -71,7 +72,7 @@ function starved({ out, launches }, hangFirst) {
   return launches < attempts || attempts > hangFirst + 1 || shouldHaveStarted;
 }
 
-function attempt(hangFirst, waitMs) {
+function attempt(hangFirst, waitMs, slow = "") {
   const dir = mkdtempSync(join(tmpdir(), "faves-launch-retry-test-"));
   try {
     const chrome = join(dir, "fake-chrome.sh");
@@ -97,6 +98,7 @@ function attempt(hangFirst, waitMs) {
         FAVES_SLOT_WAIT_MS: "3000",
         GITHUB_ACTIONS: "",
         FAKE_STATE: state,
+        FAKE_SLOW: slow,
         FAKE_PROFILE: profile,
         FAKE_HANG_FIRST: String(hangFirst),
       },
@@ -146,8 +148,10 @@ test("a machine too slow to start the fake is a setup failure, and nothing else 
   is(99, 1, `${RETRY}REJECTED`, true, "two launches, one counted");
   is(0, 1, `${RETRY}RESULT ws`, true, "a start that should have worked was too slow");
   is(1, 2, `${RETRY}REJECTED`, true, "the second start should have worked");
-  // …and a starved run really is made again, with the longer wait (1 ms starves it).
-  const r = run(0, 1);
+  // …and a starved run really is made again, with the longer wait. The slowness is
+  // the fake's own, two seconds against half of one: a 1 ms wait was tried first and
+  // a fast CI runner beat it.
+  const r = run(0, { waitMs: 500, slow: "2" });
   assert.equal(r.again, true);
   assert.equal(r.launches, 1, r.out + r.err);
 });

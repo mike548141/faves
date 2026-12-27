@@ -128,7 +128,7 @@ CHOICE = re.compile(r"\b(choose|choice|choices|select|selects|option|options|opt
 # NEGATION pattern was written for them and then measured at zero effect, so it
 # was deleted rather than shipped decorative (ADR 0072).
 #
-# A PAIRING does need one, because it carries both: `baylands-brewery`'s
+# A PAIRING does need one, because it carries both: a Baylands festival burger's
 # "Beer match — Foul Hooked APA $12.00" is a priced suggestion for a DIFFERENT
 # product (a `goesWith`), and without this veto it is filed as a second price
 # for the burger.
