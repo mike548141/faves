@@ -1,4 +1,4 @@
-- [ ] 🔎 **A second long timer rung in the US zone wedges a later cook_check
+- [~] 🔎 **A second long timer rung in the US zone wedges a later cook_check
       section, cause unknown** `[S][tools]` — found 2026-12-05 by work run
       `1523cc47`'s worker building `260/070` (the timer notification now
       converts its units).
@@ -39,3 +39,6 @@
   mode button", exit 2. Options: swallow (b) as well and prove the real
   path some other way; restore the window after (b) rings (if CDP can); or
   move (b) last. Why macOS hides the window was not found.
+
+  (claimed 2026-12-27-1210 UTC, session 6440e5aa, worktree
+  faves-qr-6440-main: the one real ring goes last)
