@@ -28,6 +28,9 @@
       (queue run f9ee6733): 43 hostile and valid cases, and the reader reads
       all 418 real intake files exactly as before. F1 (the owner's) and F2
       (needs a record beside the accepted ADR) are what is left here.
+      📎 **F2 is carried by [`070`](070-stage-1-a-branch-can-serve-its-own-menu.md)
+      since 2026-12-27**, as a trap named on the stage it would spoil, rather than
+      by an edit to an accepted ADR. So F1, the owner's, is all that is left here.
 
       **Review pass claimed 2026-11-22T20:16Z** by a headless per-pass
       orchestrator (Claude Opus 5.5; an off-tier orchestrator under rule

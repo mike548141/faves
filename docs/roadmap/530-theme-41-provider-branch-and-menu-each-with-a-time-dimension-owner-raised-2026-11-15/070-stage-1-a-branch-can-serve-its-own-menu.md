@@ -1,0 +1,57 @@
+- [ ] 🎯 **Stage 1: a branch can serve its own menu**
+      `[L][schema][ux][data]` — filed 2026-12-27 by work run `6440e5aa`. The
+      first build stage of
+      [ADR 0169](../../decisions/0169-provider-branch-and-menu-are-three-independent-objects.md)
+      (decision 9), and the one a real record waits on. Until now it was only in
+      that ADR and in `010`'s closing line, so no queue could offer it.
+
+  **What is already settled, and by whom.**
+  - The model: the owner said go on 2026-11-16, and corrected it to three
+    independent objects joined by relationships (ADR 0169).
+  - The instance, his words, 2026-11-15 (`520/040`): *""Rock Yard Food Truck" is
+    a branch of "Rock Yard Vietnamese Restaurant""*. It is its own record only
+    because a branch cannot carry a menu yet, and it folds in when one can.
+  - ADR 0080 held `menus[]` until a venue with two menus was real. This is that
+    venue, and 0080 says to derive the shape from it, not to copy 0080's.
+
+  **What the truck needs, counted 2026-12-27 from the two records.** Seven
+  dishes against the restaurant's nine sections; its own prices (vermicelli $14
+  against $17 or $29); its own four add-on groups; its own `verified` date and
+  method; `orderMode` takeaway only; the `food-truck` vibe; no hours.
+
+  **Why it was filed and not built that night.** It decides things the owner will
+  see, and a wrong first shape is expensive: hearts, orders and shared links all
+  key on venue and dish.
+
+  🎯 **Two questions for him, recommendation first. Not put to him yet.**
+  1. **On the home list, is it one card or two?** (a) **One card, Rock Yard,
+     that also answers to "Food truck"** and says the truck has its own menu:
+     true to *"is a branch of"*, and what he described. (b) Two cards, as today,
+     linked: easier to stumble on, but it is what folding in was meant to end.
+     Recommended: (a).
+  2. **On the menu page, how does a reader change menu?** (a) **The page opens on
+     the menu of the branch that leads the contact card, with a plain two-way
+     switch above the menu, "Restaurant" and "Food truck"**, shown only where a
+     venue has more than one menu. (b) Choosing a branch in the contact card
+     changes the menu, with no switch. Recommended: (a), because (b) hides it: on
+     a phone the card and the menu are not on screen together.
+
+  **Slices, each landing on its own and leaving every current file valid.**
+  1. *The shape and its gate, with no data moved.* An ADR, `validate.py` rules,
+     and `data.js` giving every screen the same object it has now for the 66
+     venues with one menu.
+  2. *The menu page.* The switch, the menu's own date and add-ons, and a
+     `*_check.mjs` that opens each menu. A dish on both menus is two rows with one
+     heart or two: decide it in the ADR, on ADR 0051's terms.
+  3. *Search, the home card, price band and `gen_summaries.mjs`* over all of a
+     venue's menus.
+  4. *Fold Rock Yard in.* A **cold review** belongs here: it rewrites what people
+     have saved.
+
+  🚩 **A trap in the ADR's own text** (its cold review, finding F2,
+  `docs/reviews/2026-11-15-1855-adr-0169-and-heic-exif-reader-cold.md`).
+  Consequence 1 says `formerIds` keeps every heart, citing ADR 0153. That moves a
+  retired **dish** id. A heart is keyed on the **venue** id too, and folding the
+  truck in retires one, so slice 4 needs an entry in `site/js/renames.js`'s
+  `RENAMED` table, and the venue-level `formerIds` that `validate.py` holds it to.
+  Following the ADR as written would leave every truck heart dark.

@@ -7,3 +7,8 @@
       One in-store price check clears it. 🚩 The general gap — a freshly-read
       but staledly-dated document reads as current — is raised under Theme 13
       rather than patched for one venue.
+
+      🔎 **Re-checked 2026-12-27 (work run `6440e5aa`), unchanged.** The venue's
+      site still links `1841-Main-Menu-2025.pdf`, and the file's own
+      `/CreationDate` is still 2025-03-27. The kids menu beside it (`060`) is
+      still the 2023 one. Nothing to re-read until they publish another.

@@ -56,6 +56,7 @@ four threads already on the board under one model rather than replacing them.
 - `020` — a branch has a kind: mobile, temporary or permanent.
 - `030` — a menu is versioned like code.
 - `040` — Cook at Home is a provider; a recipe is a dish with a method.
+- `070` — build stage 1: a branch can serve its own menu (Rock Yard's truck).
 
 ## Questions for the owner, later (none blocks stage 1)
 
