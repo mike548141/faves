@@ -19,3 +19,17 @@
     a grant, is Theme 11's `11c` (`170-…`), a different and larger thing.
   - The recipe URL already survives a rename through `formerIds` (ADR 0153), so
     a shared link stays good.
+  - A shared recipe link previews as "Recipe — Faves" for every recipe, because
+    the page is one file. The message sent with it can carry the name.
+  - The page's three buttons share one row at his request (2026-09-28). A fourth
+    would break it at 390 px.
+
+  🎯 **For the owner** (written 2026-12-27, work run `6440e5aa`; still not
+  built)**: shall we add it, as a small share icon at the top beside the heart?**
+  - **(a) An icon beside the heart.** `[S]`. Always in the same place, no extra
+    row.
+  - **(b) In the ⋯ menu, as "Share this recipe" above "Share this app".** `[S]`.
+    Tidier, harder to find.
+  - **(c) No.**
+  - **Recommended: (a)**, hidden on your own recipes, whose link opens nothing for
+    anyone else.

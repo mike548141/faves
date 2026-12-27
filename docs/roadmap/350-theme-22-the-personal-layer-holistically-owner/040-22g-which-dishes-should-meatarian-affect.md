@@ -27,21 +27,28 @@ would hide many dishes that are in fact meat. (A word sweep of names,
 descriptions and ingredients against ~70 meat/fish words — not a per-dish
 ruling.)
 
-## Options to put to the owner (not ruled)
+**Re-checked 2026-12-27 (work run `6440e5aa`), with a different word list, so the
+two are not strictly comparable:** of 3,829 dishes, about 2,100 name no meat or
+fish, and about 1,380 of those are not tagged `v`/`vg`. The shape is the same.
 
-1. **Dim the dishes the MENU states are vegetarian** (`v`/`vg`). The one
-   honest signal we already hold, used in the direction it supports: a dish
-   the venue calls vegetarian has no meat. Everything else stays, because
-   everything else is "not stated". Smallest; nothing new to tag.
-2. **Show only dishes known to contain meat.** Needs a dish-level meat tag
-   (a `has-meat` on dishes, or per-animal tags) and a sweep; even then the
-   ~1,100 unnamed dishes would be hidden or need a "not stated" bucket. Large,
-   and the absence risk runs the other way (hiding a meat dish is a miss for
-   this reader, not a safety issue).
-3. **As 1, plus a positive "meat" chip** on dishes a sweep can prove carry
-   meat, so the reader sees which are known — without hiding the unknown.
+## 🎯 For the owner, when he is ready
 
-Recommendation when asked: **1**, because it reads only what venues state.
+He reserved this one (*"I will decide dishes later"*, above), so it is a reminder,
+not a request.
+
+**When someone picks Meatarian, what should change on a menu?**
+- **(a) Dishes the menu calls vegetarian or vegan look quieter**, food only. `[S]`
+  to `[M]`. 753 venue dishes carry the tag, and roughly 200 of those look like
+  sweets or drinks (a loose word match), so without "food only" it would dim the
+  cheesecake. The menu's existing dimmed style is too faint to read well, so it
+  needs a gentler one.
+- **(b) A "Meat" label** on dishes whose words prove it. `[M]`. Leaves the unknown
+  ones unlabelled.
+- **(c) Show only dishes known to contain meat.** `[L]`. Hides many real meat
+  dishes whose menu names only the sauce.
+- **(d) Leave it doing nothing**, or take it out.
+- **Recommended: (a)**, because it uses only what menus state. (d) costs nothing
+  if he has no strong view.
 
 ## Touches
 

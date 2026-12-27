@@ -1,8 +1,44 @@
-- [ ] 🎯 **28i — The ruling cannot be built for a protein ladder without one
-      more decision: a `selects` option has to be able to ADD a dietary claim,
-      and ADR 0048 forbids it** `[S][design][schema]` — the item is small
-      because it is one ask; what it unblocks is not. Owner's call, blocking
-      `28k`, `28o` and `28p`.
+- [ ] 🎯 **28i — Chicken, lamb and falafel kebab: one dish marked "vegetarian
+      option", or separate dishes?** `[S][design][schema]` — the item is small
+      because it is one ask; what it unblocks is not. It holds 40 groups of
+      `28p` and nothing else.
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`).** Not urgent, and two of its
+  premises have moved.
+
+  - **What he picked:** "Split it: merge the safe ones now", from options
+    (session `9758e7c0`, 2026-09-08 23:45 UTC). It left the rest until the rule
+    question was settled.
+  - **Counted at `72cd7235`:** 40 groups would lose a claim if merged: 46 pairs
+    of group and claim, 70 dishes, nearly all "vegetarian". Another 54 groups
+    agree on their claims and do not wait on this.
+  - **`28k` and `28o` are done**, so this no longer blocks them.
+  - 🔎 **"The filter has no word for that" is false.** `v-option` ("vegetarian
+    option") exists, 16 dishes carry it, and the vegetarian filter finds it. The
+    shipped `composeTags`, run on a made-up kebab tagged `v-option`, keeps the
+    label for falafel and for halloumi, and drops it for chicken with "Chicken
+    is meat, so this is no longer vegetarian". **So ADR 0048 §3 may not need
+    amending.** What stops it is ADR 0130 §3's rule in `validate.py`, that every
+    variant restates its dish's claims exactly.
+  - **Not tested:** the row when the default choice is the chicken one. The row
+    follows the current choice, so the filter could hide the dish. That needs
+    designing first.
+
+  🎯 **For the owner: should they become one kebab marked "vegetarian option",
+  where falafel keeps the label and chicken removes it?**
+  1. **Yes.** Fits his "one dish" pick. Medium to large: a record, the validator
+     rule, the default-choice design, then 40 merges. Falafel would read
+     "vegetarian option", a little weaker than "vegetarian".
+  2. **No, keep them separate for good.** Free and safe. Near-duplicate rows
+     stay, and the data keeps two shapes.
+  3. **Let a choice add a claim outright.** The strongest wording, but it does
+     change the central safety rule. Large.
+
+  **Recommended: 1, after `28p`'s free groups.**
+
+  ---
+
+  **History, as filed 2026-09-09.** Its options and counts are superseded.
 
   🛑 **This is the honest gap in `490/050`, found while decomposing it, and it
   is not a detail.** The owner ruled on 2026-09-09 that a protein is a
@@ -51,8 +87,8 @@
        claim. Every consumer of `composeTags` has to be re-verified, and
        `addon_check.mjs`'s warning-line assertions rewritten.
      - ❌ It puts a new state on the home and menu lists: a dish that *can be*
-       vegetarian is neither `v` nor not-`v`. `dietary.js`'s filter has no
-       word for that today, and inventing one is its own design job.
+       vegetarian is neither `v` nor not-`v`. ~~`dietary.js`'s filter has no
+       word for that today, and inventing one is its own design job.~~
      - Cost: `[L]`, its own ADR, and it touches the allergen path.
 
   2. **Keep the intersect rule and accept the loss.** Merge as ruled; the 58
@@ -80,7 +116,7 @@
      - ❌ 36 groups stay owed, and an owed exception is how a two-shape corpus
        becomes permanent.
 
-  🎯 **Recommendation: (3) now, (1) as its own ADR next**, and the reasoning
+  **Recommendation then: (3) now, (1) as its own ADR next**, and the reasoning
   is sequencing rather than preference. (1) is very likely the right end
   state — it is what the ruling *means* — but it changes a safety rule, and
   changing a safety rule inside a 248-id data migration means a failure in
@@ -93,7 +129,7 @@
   one mechanism that cannot express it yet.
 
   **Depends on:** `28h` (for the enumerator to name the 36 divergent groups).
-  **Blocks:** `28k` (the schema), `28o` and `28p` (the two merge items).
+  ~~**Blocks:** `28k` (the schema), `28o` and `28p` (the two merge items).~~
   ---
 
   ✅ **OWNER RULED 2026-09-09 (session faves-3b) — OPTION 3: SPLIT IT. MERGE
@@ -110,7 +146,4 @@
   question with its own record, deliberately **outside** the migration —
   because a food-safety rule changing inside a 248-id data migration makes
   each half's failures look like the other's.
-  🎯 **Still owed and still his:** whether §3 is eventually amended so a choice
-  may restore a claim, or whether protein ladders simply stay as separate
-  dishes for good. Not asked now, because nothing is blocked on it until the
-  agreeing groups are merged.
+  **Still his:** the question in the block at the top.

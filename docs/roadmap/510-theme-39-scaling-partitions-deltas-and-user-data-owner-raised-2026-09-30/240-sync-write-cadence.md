@@ -8,9 +8,14 @@
   The four costs, before → after, and the risks are in
   [the survey](../../reviews/2026-10-01-0418-chatty-app-survey.md) under proposal K.
 
-  🎯 **Owner ruling needed, and offered, not recommended:** a longer idle
-  window, or flush only on hidden. There is no usage evidence to size it, and
-  the ceiling is not close.
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** **parked, nothing to ask.** On
+  2026-10-16 (10:30 UTC, session `c3550459`) the owner picked *"Hold until
+  needed (Recommended)"* for the related storage change,
+  [`410`](410-turn-the-kv-mirror-off-after-a-clean-week.md). Usage then was 36
+  requests in two weeks against a limit of 1,000 writes a day. The same trigger
+  fits here, which is a session's reading: look again when writes approach that
+  limit. The two options are then a longer wait than the present 20 seconds, or
+  saving only when the app is hidden.
 
   🔎 **Premise moving 2026-10-02 (`faves-4f`):** with `340` deployed, the
   Durable Object allows 100,000 rows written a day on the free tier against

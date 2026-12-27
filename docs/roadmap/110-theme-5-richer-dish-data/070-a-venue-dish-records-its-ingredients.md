@@ -28,15 +28,27 @@
     venue dish (`tagNotes`). An ingredient list is a richer source for the same
     tips.
 
-  **🤔 Open, for the owner**
-  - **Where the list lives (ADR 0047 / 0137).** The app ships only what a
-    screen renders. Tags can be computed **in the repo** from a list kept in
-    the `data/` research store, so the list never reaches a phone. Search runs
-    **on the phone**, so it needs the words there. Two shapes: (a) the list is
-    kept in `data/` and only a search keyword set ships; (b) the list itself
-    ships. (a) costs less download; (b) is simpler. Either way the brief is the
-    owner's ruling that search and tags use it — confirm that is what 0137
-    needs.
-  - **Where lists come from.** A menu rarely prints one; chains publish
-    ingredient and allergen sheets. Is copying those in scope under the
-    2026-08-16 rule that menu content is owner-supplied or owner-directed?
+  **Where the list lives: settled by later work, not a question.** Re-checked
+  2026-12-27 (work run `6440e5aa`). The home search has read a file built in the
+  repo since 2026-09-30 (roadmap `510/020`), which ships one search string per
+  dish and never what it was built from. So the list stays in `data/`, tags are
+  computed in the repo, and only its words reach a phone.
+  - Build detail: the search inside a menu page reads the venue's own file, so it
+    needs those words too.
+  - Design detail: a hit on an ingredient the page does not show needs a reason on
+    screen ("matches an ingredient"), or it reads as a mistake.
+
+  🎯 **For the owner: some chains publish ingredient and allergen sheets. May Faves
+  copy from those, or only from what you hand over?** No venue dish has an
+  ingredient list yet (0 of 3,809 on 2026-12-27). *"Where it is available"*
+  (above) reads as a yes, but his 2026-08-16 rule is explicit (*"if I don't give
+  them to you or tell you to fetch them they are not"*), so it needs his word.
+  - **(a) Yes, for venues already in Faves, from the venue's own published
+    sheet.** Better allergen tags, which is the main prize. A site that forbids
+    automated reading stays out (Subway's guide is recorded as one).
+  - **(b) Only sheets you give or name.** Slower; keeps the August rule exactly.
+  - **(c) Not now.**
+  - **Recommended: (a), chains only.** It unblocks the store and one chain as a
+    trial, `[M]`; every chain is `[L]`. Pizza Hut comes first: its sheet is
+    already known
+    ([`020`](020-ruled-2026-08-16-capture-present-and-trace-sep.md)).

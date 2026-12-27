@@ -1,6 +1,30 @@
-- [ ] **Age `detailsVerified` the way `refreshCaveat` ages `verified`** `[S][js]`
+- [~] **Say when a place's hours, phone or address are old: ruled, ready to
+  build** `[S][js]`
   — today a venue whose details are stale and one whose details were never
   checked both render the same (the note simply omits them).
+
+  (claimed 2026-12-27-2254 UTC, session 6440e5aa, worktree
+  faves-qr-6440-allergens)
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** **the owner answered this on
+  2026-08-16 and the item went on asking.** Two picks from options:
+  - 10:16 UTC, session `c1dd675b`: *"Split it: hours vs the rest"*.
+  - 14:02 UTC, session `e433dbf3`: *"Hours 6 mo · phone+address 24 mo"*.
+
+  Both are in
+  [that day's session log](../../sessions/2026-08-16-1442-seven-menus-a-guard-nobody-had-written-and-a-count-that.md),
+  and the 2026-09-07 cold review noted that this item did not say so.
+
+  **What to build:** opening hours read as old after 6 months, phone and
+  address after 24, said on the menu page beside the existing details line. The
+  oldest hours reading is 2026-08-15, so the first go old in mid-February 2027.
+  Counted 2026-12-27: 107 of 124 branches hold hours, and 29 of those carry no
+  details date at all, which is its own state and needs its own words. Show the
+  owner the wording; there is nothing to ask.
+
+  Everything below predates this block. Its 🎯 marks are answered, and its
+  *"wait about 12 months"* is wrong under his numbers.
+
   🔎 **Measured 2026-08-16, and the stated reason for deferring it was wrong.**
   Not "too few records": **26 of 55 carry the field (47%)**, which is not thin.
   The real blocker is that **every one of those 26 dates lands inside a single
@@ -21,7 +45,7 @@
   One decay rate for both is the same "guesses dressed as precision" that ADR
   0036 rejected, one level down. The per-branch provenance item below is the
   same fault seen from another angle.
-  🎯 **So this does not resolve by more intake — it resolves by waiting, or by
+  ~~🎯~~ **So this does not resolve by more intake — it resolves by waiting, or by
   an owner-supplied domain estimate** of how fast a venue's phone, address and
   hours actually drift, the way he ruled on the method-trust split in ADR 0036.
   Claim released; nothing built, deliberately.
@@ -64,7 +88,8 @@
   whole deferral was unfounded and go and build it. It is not unfounded; it is
   mis-stated.
 
-  🎯 **THE OWNER QUESTION IS STILL LIVE, AND IT IS NOW SHARPER (2026-09-09).**
+  ~~🎯 **THE OWNER QUESTION IS STILL LIVE, AND IT IS NOW SHARPER (2026-09-09).**~~
+  **False when written: he had answered on 2026-08-16.**
   Unchanged in substance: *how fast do a venue's phone, address and hours
   actually drift?* — a domain estimate only he can give, the way he ruled the
   method-trust split in ADR 0036. What the re-measurement adds is that

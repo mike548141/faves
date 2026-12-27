@@ -1,4 +1,4 @@
-- [ ] 💡 **30g — a delivery price is a SERVICE FEE, not a second price**
+- [x] 💡 **30g — a delivery price is a SERVICE FEE, not a second price**
       `[M][schema][design]` — **owner-raised 2026-08-16, and he said "I would
       consider", not "build it".** Raised in the same breath as the 30d ruling,
       about the case that ruling deliberately excluded:
@@ -25,7 +25,7 @@
       owner's own 30a logic — *don't ship a schema nothing exercises* — this gets
       recorded and waits for a venue that genuinely prices one dish differently
       for dine-in, pickup and delivery.
-      🎯 **What it needs when a venue arrives, so the design starts from the right
+      **What it needs when a venue arrives, so the design starts from the right
       question:** is it a **fee on the order** (one charge, whole basket — which
       is what a delivery fee usually is, and belongs with 30f `charges[]`), or a
       **per-dish price** (which is the `channel` axis 0085 declined)? Pizza Hut's
@@ -36,6 +36,21 @@
       ⚠️ Also note this reaches the naming ruling: `order-mode` is now the settled
       word for the shipped venue filter, and *"dine-in vs takeaway (pickup) vs
       delivery"* is that same axis at dish level. Do not open a fourth word.
+
+  ## ✅ Closed 2026-12-27 (work run `6440e5aa`): superseded by `490/030`
+
+  Its question was whether a delivery premium is a fee on the order or a price
+  on the dish. **The data answers it: a price on the dish.** Counted at
+  `72cd7235`, the gap differs dish by dish: $1 to $5 at KK Malaysian, $2.60 to
+  $16.90 at R & S Satay. No single fee on the order could produce that. He had
+  also picked per-door prices on the dish (session `b1fe440b`, 2026-09-06
+  08:04 UTC, from options), three weeks after the words quoted above (session
+  `9031fe5d`, 2026-08-17 02:15 UTC), which are his own and say "consider".
+
+  His idea of choosing dine-in, pickup or delivery is carried as an option on
+  [`490/030`](../490-cold-review-of-the-data-model-owner-raised-2026-09-07/030-prices-and-pricechannels-ship-to-every-phone-and-nothing-renders-them.md),
+  so one question settles both. A real fee on a whole order, if a menu states
+  one, belongs to `200/150`. Everything else here is history.
 
   ## 🛑 THE PREMISE THIS ITEM WAITS ON IS DEAD — re-measured 2026-09-09
 
@@ -61,9 +76,7 @@
   ask, and it did not claim to: **is a delivery premium a fee on the ORDER
   (whole basket, `charges[]`, 30f) or a price on the DISH?** 0089 chose per-dish
   *without putting that question*, which `490/030` records in the same words.
-  So the 🎯 above survives its own premise's death — it is now a question about
-  a shipped field rather than a hypothetical one, which makes it **more** live,
-  not less.
+  So the question outlived its premise on 2026-09-09. The block above answers it.
 
   🔗 **Now duplicated in substance by
   [`490/030`](../490-cold-review-of-the-data-model-owner-raised-2026-09-07/030-prices-and-pricechannels-ship-to-every-phone-and-nothing-renders-them.md)**
@@ -73,6 +86,4 @@
   *what screen shows this field*, this one asks *what the field should have been
   in the first place*. Cross-referenced instead so neither is worked in ignorance
   of the other. `490/030` carries the reciprocal pointer already.
-  🛑 **The bracket stays `- [ ]` and the 🎯 stays live.** This pass measured the
-  premise and changed nothing else; whether 30g's question is still worth asking
-  now that 0089 has shipped one answer to it is an owner call, not this pass's.
+  That pass (2026-09-09) left the item open. It is closed by the block above.

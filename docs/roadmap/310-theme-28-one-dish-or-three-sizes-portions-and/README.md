@@ -18,7 +18,9 @@ ratios run 66%–79%, not one percentage — consistent with re-portioning, not 
 card discount. Calling it a discount would tell a reader they get the 230g
 steak for $27.
 
-**There are no discounts in the corpus at all.** Across all 48 records: zero
+**There are no discounts in the corpus at all.** *(True of the 48 records then
+held. Since then Simmer's menu prints a happy hour, $1 off, which turns on the
+time and not on who is ordering.)* Across all 48 records: zero
 occurrences of `%` off, `$X off`, "discount", "happy hour", "early bird",
 "senior", "student", "member", "loyalty", or any dine-in/takeaway price
 difference. The word "discount" does not appear once. A discount model would
@@ -60,8 +62,11 @@ choice lives on the order line. The ruling is recorded on
 [`490/050`](../490-cold-review-of-the-data-model-owner-raised-2026-09-07/050-one-shape-for-a-dish-with-choices.md);
 its decomposition is `28h`–`28s` below. `28a` keeps its reasoning with a dated
 note beside it, because its five-field test turned out to be the rubric `28p`
-uses. **Two of the twelve parts are asks the owner has not yet answered**
-(`28i` the dietary-claim rule, `28j` the heart), and both block the merges.
+uses. **Where it stands, 2026-12-27:** ten of the twelve parts are closed, and
+36 merges have shipped (`28o`). `28j` (the heart) is answered and built. `28i`
+was answered in part: groups whose dietary claims agree may merge, and one
+question is left for the 40 that do not. `28p` holds the remaining merges, 45
+of which wait on nothing.
 
 **What that leaves.**
 

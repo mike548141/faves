@@ -3,6 +3,41 @@
   (2026-08-17) never became an item. `200/100`'s survey measured how much it
   matters ([the review](../../reviews/2026-10-03-0759-dish-configuration-survey.md)).
 
+  **Re-checked 2026-12-27 (work run `6440e5aa`).** Where it stands:
+
+  - **Naming what a swap replaces: done** (part 1, ADR 0168).
+  - **May a swap take an allergen out? Answered.** He picked "Yes, when the menu
+    says so" over the recommended "Never" (session `f9595793`, 2026-10-18 03:15
+    UTC). Do not ask again. Part 2 is buildable now.
+  - 🛑 **Build part 2 narrowly.** The four shipped swaps make ten pairs of dish
+    and swap, and only **one** is a clean removal: Tawa's Eggs on Toast with
+    gluten free toast. Three burgers are crumbed or crispy-fried (Thorndon's
+    chicken and fish, Bristol's Cluckerson), so a new bun does not settle their
+    gluten. Three say only "no gluten added". Three swap chips for curly fries.
+    So a warning may go only where the replaced thing is its **only** source and
+    the menu says the replacement is free of it. The new record supersedes ADR
+    0168's line that the decision is "not made".
+  - **F1 (MAJOR) still shows.** Bristol's Cheeseburger with "No gluten added
+    bun" keeps "contains gluten" and says the bun "isn't tagged gluten free".
+    The question on `490/070` settles most of it.
+  - **F4: a session's view is that it needs no ruling,** though the review filed
+    it as his: a validator *warning* changes nothing a reader sees. 40 choices are
+    marked compulsory; a rough word search found 9 whose recorded text never says
+    a choice is needed.
+
+  🎯 **For the owner (the review's F3, small): a reader ticks "extra halloumi",
+  then presses the Add button beside the dish name, not the one in the picker.
+  Should the halloumi come too?** It does not, and only a screen reader is told.
+  1. **Yes: both buttons order what is ticked.** Small. Recommended, by the
+     review as well.
+  2. **Keep it, and say so on screen.** Small; more words for a worse result.
+  3. **Hide the row's button while the picker is open.** Small; moves a familiar
+     control.
+
+  ---
+
+  **History.**
+
   **How swaps are built today:** as `+$` add-ons that never name the thing
   they replace. Examples are Sprig & Fern's `nga-bun`, `nga-base` and
   `swap-curly-fries`, Hotel Bristol's `no-gluten-added-bun`, GroundUp's and
@@ -72,8 +107,9 @@
 
   📌 **Part 1 merged 2026-10-18 (faves-b4), PR #129** (ADR 0168,
   SHELL_VERSION 2026-10-18.7): four swaps name what they replace; allergens
-  still union in, guarded by `tests/swap.test.js`. 🎯 **Open for the owner:**
-  may a swap ever take an allergen *out* (oat milk removing dairy), which
+  still union in, guarded by `tests/swap.test.js`. **Then open for the owner,
+  since answered:** may a swap ever take an allergen *out* (oat milk removing
+  dairy), which
   trades today's safe over-warning for an under-warning if the removal is
   trusted wrongly? Also left: GroundUp's and The Victoria's milks and
   Thorndon's pizza base (the menus do not name what is replaced), Tawa's
@@ -121,7 +157,8 @@
   adds "isn't tagged gluten free": two messages that cancel for a reader
   avoiding gluten.
 
-  🎯 **Rulings owed by the owner** (put here, not asked, per his drain
+  **Rulings the review said were owed** *(where each stands: the block at the
+  top)* (put here, not asked, per his drain
   ruling of 2026-11-02; options and reasoning are in the verdict):
   - **F1 (MAJOR):** (1) a stated-rule sentence on any `replaces` swap and
     the residue line suppressed for it, now; (2) tag a swap with what its
@@ -152,3 +189,5 @@
     changed; the original text is as it was. To revert: delete this line
     (its commit is listed in
     docs/sessions/2026-11-16-0545-asks-tidy-applied.md).
+    *(2026-12-27: its line numbers have moved, and the block at the top says
+    where F1, F3 and F4 stand.)*

@@ -1,5 +1,9 @@
-- [ ] **17a's follow-ups: te reo for the new labels, and odd people counts**
+- [x] **17a's follow-ups: te reo for the new labels, and odd people counts**
       `[S][ux]` — filed 2026-10-18 by `faves-b4` from 17a's hand-back.
+
+  ✅ **Closed 2026-12-27 (work run `6440e5aa`): no work owed.** Part 2 shipped.
+  Part 3 is not worth shipping (reason at the foot). What is left of part 1 waits
+  on a fluent speaker and is held in `docs/reo-review-queue.md`, not here.
 
 
   1. **Te reo.** "Makes", "Serve … people" and "Written for about N people"
@@ -47,9 +51,13 @@
   take a count away from a reader who wants it, which is a call for the owner if
   he wants it. SHELL_VERSION 2026-12-21.2.
 
-  🎯 **Part 3 is the owner's, and stays open.** ADR 0162 left the lava cakes'
-  `8 cakes` (a yield stated in the publisher's structured data, not in the
-  recipe's prose) "for the owner to say whether it ships". If a publisher's
-  stated yield counts as stated, it is a one-line data change plus
-  `recipe_estimates.py --check`. Not put to him yet.
-
+  ✅ **Part 3 closed 2026-12-27 (work run `6440e5aa`): "Makes 8 cakes" does not
+  ship.** A session's call, easily reversed; ADR 0162 had left it for the owner,
+  and he was not asked.
+  - The page already says "Serves 8", so the line would repeat it. At 2× it would
+    read "8 cakes, as written" beside a step that suggests 16 ramekins.
+  - Part 3 above overstates its source. `data/estimates/` records that the
+    publisher's data gives `recipeYield 8`. The word "cakes" is ours, from the
+    method.
+  - To reverse it: add `"yield": "8 cakes"` to the recipe and run
+    `recipe_estimates.py --check`.

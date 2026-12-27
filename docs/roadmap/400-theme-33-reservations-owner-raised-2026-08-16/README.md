@@ -10,7 +10,8 @@ a booking is the hard one**, and it collides with what Faves is.
 ### The collision, stated first
 
 A reservation is a **two-party agreement whose source of truth lives in someone
-else's system**. Faves has no backend, no accounts and no network dependency at
+else's system**. Faves has no accounts, no server that knows a booking (the sync
+server, added since, holds only encrypted copies) and no network dependency at
 runtime — that is the product
 ([ADR 0001](../../decisions/0001-zero-build-vanilla.md)), and it is why crowd ratings
 were rejected in
@@ -35,10 +36,9 @@ decoration.
 33a is `[S]` and independent. 33b is the theme (`[M]`, plus an ADR). 33c falls
 out of 33b. 33d stays parked.
 
-🎯 **For the owner:**
-1. Is a **note you made** enough, given Faves can never confirm or update it
-   from the venue's side — or is the manage-link stretch the minimum bar?
-2. Faves currently stores no forward-looking personal data at all. A record of
-   where you will be on Friday at 7pm is a new category. Comfortable?
+The two questions for the owner (is a note you made enough, and may Faves hold
+a record of where you will be) are on
+[`020`](020-33b-the-reservation-note-which-is-the-actual-f.md), with the options.
+Neither had been answered on 2026-12-27.
 
 ---

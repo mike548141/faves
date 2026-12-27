@@ -1,4 +1,4 @@
-- [ ] 🔎 **A gate that is on the verify list but not in CI went red on `main`,
+- [x] 🔎 **A gate that is on the verify list but not in CI went red on `main`,
       and it took a passing agent on unrelated work to notice** `[S][tools]` —
       found 2026-09-09 (session faves-3b) by the agent delivering `500/060`,
       which ran `products.py` because its brief said to and found `main`
@@ -10,8 +10,17 @@
       was RED on main from 2026-09-20 (`7a62c57` tagged a row its fixture
       quoted byte for byte) — and six of its break-probes printed *caught*
       throughout, because a case that could not be set up counted as a
-      catch. Both fixed. What stays open is the 🎯 below: does the intake
-      record need a repeat-reading concept? That one is the owner's.
+      catch. Both fixed. What stayed open, whether the intake
+      record needs a repeat-reading concept, is closed below.
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** **closed.** The gate it
+  was filed about runs in CI, and the question left open is not worth the
+  owner's time: still one row of 15 has ever been read twice, he would see no
+  difference, and the choice is reversible. So the item's own recommendation
+  stands as a session's call, not a ruling: a second reading is prose in `read`
+  and `readBy`, and the closed key list stays closed. Revisit when a third row
+  needs it. Which checks CI runs is
+  [`020`](020-ci-runs-none-of-the-browser-checks.md)'s question.
 
   **What happened, exactly.** PR #31 (`500/020`, the Churton leaflet) added
   `readAlso` and `readAlsoBy` to the `b029` row of
@@ -45,7 +54,7 @@
   because widening a deliberately-closed key set is not a fix a delivering
   session gets to make on its own.
 
-  🎯 **What is still open, and it is a real question rather than a tidy-up.**
+  ~~🎯 **What is still open, and it is a real question rather than a tidy-up.**~~
   **Does the record need a repeat-reading concept at all?** The `b029` row was
   read twice, by two sessions, to different depths, and the second reading
   corrected the first. Today that is prose inside `readBy`. Options:

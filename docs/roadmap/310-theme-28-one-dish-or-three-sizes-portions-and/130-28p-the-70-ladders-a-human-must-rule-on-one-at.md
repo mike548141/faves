@@ -2,6 +2,25 @@
       [design]` — population B's hard half, and the part that must not be
       automated.
 
+  **Re-checked 2026-12-27 (work run `6440e5aa`), counted at `72cd7235`.** This
+  can start. `find_variants.py` lists 94 groups (341 rows, 21 venues):
+  - **40 wait on the owner** (`060`, 28i): their variants differ on a dietary
+    claim.
+  - **9 wait on a shape:** KK Malaysian 4 and R & S Satay 5 carry a second price
+    (`490/030`), which cannot sit beside a choice yet (ADR 0130 §4).
+  - **45 are free**, one at a time. Two are plain merges: the small and large
+    fries at Taj on Wheels and at Yalla Fried Chicken. Leave Yalla's chicken and
+    falafel salad bowls until `060` is answered: neither carries a claim yet,
+    and the falafel one may earn one.
+  - **Carried from `170` (28t):** let an option carry its own order `code` and
+    note, with a short decision record. It frees three groups (Regal's stir-fry
+    with seasonal vegetables, The Catch's teriyaki, Churton's steamed rice).
+    Also, on the next reading of Hell's menu, find out what a 1.5L bottle costs.
+  - **Carried from `490/050`:** a size and a protein together on one dish
+    (Abrakebabra) has no shape yet (ADR 0130 §4).
+
+  The counts below are the 2026-09-09 ones and are superseded.
+
   **Measured at `e50c0ee`.** Of the 133 split-row groups, **70 have siblings
   that differ in more than name and price**: `tags` diverge in **58**, `desc`
   in **46**, `prices` in **6** (a group is often both). Every one is a
@@ -50,4 +69,4 @@
   owner. `28h`'s enumerator reports zero groups in no state at all, which is
   the only claim worth making here.
 
-  **Depends on:** `28i`, `28o`.
+  **Depends on:** `28i` for the 40 groups above only. `28o` is done.

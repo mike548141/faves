@@ -1,8 +1,29 @@
 - [ ] **A branch that moves: the roaming branch and its dated spots**
       `[L][schema][data][ux][content]` — owner-raised 2026-11-14: *"treat this
       as a branch where the location changes and the opening hours / days are
-      quite variable."* ⚑ Owner's call on the shape; nothing built until a real
-      truck is named.
+      quite variable."* The shape is settled; nothing is built.
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** **the shape is not a question
+  any more, and real trucks exist.** His words settled it: a branch is *"a
+  LOCATION which can be mobile (like a food truck)"* (2026-11-15 10:22 UTC,
+  session `1bdd7eb4`), and a spot has three kinds (below).
+  [ADR 0169](../../decisions/0169-provider-branch-and-menu-are-three-independent-objects.md)
+  records both and rejects a separate record type for trucks. Eight trucks have
+  been in the data since 2026-11-14.
+
+  **Ready after `530/070`, with nothing to ask: the sighting.** All eight cards
+  give Frank Kitts Park as a plain address, on the strength of one afternoon's
+  photos. They should say when the truck was seen there, and let that age.
+
+  🎯 **One question, not ready to ask.** How should Faves learn where a truck will
+  be next?
+  - **He tells us.** Fits the content rule; costs him time each trading day.
+  - **A session reads that truck's own page, truck by truck, when he names
+    it.** Still his word each time.
+  - **Read them automatically.** A stated non-goal, and unreliable.
+
+  Recommended: ask when a truck in the data posts a schedule or an
+  announcement. None had when the eight went in.
 
   **The gap, precisely.** A branch today is a street address with a weekly
   `hours` object (ADR 0006, 0011). A food truck is a *sequence of spots*, each
@@ -51,8 +72,9 @@
   real trucks (`040`) gave only sightings, which is why the sighting must not
   be an afterthought. Every surface below must say which kind it is showing.
 
-  **Recommendation: option 2, built after option 1 has carried one real
-  venue for a few weeks.** Option 1 is free and tells us what a real schedule
+  **Recommendation (2026-11-14; ADR 0169 has since taken this shape): option 2,
+  built after option 1 has carried one real venue for a few weeks.**
+  Option 1 is free and tells us what a real schedule
   looks like; option 2 is the shape the brief describes; option 3 puts the
   fact on the wrong object. Reasoning the owner may weigh differently: option
   2's cost is mostly in surfaces, and surfaces are where this repo's silent
@@ -78,8 +100,3 @@
   - **`gen_summaries.mjs`** re-fingerprints the venue on every spot change;
     that is the intended path (`510/030`) and costs an installed phone one
     file. Measure it once on a real truck's first month.
-
-  **Open with the owner before the build:** which truck (he has not named
-  one), and whether the "next spot" is a thing we are *told* or a thing he
-  wants us to *fetch* from the venue's own channel — the content rule
-  (`CLAUDE.md`, 2026-08-16) makes that his word, not a default.

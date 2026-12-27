@@ -1,6 +1,32 @@
 - [ ] **17i — cooking times follow the scale, where it can be done safely**
-      `[L][design][data][safety]` — owner-reopened 2026-12-03 (session
+      `[M][design][data][safety]` — owner-reopened 2026-12-03 (session
       `276ac42f`). Unclaimed. Something to work on later, in his words.
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`): part of this has shipped, and
+  what is left is `[M]`, not `[L]`.** 17h
+  ([`090`](090-17h-a-scaled-recipe-needs-a-different-tin.md), ADR 0175) already
+  says things like "the same tin, deeper… expect it to take longer" where a recipe
+  names a sized tin and is scaled. Everything else still shows the written time
+  with no hint.
+
+  **🎯 For the owner: Faves cannot honestly calculate a new cooking time. Is a
+  plain hint beside the recipe's own time what you want?** He asked for times to
+  adjust *"if we can and it's safe"* (below). No source found supports a new
+  finish time, so the number part of "if we can" comes back as no.
+  - **(a) A hint beside the time, only when scaled:** "15 minutes, per tray",
+    "start checking early", "will take longer, go by the skewer". The timer still
+    starts the written time. `[M]`: 20 recipes tagged by case, an ADR replacing
+    0076's times paragraph, and a cold review (food safety).
+  - **(b) Leave it as shipped.** Tins get a hint; the rest show the written time.
+    No cost.
+  - **Recommended: (a).** Doubling biscuits means two trays, not double the
+    minutes, and nothing on the page says so.
+  - Calculating a time anyway goes against every source read, so it is not
+    offered.
+
+  **No longer a question for him: which country's core temperatures.** No recipe
+  states one, and the three with meat are a braise, a slow-cooker soup and a
+  stir-fry using cooked meat. The first build shows no temperatures.
 
   ✅ **The research pass landed 2026-12-05** (work run `1523cc47`; claim
   released, the build still waits for the owner).
@@ -18,8 +44,8 @@
     shorter finish time*, with an earlier first check allowed.
   - **The authorities disagree on core temperatures** (poultry and mince
     75 °C in NZ and Australia, 74 °C US, 70 °C for 2 minutes UK; whole
-    roasts), so a build must pick one source per reader's region, and that
-    is the owner's call.
+    roasts), so a build that shows one must pick a source per reader's
+    region. The first build shows none (see the re-check above).
   - 🔎 **None of the 20 recipes states a core temperature**; one states a
     skewer test. Flagged for the owner, outside scaling: the lava cakes are
     meant to leave a runny centre, under USDA's 71 °C floor for egg dishes.

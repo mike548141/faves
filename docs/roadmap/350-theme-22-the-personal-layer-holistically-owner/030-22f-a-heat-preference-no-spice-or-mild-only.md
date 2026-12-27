@@ -6,8 +6,8 @@
 ## What exists today
 
 - The heat scale is `spicy-1`…`spicy-3`, one closed vocabulary in
-  `site/js/heat.js`. 181 dish tags across `site/data/` carry one (as at
-  2026-09-28).
+  `site/js/heat.js`. On 2026-12-27, 144 of 3,829 dishes carry one, at 17 of 66
+  venues: 108 mild, 25 medium, 11 hot.
 - Settings' food preferences are `DIETARY_PREFS` (v, vg, gf, df) and
   `ALLERGEN_PREFS` in `site/js/settings.js`. Heat has no setting. So on the
   tag row (22e, `tags.js`) a heat chip always sorts with the preferences the
@@ -28,22 +28,30 @@ with no `spicy-*` tag were simply never graded. So:
   spice" dishes would show every ungraded curry as safe to order. That is the
   dietary-intersect trap ([ADR 0092]) in a new place.
 
-## Options to put to the owner (not ruled)
+## 🎯 For the owner
 
-1. **An avoid-style heat limit.** Settings offers "Heat: any · mild only
-   (🌶) · none". A dish tagged above the limit gets a loud heat chip, never
-   folded, sorted with the reader's own tags. Nothing is hidden and nothing is
-   promised about ungraded dishes. Smallest, and honest about the data.
-2. **As 1, plus a menu filter** that hides dishes tagged above the limit.
-   Ungraded dishes stay visible, and the filter says so ("N dishes have no
-   heat recorded").
-3. **Grade the corpus first.** Sweep the menus for heat words (curry, chilli,
-   vindaloo, laksa…) with a tagger rule, so "no tag" means less often
-   "unknown". Large, and it runs into the owner's no-harvesting-on-a-hunch
-   rule unless it reads only what the menus already say.
+**Re-checked 2026-12-27 (work run `6440e5aa`); not put to him yet.** A word search
+finds about 350 dishes naming something often hot (curry, chilli, laksa…) with no
+heat tag. That is an upper guess: it takes in mild curries. Spices Indian's
+Chicken Vindaloo and Lamb Vindaloo are among them, so a setting that reads only
+the tags would say nothing on a vindaloo.
 
-Recommendation when asked: **1**, then 2 once a sweep shows how much of the
-corpus is ungraded.
+**If you tell Faves you don't want spicy food, what should it do with a dish that
+sounds hot but whose menu doesn't say how hot?** Settings offers "Heat: any · mild
+only · none" in every option.
+- **(a) Mark only the dishes the menu grades.** A loud heat chip, never folded;
+  nothing hidden. `[S]` to `[M]`. Honest, but silent on the vindaloo.
+- **(b) As (a), plus a softer "may be hot" mark** where the menu's own words
+  suggest it (vindaloo, laksa, chilli). Never a claim that the rest are mild.
+  `[M]`. A person has to read the word list, so sweet chilli sauce does not set it
+  off.
+- **(c) As (b), and also hide dishes over your limit.** `[M]`. A shorter list
+  looks like a promise that what is left is safe.
+- **Recommended: (b).** It matches his rule for allergens, to infer where *"we
+  have a high confidence that we are correct"* (ADR 0025), and it only ever adds a
+  warning. It reads words already on our menus, so it is not harvesting.
+
+This replaces the item's first recommendation, (a) alone with a filter to follow.
 
 ## Touches
 

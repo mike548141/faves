@@ -1,13 +1,53 @@
-- [ ] 🎯 **Claim strength has no representation, and a venue has no prose slot**
+- [ ] 🎯 **When a menu says "no gluten added", should Faves say "gluten free"?**
       `[M][schema][design]` — the two questions referred INTO Theme 38 (by ADR
       0097 and by `080/200`), answered with options in the review
       (`../../reviews/2026-09-07-1216-theme-38-cold-review.md` §5 strand 13, §7
       D5 and E4).
 
+  **Re-checked 2026-12-27 (work run `6440e5aa`).** This item held two unrelated
+  questions. The note for a whole venue now lives on
+  [`110`](110-allergen-and-dietary-tags-at-venue-and-branch-level.md), with his
+  own idea about it. What stays here is how strong a claim is.
+
+  **Counted at `72cd7235`:**
+  - 16 dishes at 4 venues show as gluten free on the words "no gluten added"
+    or "NGA": Southern Cross 7, Hotel Bristol 5, The Borough 3, Khandallah
+    Trading Company 1.
+  - Simmer's 6 dishes marked "No added gluten" show nothing.
+  - 4 add-ons in those words, at 3 venues, show nothing.
+
+  ADR 0040 chose the first reading and cites no ruling of his. ADR 0092 refused
+  it for add-ons and called it the owner's call. No record was found of it
+  being put to him.
+
+  🎯 **For the owner: the same words get two answers. Which one?**
+  1. **A label of its own, in the menu's words: "No gluten added".** The
+     gluten-free filter still finds it, so nobody loses a dish and Faves stops
+     saying more than the menu does. Medium: a tag, a chip, a filter rule and
+     about 26 rows. ADR 0040 refused this on cost, so it needs a superseding
+     record.
+  2. **The same label, but the filter does not find it.** Strictest; those 16
+     dishes leave the gluten-free filter.
+  3. **Gluten free everywhere**, Simmer and the add-ons included. Small, and
+     overstates the words to the readers who most need them exact.
+  4. **Leave the two readings as they are.**
+
+  **Recommended: 1.** It also settles most of the swap review's finding F1
+  (`200/160`), where a "no gluten added" bun reads as contradicting itself.
+
+  ---
+
+  **History.** 🛑 In what follows, *"adding a field now means designing it
+  twice"* is **not his**. A session wrote it as the description of an option he
+  then picked, "Fold it into the cold review" (session `5629d02b`, asked
+  2026-09-07 03:41 UTC, answered 03:44). The next ask told him he had said it
+  before. So the venue-note pick below was made on a wrong account of his own
+  view, and `110` puts it to him afresh.
+
   ✅ **OWNER RULED 2026-09-08 on the venue note — OPTION 3, DESIGN IT WIDER
-  FIRST.** He declined adding `note` now, taking his own earlier steer
-  seriously: *"adding a field now means designing it twice"* ⚠️ **[quote
-  UNCORROBORATED — see the note at the foot of this item, 2026-09-09]**.
+  FIRST.** He declined adding `note` now. ~~taking his own earlier steer
+  seriously: *"adding a field now means designing it twice"*~~ (not his words;
+  see above).
   So the note waits
   for the prose design it belongs to, and Simmer's kitchen-wide allergen
   statement stays attached to its Breakfast section meanwhile — which is a
@@ -34,7 +74,8 @@
   weaker claims Dirty Little Secret prints (`LG`/`LD`, refused `gf` in `080/190`).
   So `southern-cross` carries `gf` beside *"No gluten added."* in five descriptions
   and `dirty-little-secret` carries nothing for the same idea. Simmer adds five
-  *"no added gluten"* cabinet items, untagged. Two venues, two readings; ADR 0097
+  *"no added gluten"* cabinet items, untagged (six at the 2026-12-27 count).
+  Two venues, two readings; ADR 0097
   said the question *"stays with Theme 38."*
 
   📋 **Options.**
@@ -63,18 +104,17 @@
   way; 1841 keeps *"open till late"* in a Mains note; Simmer's happy hour is on
   the Wine note.
 
-  🎯 **[SUPERSEDED — he took option 3 on 2026-09-08 and declined this. Kept for
+  **[SUPERSEDED — he took option 3 on 2026-09-08 and declined this. Kept for
   the record.] Recommendation: add `note` to the venue**, rendered on the menu
   header under the caveat — the screen ADR 0047 asks to be named — at tens of
   bytes per venue that has one. The alternative in the corpus is a statement
-  about the whole kitchen attached to breakfast. The owner's referral said
-  *"adding a field now means designing it twice"* ⚠️ **[UNCORROBORATED — see
-  below]**; this is the second design.
+  about the whole kitchen attached to breakfast.
 
-  ## ⚠️ THE QUOTE THIS ITEM RESTS ON IS UNCORROBORATED — recorded 2026-09-09
+  ## The quote, as doubted on 2026-09-09 — settled 2026-12-27: not his
 
-  🛑 **His words are kept exactly as written, above and here. Nothing is
-  deleted.** What follows is a note about the *evidence* for them, not a
+  The block at the top has the source. The doubt below was right.
+
+  What follows is a note about the *evidence* for them, not a
   challenge to the ruling they sit under.
 
   This repo's own Theme 38 cold review checked the quote **four days before this
@@ -99,12 +139,7 @@
   that has hardened into quotation marks carries his authority forward
   unchallenged, and this board has a recorded pattern of records getting
   *stronger* than their sources, never weaker.
-  ✅ **This changes nothing about the ruling.** He ruled option 3 on 2026-09-08
-  and that is independently recorded; the ruling stands whether or not the
-  earlier steer was worded this way. **Do not re-open the decision on the
-  strength of this note** — the only safe use of it is that a future session
-  quoting the line should attribute it to the brief rather than to him directly,
-  or ask him.
-  🛑 **The bracket stays `- [ ]`:** the claim-strength half of this item
-  (options 1-3 above) is unruled and unbuilt, and the venue note is deferred to
-  a prose design that does not exist yet.
+  ~~**This changes nothing about the ruling. Do not re-open the decision on the
+  strength of this note.**~~ *(Superseded 2026-12-27: the option he picked
+  repeated the line to him as his own, so `110` asks again. His pick stands
+  until he answers.)*

@@ -1,10 +1,18 @@
-- [ ] 🎯 **Owner calls the menu fetch left owing** `[XS][decision]` — three
+- [ ] **Calls the menu fetch left owing: one lookup left, no decision**
+      `[XS][data]` — three
       questions the batch raised and refused to settle alone, kept together
       because each one changes what a *future* intake does, not just a record.
       ~~**One of the three is now ruled; two remain.**~~ → **TWO of the three
       are ruled (q1 on 2026-08-17, q3 on 2026-08-22); ONE remains — q2, and it
       is a phone call, not a decision.** Corrected 2026-09-09; see the note at
       the foot.
+      **Re-checked 2026-12-27 (work run `6440e5aa`):** nothing here is waiting on the
+      owner. What is left is question 2, a lookup. On 2026-10-02 a session read
+      each hut's details from the service Pizza Hut's own site calls
+      (`080/120`), so per-hut prices may be readable the same way. **Not
+      tried.** If Johnsonville's prices match, close this; if they differ,
+      record them and tell him. `needs.py --count` now reads **375 open gaps
+      across 16 venues**; the older figures below are history.
       🔑 **The fetch recorded its own gaps rather than losing them** — as of
       2026-08-17 `python3 tools/needs.py --count` reported **188 open dish-level
       gaps across 6 venues** (Subway 162, Regal Chinese 14, Charley Noble 7,

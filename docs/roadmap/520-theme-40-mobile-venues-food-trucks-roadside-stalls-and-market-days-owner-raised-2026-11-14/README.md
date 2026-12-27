@@ -92,9 +92,7 @@ no "food truck", "farmers", "market day", "roadside" or "mobile venue" under
   and `040` records what they showed. None posted a schedule, so the design is
   now measured against real *sightings*; a real *schedule* is still unseen.
   Roadside sellers and markets still have no real example.
-- ⚑ **Is a roaming branch a branch** (one noun, ADR 0035), or does a truck
-  with no fixed pitch become the first new `kind` since recipes? `010` sets
-  out both and recommends.
+- ✅ **Is a roaming branch a branch? Yes** — settled on 2026-11-15 by ADR 0169.
 - ⚑ **Does Faves ever send a push notification**, and if so, who is told what
   by whom (`020`). This is the decision that decides whether a server learns
   which places a person follows. It is his, and it is a floor-level confirm
@@ -102,5 +100,5 @@ no "food truck", "farmers", "market day", "roadside" or "mobile venue" under
 - ⚑ **Is a market itself a place** in Faves — a venue-shaped record with
   stalls as its "menu" — or only ever a pitch some sellers share (`030`)?
 
-Nothing here is built, and no ADR is allocated: a board item records the
-problem and offers options, and the ADR is written when he rules.
+Nothing here is built. ADR 0169 settles the shape of a mobile branch; the other
+two asks have no ADR.

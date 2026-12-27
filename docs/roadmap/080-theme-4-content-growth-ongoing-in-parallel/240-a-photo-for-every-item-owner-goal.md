@@ -1,8 +1,13 @@
 - [ ] **A photo for every item, eventually — OWNER GOAL 2026-09-28, not a
   build order** `[XL][content]` — said while answering 340/250's import
   question: *"I do want photos in the app for every item eventually."*
-  Recorded as a direction. Nothing here is claimable until he says how
-  photos are to be sourced.
+  Recorded as a direction.
+
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** the source question is
+  **answered**, by a pick from options (2026-09-27 20:06 UTC, session
+  `40d6dea4`): *"Venue images only"*. Nothing here waits on him. The next step is
+  a venue he names, not a sweep a session starts. The site now holds 3,829
+  dishes, 42 of them with a photo.
 
   🔑 **This goal and 340/250's import are two different kinds of photo.**
   They were easy to conflate, so the numbers are kept side by side here
@@ -29,8 +34,9 @@
     chain's own site (McDonald's, 41) and one credited recipe publisher
     (Whittaker's, 1).
 
-  🎯 **What unblocks it is one ruling.** Where may dish photos come from?
-  The options are the owner's own photos, venues' own published images
+  ~~**What unblocks it is one ruling.** Where may dish photos come from?~~
+  Answered, see the end of this item. The options were
+  the owner's own photos, venues' own published images
   (ADR 0053's rules), or both. Every other design choice follows from
   that. ADR 0047's precache test (name the screen that renders it) and
   ADR 0128's location gate already apply to anything added under `site/img/`.

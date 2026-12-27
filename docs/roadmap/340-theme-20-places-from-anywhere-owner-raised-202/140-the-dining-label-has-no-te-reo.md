@@ -24,22 +24,28 @@
   already uses over nouns it already carries**; there is no such pattern or noun
   for this sense, so the same move is not available.
 
-  🎯 **Three ways out. None is a session's call, and the middle one is a real
-  cost, not a free option.**
-  1. **A fluent speaker supplies a phrase** for *how a meal is taken* — the only
-     route that ends with both halves right.
-  2. **Drop the gloss** so the control falls back to English. Honest, immediate,
-     and a genuine regression in reo coverage on a control that had it.
-  3. **Reconsider the English.** "Dining" is the owner's word, ruled after
-     "Service" and "Order type"; a word with an attested te reo noun behind it
-     would make this go away. Raising it is fair; overruling it is not.
+  **Re-checked 2026-12-27 (work run `6440e5aa`):** still open. The label still
+  shows `Ratonga`. The control has **five** options, not three: Food truck and
+  Cook at home joined on 2026-11-15 and have no te reo either
+  (`docs/reo-review-queue.md`).
+
+  🎯 **One question, low priority; ask it with any other te reo question.** In
+  te reo the "Dining" filter says "service". Until a fluent speaker supplies the
+  right phrase, should it show the English word instead?
+  - **Show English** (recommended). Honest, and slightly less te reo.
+  - **Leave it.** A wrong word stays on screen.
+  - **Wait for a speaker** and change nothing before then.
+
+  "Dining" itself is settled, a pick from options (2026-08-18 10:43 UTC, session
+  `31411e59`). On 2026-08-16 he picked *"Not a priority — park it"* for the te
+  reo review queue as a whole (session `c1dd675b`).
 
   🚩 **A second concern was raised with him and his wording stands, recorded so
   nobody re-opens it by reflex:** the `style` select beside this one is *"a style
   of **dining** filter"* (37k — quick eats through fine dining), so two adjacent
   controls now touch the same word.
 
-  📌 **Until it moves, leave the gloss exactly as it is.** A wrong gloss that is
+  📌 **Until he answers, leave the gloss exactly as it is.** A wrong gloss that is
   visibly recorded as wrong beats a right-looking one that was guessed — and the
   record is what stops the next session "tidying" it into an invention.
 
@@ -52,8 +58,8 @@
   is the *logistics* sense and the control means *the shop brings dinner to
   you*.
   🔑 **So the shape of the problem has narrowed, and it is worth saying
-  precisely:** the three *options* now all carry attested te reo. What still has
-  none is the control's own **label** — the word "Dining", and `All dining` —
-  which is where `Ratonga` (*service*) still stands and still says the wrong
-  thing. Route 3 above (reconsider the English) therefore got cheaper: it is one
-  word on one label, not a re-gloss of the whole control.
+  precisely:** the three *options* it had that day all carried attested te reo
+  (two more have joined since, without it). What still has none is the
+  control's own **label** — the word "Dining", and `All dining` — which is
+  where `Ratonga` (*service*) still stands and still says the wrong
+  thing.

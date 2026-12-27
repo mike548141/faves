@@ -80,7 +80,7 @@
   | A note on an ingredient (the lava cakes' chocolate carries an owner substitution note) | 22e | Today's only substitution content: prose, not choosable |
   | A swap names what it replaces (`replaces`) | 14 ([`200/160`](../200-theme-14-order-it-the-way-you-eat-it-add-ons-c/160-a-swap-is-not-an-extra.md), ADR 0168) | The dish-side shape of the same idea; the owner ruled a swap may remove an allergen *"when the menu says so"* |
   | Add-on options, required choices, combos | Theme 14 (ADR 0048, 0092; [`200/020`](../200-theme-14-order-it-the-way-you-eat-it-add-ons-c/020-14f-combos-several-dishes-ordered-as-one.md)) | Scrambled vs poached is a required choice; no tomato is a removal; kebab + coke + chips is a combo — all three of the owner's dish examples have a home or an item already |
-  | Per-step ingredients in cook mode (shipped, Theme 36); a step referencing an ingredient by id (17c [`030`](030-17c-quantities-inside-the-step.md), 36b — both still open) | Themes 17, 36 | 🚩 A substitute can show in the steps reliably only once a step names its ingredient by id; matching the word in free prose is the fragile alternative. 17c/36b is likely a prerequisite |
+  | Amounts read from a step's own words (17c [`030`](030-17c-quantities-inside-the-step.md), shipped 2026-12-27, ADR 0179) | Themes 17, 36 | The same reader can find the ingredient a step names, with no ids, so 36b is **not** a prerequisite. It says nothing on doubt (amounts in 27 of 100 steps), so where a step cannot safely be rewritten the page must still show the swap plainly beside it |
   | My Recipes (copy and keep a recipe) | Theme 11 (11b) | The owner's middle persistence option depends on it |
 
   ## What this item adds
@@ -119,14 +119,30 @@
      one chosen, tags composed from the chosen set", with the recipe side
      adding *carry the choice into the method*.
 
-  ## 🎯 Open with the owner — he has said he has not decided (not asked now)
+  ## 🎯 Two questions for the owner
 
-  - **How long a substitution lasts:** (a) a preference for every recipe
-    ("always replace almonds with X"); (b) kept for this recipe, possibly by
-    copying it into My Recipes (Theme 11b); (c) this cooking session only.
-    They are not exclusive.
-  - **Suggestions:** allergy-driven (*"you're allergic to X, try Y"*) — reads
-    the profile's declared allergens, so it lives in the personal layer and
-    never leaves the device; and habit-driven (*"you often swap full cream for
-    trim milk"*) — reads the reader's own history, which needs an activity
-    record of substitutions (Theme 32) before it can count anything.
+  Both are his: he wrote *"I've not decided yet"* (in the ask above) and nothing
+  since answers either. Re-checked 2026-12-27 (work run `6440e5aa`): 47 entries,
+  17 of them recorded as removing an allergen; still no code reads the store;
+  cornflour, buttermilk and almonds are still in none of the 20 published recipes.
+
+  **1. You swap an ingredient in a recipe. How long does the swap last?**
+  - **(a) This cooking session only.** Simplest. You redo it every time.
+  - **(b) Remembered for that recipe, for you**, marked on the page, with a way
+    back to the original. It follows you between devices, as your note on a recipe
+    does. Needs a new saved field in backup and sync.
+  - **(c) In every recipe, always.** Most convenient and most risk: a swap that
+    suits a sauce can ruin a cake, and the table records what each swap fails for.
+  - **Recommended: (b).** (c) can be added later without undoing it.
+
+  **2. Should Faves suggest swaps itself?**
+  - **(a) Only when you tap an ingredient.**
+  - **(b) Also for an allergen you have flagged**: offer a swap that removes it.
+    It may use only entries recorded as removing that allergen, which already
+    leaves out anything that depends on the label.
+  - **(c) Also from habit** (*"you are often replacing full cream milk with trim
+    milk"*). Means recording and reading what you cook.
+  - **Recommended: (a) in the first build, then (b). Not (c).**
+
+  His answers unblock the build: `[L]`, with an ADR and a cold review, because it
+  changes what a recipe says it contains.
