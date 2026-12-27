@@ -140,7 +140,7 @@ const HEIGHT = 844;
 // summary line cannot be reached by a run that fell out of the middle: this
 // repo has shipped a wall of PASS lines followed by a harness error and no
 // verdict more than once (sync_check.mjs, still). Add an assertion, bump this.
-const EXPECTED_ASSERTIONS = 90; // +1 2026-12-20: the cleaner-counts hint (250/060 part 2)
+const EXPECTED_ASSERTIONS = 95; // +5 2026-12-28: amounts inside the step (250/030)
 
 const HELP = `Faves recipe-page check — verify the ingredient list's layout in a real browser.
 
@@ -1825,7 +1825,19 @@ async function run(opts) {
     const rawSteps = stepsFixture.steps;
     const usSteps = rawSteps.map((st) => convertStep(st, IMPERIAL_USAGE));
     const changedAt = rawSteps.findIndex((st) => convertStepMeasures(st, IMPERIAL_USAGE) !== st);
-    const shownSteps = () => evalPage(`[...document.querySelectorAll(".recipe-body .method .tick-text")].map((e) => e.textContent)`);
+    // The steps WITHOUT the amounts written into them (17c, ADR 0179): what is left
+    // must still be the recipe's own words, so everything below holds the page to the
+    // stored step and not to a second run of the module that added them. Section 9e
+    // is about the amounts themselves.
+    const bareStep = `(e) => {
+      const c = e.cloneNode(true);
+      for (const a of c.querySelectorAll(".step-amount")) {
+        if (a.nextSibling?.nodeType === 3) a.nextSibling.data = a.nextSibling.data.replace(/^ /, "");
+        a.remove();
+      }
+      return c.textContent;
+    }`;
+    const shownSteps = () => evalPage(`[...document.querySelectorAll(".recipe-body .method .tick-text")].map(${bareStep})`);
     const stepTicked = () =>
       evalPage(`!!document.querySelectorAll(".recipe-body .method .tick-box")[${changedAt}]?.checked`);
     await setZone("Pacific/Auckland");
@@ -1925,6 +1937,53 @@ async function run(opts) {
       `“${orangeUs[0]}”`
     );
     await setZone("Pacific/Auckland");
+
+    // --- 9e. The amount of an ingredient, inside the step that uses it (17c, ADR 0179) --
+    // Which steps get one is unit-tested over the whole corpus. Here: that the page
+    // calls it, at the scale the reader chose, that it is set apart, and that a step
+    // about HALF of something says nothing. Expectations are read off the recipe.
+    const methodText = () => evalPage(`[...document.querySelectorAll(".recipe-body .method .tick-text")].map((e) => e.textContent)`);
+    await goto(url(orange));
+    const cream1 = (await methodText())[1];
+    report.check(
+      "a step says how much of what it names: “Cream the 125g butter, 1 tablespoon orange rind and 1 cup sugar”",
+      cream1.startsWith("Cream the 125g butter, 1 tablespoon orange rind and 1 cup sugar until light"),
+      `“${cream1}”`
+    );
+    const apart = await evalPage(`(() => {
+      const a = document.querySelector(".recipe-body .method .step-amount");
+      if (!a) return null;
+      const [x, y] = [getComputedStyle(a), getComputedStyle(a.parentElement)];
+      return { weight: [Number(x.fontWeight), Number(y.fontWeight)], size: x.fontSize === y.fontSize, colour: x.color === y.color };
+    })()`);
+    report.check(
+      "…set apart by weight alone: same size, same colour, so it still reads as the sentence",
+      !!apart && apart.weight[0] > apart.weight[1] && apart.size && apart.colour,
+      JSON.stringify(apart)
+    );
+    const halves = (await methodText())[2];
+    report.check(
+      "a step that uses HALF the flour is given no figure, because the whole amount would be wrong",
+      halves === orange.steps[2] && /half/.test(halves),
+      `“${halves}”`
+    );
+    await click('.scale-btn[data-scale="double"]');
+    const cream2 = (await methodText())[1];
+    report.check(
+      "at 2× the step's figures double with the list",
+      cream2.startsWith("Cream the 250g butter, 2 tablespoons orange rind and 2 cups sugar until light"),
+      `“${cream2}”`
+    );
+    const waffles = items.find((i) => i.name === "Liège Waffles");
+    if (!waffles) throw new Error("9e needs the Liège Waffles, whose first step states its own “1 cup of flour”, in " + COLLECTION);
+    await goto(url(waffles));
+    await click('.scale-btn[data-scale="double"]');
+    const dough = (await methodText())[0];
+    report.check(
+      "an amount the step states for itself follows the scale too: “1 cup of flour” is “2 cups of flour” at 2×",
+      dough.includes("2 cups of flour") && !dough.includes("1 cup of flour"),
+      `“${dough}”`
+    );
 
     // The summary below is only honest if the run reached the end of the list
     // it set out to check. A harness error exits 2 before ever getting here;

@@ -129,12 +129,19 @@ import { convertLine } from "../site/js/cooking-units.js";
 import { IMPERIAL_USAGE } from "../site/js/units.js";
 // …and the measures inside a method step (18e (a), ADR 0172), for the same reason.
 import { convertStep, convertStepMeasures } from "../site/js/step-units.js";
+import { plainStep, stepsWithAmounts } from "../site/js/step-amounts.js";
 
 // The scale this check drives, taken from the app's own list rather than named
 // twice. `scaleFor` falls back to 1× for a key it doesn't know, silently — so a
 // hand-typed "two" (the key is "double") would have made every expectation the
 // 1× text and the check would have failed the CORRECT render. It did, once.
 const TWO = SCALES.find((s) => s.label === "2×");
+
+// A step as cook mode says it at 1×: the recipe's words with the amounts written in
+// (17c, ADR 0179). Whole recipe in, because whether a step gets one depends on the
+// other steps.
+const writtenStep = (item, i) =>
+  plainStep(stepsWithAmounts(item.steps, ingredientBlocks(item.ingredients).flatMap((b) => b.lines.map((l) => l.text)), { n: 1, d: 1 })[i]);
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "..", "..");
 const SITE = join(ROOT, "site");
@@ -227,7 +234,7 @@ const INSTRUMENT = `(() => {
   // "denied" are the browser's own states and not a stub).
   const A = (window.__cookAlarm = {
     contexts: 0, oscillators: 0, closes: 0, ctxStates: [],
-    vibrations: [], notifyRequests: 0, swNotifications: [], pageNotifications: [],
+    vibrations: [], notifyRequests: 0, swNotifications: [], swOutcomes: [], pageNotifications: [],
     hasVibrate: typeof navigator.vibrate === "function",
     hasAudio: typeof window.AudioContext === "function",
     hasNotification: typeof window.Notification === "function",
@@ -280,7 +287,9 @@ const INSTRUMENT = `(() => {
       // the US assertion), after which no animation frame fires and every later
       // settle() or click waits out the 30 s CDP timeout.
       if (A.swSwallow) return Promise.resolve();
-      return show.call(this, title, options);
+      const real = show.call(this, title, options);
+      real.then(() => A.swOutcomes.push("shown"), (e) => A.swOutcomes.push(String(e)));
+      return real;
     };
   }
   if (A.hasNotification) {
@@ -392,6 +401,7 @@ const SNAP = `(() => {
         lastPattern: (A.vibrations || []).slice(-1)[0] || null,
         notifyRequests: A.notifyRequests | 0,
         sw: (A.swNotifications || []).slice(),
+        swOutcomes: (A.swOutcomes || []).slice(),
         page: (A.pageNotifications || []).slice(),
         hasVibrate: A.hasVibrate === true,
         hasAudio: A.hasAudio === true,
@@ -414,7 +424,18 @@ const SNAP = `(() => {
     modal: d.matches(":modal"),
     size: [Math.round(box.width), Math.round(box.height)],
     counter: q(".cook-count").textContent,
-    step: q(".cook-step").textContent,
+    // The step as painted, and without the amounts written into it (17c, ADR 0179):
+    // what is left must be the recipe's own words, which is what most sections hold
+    // it to. stepSaid is for what the reader actually reads and hears.
+    stepSaid: q(".cook-step").textContent,
+    step: ((e) => {
+      const c = e.cloneNode(true);
+      for (const a of c.querySelectorAll(".step-amount")) {
+        if (a.nextSibling?.nodeType === 3) a.nextSibling.data = a.nextSibling.data.replace(/^ /, "");
+        a.remove();
+      }
+      return c.textContent;
+    })(q(".cook-step")),
     stepCount: d.querySelectorAll(".cook-step").length,
     prevDisabled: q(".cook-prev").disabled,
     nextText: [...nextBtn.querySelectorAll("span")].filter(shown).map((s) => s.textContent).join(" "),
@@ -1023,7 +1044,7 @@ async function run(opts) {
       "one tap reads the step that is on screen — its number, its words, its ingredients",
       said.speaks === 1 &&
         (said.spoken || "").startsWith(`Step 1 of ${steps.length}. `) &&
-        (said.spoken || "").includes(steps[0]),
+        (said.spoken || "").includes(said.stepSaid),
       `“${(said.spoken || "").slice(0, 64)}…”`
     );
 
@@ -1410,6 +1431,28 @@ async function run(opts) {
       report.step("SKIPPED 12c — the lava cakes carry no `vessels`");
     }
 
+    // --- 12d. The amounts inside the step (17c, ADR 0179) -------------------
+    // Cook mode paints its own step, so the recipe page's check says nothing about
+    // it. Read off the recipe, doubled by hand.
+    const orangeItem = items.find((i) => i.name === "Orange Yoghurt Cake");
+    if (orangeItem) {
+      await goto(`${base}/recipe.html?id=${COLLECTION}&dish=${slug(orangeItem.name)}`, ".cook-start");
+      await click(".scale-btn", TWO.label);
+      await openCook();
+      await press("Home");
+      await click(".cook-next");
+      const cream = (await snap()).stepSaid;
+      report.check(
+        "cook mode at 2× says how much inside the step, as the recipe page does",
+        cream.startsWith("Cream the 250g butter, 2 tablespoons orange rind and 2 cups sugar until light"),
+        `“${cream}”`
+      );
+      await press("Escape");
+      await closed();
+    } else {
+      report.step("SKIPPED 12d — no Orange Yoghurt Cake in the collection");
+    }
+
     // --- 13. A recipe with no method --------------------------------------
     if (noMethod) {
       await goto(`${base}/recipe.html?id=${COLLECTION}&dish=${slug(noMethod.name)}`, ".ingredients");
@@ -1720,6 +1763,9 @@ async function run(opts) {
           ),
         { label: "the service worker to become ACTIVE" }
       );
+      // Recorded, not raised (340/430): this section asserts what cook mode ASKED
+      // for. The one ring that really reaches the platform is section 18, last.
+      await evalPage(`window.__cookAlarm.swSwallow = true`);
       await openCook();
       await press("Home");
       for (let i = 0; i < longTimer.index; i++) await click(".cook-next");
@@ -1765,7 +1811,7 @@ async function run(opts) {
       //      (the ring above) must still get the step exactly as written.
       report.check(
         "the notification gives a New Zealand reader the step exactly as the recipe wrote it",
-        String(raised?.options?.body).endsWith(`. ${longTimer.item.steps[longTimer.index]}`),
+        String(raised?.options?.body).endsWith(`. ${writtenStep(longTimer.item, longTimer.index)}`),
         `body “${raised?.options?.body}”`
       );
       // (b3) The same, for a reader in the US (260/070): the body is the step in
@@ -1786,12 +1832,12 @@ async function run(opts) {
       //      Placed last, nothing after it needed a frame, which is why that hid
       //      it. So the instrument records this call and swallows it
       //      (`swSwallow`): what is asserted is what cook mode ASKED the platform
-      //      to show, which is the whole claim; (b) above is the one ring that
-      //      still reaches the platform, because "granted → showNotification on
-      //      the real registration → no error" is itself a thing to prove.
+      //      to show, which is the whole claim. (b) above is recorded the same way
+      //      since 2026-12-28; the one ring that still reaches the platform is
+      //      section 18, the last thing in the run.
       if (!usTimer) throw new Error(`no long timed step in ${COLLECTION} reads differently in US units, so 260/070's notification cannot be proven`);
       const rawStep = usTimer.item.steps[usTimer.index];
-      const usStep = convertStep(rawStep, IMPERIAL_USAGE);
+      const usStep = convertStep(writtenStep(usTimer.item, usTimer.index), IMPERIAL_USAGE);
       await setNotifications("granted");
       await setZone("America/Chicago");
       await goto(urlFor(usTimer.item), ".cook-start");
@@ -2054,6 +2100,28 @@ async function run(opts) {
       await press("Escape");
       await closed();
       await setNotifications("prompt");
+    }
+
+    // --- 18. The one real notification, LAST on purpose (340/430) ----------
+    // "Granted → showNotification on the real registration → accepted" is a thing
+    // to prove, and proving it means handing one to the operating system, which on
+    // macOS hides the whole browser window 10 to 30 s later. A hidden page fires no
+    // animation frame, so anything after this that clicks or settles can hang.
+    // 🛑 Nothing goes below this but reads. Put a new section ABOVE it.
+    if (longTimer) {
+      await setNotifications("granted");
+      await startTimerOn(longTimer);
+      await untilStable(
+        async () => await evalPage(`navigator.serviceWorker.ready.then((r) => !!(r && r.active))`),
+        { label: "the service worker to become ACTIVE (the real ring)" }
+      );
+      await ringOut(longTimer.seconds);
+      const real = await settleUntil(snap, (s) => s.alarm.swOutcomes.length > 0, { timeout: 8000 });
+      report.check(
+        "handed to the platform for real, the notification is accepted without an error",
+        real.alarm.swOutcomes.length === 1 && real.alarm.swOutcomes[0] === "shown",
+        `showNotification() on the real registration → ${JSON.stringify(real.alarm.swOutcomes)}`
+      );
     }
 
     report.check(

@@ -20,12 +20,20 @@ import { el } from "./dom.js";
 import { checklist, lineId, stepCascade } from "./checklist.js";
 
 /**
+ * A method step's pieces (vessels.js `showStepParts`) as nodes. The amounts written
+ * into it are set apart in weight only: they are words in a sentence, so nothing is
+ * announced differently and nothing depends on seeing the difference.
+ */
+export const stepNodes = (parts) =>
+  parts.map((p) => (p.amount ? el("span", { className: "step-amount", textContent: p.text }) : p.text));
+
+/**
  * One tickable line.
  *
  * `raw` is the line as the DATA holds it — it is what the tick is keyed on, so
  * it must never be the converted render (units.js rewrites °C to °F, and a
  * reader flipping to imperial must not lose their ticks). `display` is what the
- * reader sees, and defaults to the same string. A method step also passes
+ * reader sees, a string or a list of nodes, and defaults to `raw`. A method step also passes
  * `{ steps, index }` so its tick cascades through the steps before it.
  */
 export function tickRow(rid, kind, raw, display = raw, { steps, index } = {}) {
@@ -47,7 +55,7 @@ export function tickRow(rid, kind, raw, display = raw, { steps, index } = {}) {
   );
   return el("label", { className: "tick" }, [
     box,
-    el("span", { className: "tick-text", textContent: display }),
+    el("span", { className: "tick-text" }, Array.isArray(display) ? display : [display]),
   ]);
 }
 

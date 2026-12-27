@@ -65,3 +65,9 @@ never been ruled on: it proposes a schema change (`steps[].uses`) plus a hand
 pass over the whole recipe corpus, and that is a genuine owner call that nobody
 has put to him. This pass verified the item's facts; it did not answer its
 question.
+
+📎 **2026-12-27 (work run `6440e5aa`).** 17c shipped without this schema (ADR 0179):
+a step now carries the amount of an ingredient the recipe uses once. What is left
+for 36b is exactly the owner's example, one line split across two steps, where the
+page deliberately says nothing today. The question to him is therefore smaller than
+it was: is a hand pass over the recipes worth it for the split lines alone?

@@ -47,6 +47,7 @@
 //     number: 21 patty tins at 1½× is 31½, which is not a number of tins.
 
 import { convertStep } from "./step-units.js";
+import { plainStep, stepParts } from "./step-amounts.js";
 import { formatRational } from "./quantity.js";
 
 /** The tin sizes people own, in the unit a recipe is written in. */
@@ -206,9 +207,15 @@ export function stepWithVessels(step, vessels, scale) {
  * the recipe page, cook mode, what it speaks and its notification call, so none of
  * them can disagree about a step. At 1× it is exactly `convertStep`.
  *
- * @param {string} step the step as stored
+ * @param {string} step the step as stored, or as step-amounts.js wrote amounts into it
  * @param {*} units `settings.get().units`
  * @param {{vessels?: object[], scale?: {n: number, d: number}}} [opts]
  */
-export const showStep = (step, units, { vessels, scale } = {}) =>
+const rendered = (step, units, { vessels, scale } = {}) =>
   convertStep(stepWithVessels(step, vessels, scale), units);
+
+/** The step as one plain string: spoken, announced, put in a notification. */
+export const showStep = (step, units, opts) => plainStep(rendered(step, units, opts));
+
+/** The same step in pieces, so a screen can set the written-in amounts apart. */
+export const showStepParts = (step, units, opts) => stepParts(rendered(step, units, opts));

@@ -1529,6 +1529,9 @@ bearer sync code (Theme 9 v2, below). The feature stores:
   same `spell` — for the recipe page, cook mode and the collection preview;
   `vessels.js` (ADR 0175) puts a scaled recipe's tin suggestion beside the step's
   own words, then `convertStep`, so the two cannot disagree about a unit;
+  `step-amounts.js` (ADR 0179) runs before both and writes the ingredient list's
+  figure into the step that names it ("Cream the 125g butter"), only where the
+  words leave no doubt, and scales an amount the step states for itself;
   `menu-units.js` (ADR 0173) does the dish's own measures on a RESTAURANT menu,
   BESIDE the venue's words (`12 inch (30 cm)`; a US reader's `330ml (11 fl oz)`),
   at render on the menu screen only — the order line, share text, search index and

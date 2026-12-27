@@ -9,6 +9,13 @@ content freshness separately from this file.
 ## [Unreleased]
 
 ### Added
+- **A recipe step now says how much.** "Cream the butter, orange rind and sugar"
+  reads "Cream the **125g** butter, **1 tablespoon** orange rind and **1 cup** sugar",
+  on the recipe page and in cook mode, so you need not scroll back up with floury
+  hands. The figures follow the scale you picked and your units. Where a step uses
+  only part of something, or the words could mean two ingredients, it says nothing
+  extra and the ingredient list is still the place to look. A step that states its
+  own amount now scales too: "1 cup of flour" becomes "2 cups" when you double it.
 - **A recipe now tells you which people counts scale cleanly.** Pick 14 people for
   a recipe written for 12 and seven of its lines stay as written, because nobody
   measures 7/6 of a tablespoon. The page already said so; it now adds where the

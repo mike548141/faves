@@ -25,14 +25,15 @@ import { startPersistence } from "./storage-persist.js";
 import { heartButton, ownerLabel } from "./favourites-ui.js";
 import { settings } from "./settings.js";
 import { effectiveAvoid, declaredClaims } from "./dietary.js";
-import { showStep } from "./vessels.js";
+import { showStepParts } from "./vessels.js";
+import { stepsWithAmounts } from "./step-amounts.js";
 import { convertLine } from "./cooking-units.js";
 import { profiles, PROFILES_KEY, reloadProfileStores } from "./profiles.js";
 import { initReo, translate } from "./reo.js";
 import { cookButton } from "./cook-ui.js";
 import { initShoppingEntry, shoppingButton } from "./shopping-ui.js";
 import { CHECKLIST_KEY, checklist, recipeId } from "./checklist.js";
-import { syncTicks, tickRow } from "./checklist-ui.js";
+import { stepNodes, syncTicks, tickRow } from "./checklist-ui.js";
 import { notes } from "./notes.js";
 import { noteControl } from "./notes-ui.js";
 import { ingredientBlocks, noteText } from "./ingredients.js";
@@ -493,11 +494,14 @@ function render(collection, item) {
     // A step that names a sized tin or a count of vessels also says what to use
     // at the chosen scale, beside the recipe's own words (vessels.js, ADR 0175);
     // the tick below stays on the stored step.
+    // Each step also carries the amounts of what it names, at the same scale
+    // (step-amounts.js, ADR 0179), and only where the words leave no doubt.
     const stepScale = scaleFor(scaleKey);
+    const said = stepsWithAmounts(item.steps, blocks.flatMap((b) => b.lines.map((l) => l.text)), stepScale);
     const ol = el("ol", { className: "method" });
     item.steps.forEach((step, index) => {
-      const shown = showStep(step, units, { vessels: item.vessels, scale: stepScale });
-      const row = tickRow(rid, "s", step, shown, { steps: item.steps, index });
+      const shown = showStepParts(said[index], units, { vessels: item.vessels, scale: stepScale });
+      const row = tickRow(rid, "s", step, stepNodes(shown), { steps: item.steps, index });
       ol.append(el("li", {}, [row]));
     });
     method.push(ol);

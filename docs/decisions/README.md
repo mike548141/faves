@@ -2064,3 +2064,13 @@ deliberation those compact docs omit.
   symmetric in the two devices). `STORE_SCHEMA.profiles` goes 1 → 2, the number
   every older build knows, so they pause instead of syncing around the list;
   `shopping` is numbered 2. A copy with no list is "no opinion".
+- [0179](0179-an-amount-is-written-into-a-step-only-when-the-words-leave-no-doubt.md)
+  —
+  **An amount is written into a method step only when the words leave no doubt**
+  (17c, `250/030`). "Cream the 125g butter": the ingredient list's own figure, at the
+  chosen scale, in front of the name, in the recipe page and cook mode alike. Read
+  from the words, with no schema, and refused on any doubt (two lines it could mean,
+  named twice, half or the rest of it, dusting and greasing, "egg mixture", one line
+  the scaler will not scale). A step's own "1 cup of flour" now follows the scale,
+  closing 0172 §7. Every amount in the published recipes was read by a person. 36b's
+  `steps[].uses` stays the owner's call, for the split it alone can record.

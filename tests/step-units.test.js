@@ -192,7 +192,7 @@ test("260/070 (3) cook mode's timer notification is built through convertStep", 
   // cook_check (12c, a US zone ring); this is the source half, so the call cannot be
   // taken out without a unit test going red on a machine with no browser.
   const src = readFileSync(new URL("../site/js/cook-ui.js", import.meta.url), "utf8");
-  assert.match(src, /body: `\$\{s\.label\}\. \$\{shown\(steps\[s\.index\], settings\.get\(\)\.units\)\}`/);
+  assert.match(src, /body: `\$\{s\.label\}\. \$\{shown\(s\.index, settings\.get\(\)\.units\)\}`/);
   assert.doesNotMatch(src, /body: `\$\{s\.label\}\. \$\{steps\[s\.index\]\}`/);
 });
 
@@ -260,7 +260,7 @@ test("every surface that draws a method step goes through convertStep, directly 
   // showStep (ADR 0175), which is convertStep plus the suggestion. Neither may
   // call convertTemperatures on a step alone: that is how a surface would keep °F
   // and lose inches.
-  const via = { "menu.js": /import \{ convertStep \} from "\.\/step-units\.js"/, "recipe.js": /import \{ showStep \} from "\.\/vessels\.js"/, "cook-ui.js": /import \{ showStep \} from "\.\/vessels\.js"/ };
+  const via = { "menu.js": /import \{ convertStep \} from "\.\/step-units\.js"/, "recipe.js": /import \{ showStepParts \} from "\.\/vessels\.js"/, "cook-ui.js": /import \{ showStep, showStepParts \} from "\.\/vessels\.js"/ };
   for (const [f, importLine] of Object.entries(via)) {
     const src = read(f);
     assert.match(src, importLine, f);

@@ -24,8 +24,8 @@
 // new here, below. No density, no per-ingredient figure, nothing looked up.
 //
 // ── WHAT IS DELIBERATELY NOT DONE ──
-//   • Nothing is scaled. A step's "1 cup" is converted as written at every scale;
-//     scaling a step quantity is 17c, scaling a tin is 250/090, and both must
+//   • Nothing is scaled HERE. A step's own "1 cup" is scaled by step-amounts.js (17c,
+//     ADR 0179) and a tin by vessels.js (ADR 0175), and both ran before this:
 //     scale FIRST and convert after (ADR 0170 §4), exactly as ingredient lines do.
 //   • A measure with no honest US spelling (5 g of salt, 1 mm, a range whose ends
 //     fall in different vessels) is left as written — never a guess.

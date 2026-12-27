@@ -5346,6 +5346,12 @@ body.faves-view .to-top {
   text-decoration: line-through;
   color: var(--ink-soft);
 }
+/* An amount written into a method step (step-amounts.js, ADR 0179). Weight only:
+   it should be findable at a glance and still read as part of the sentence. */
+.step-amount {
+  font-weight: 600;
+  white-space: nowrap; /* "2 / tablespoons" over a line end is a misread */
+}
 /* The bullet and the box say the same thing; the box says it better.
    The EMPTY 1.6em gutter is the point (37m), not an accident: the method's rows
    are `grid-template-columns: 1.6em 1fr` to hold the step number, so an
