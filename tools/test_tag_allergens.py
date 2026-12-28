@@ -32,6 +32,7 @@ only, no build step. Never writes outside a temporary copy.
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -100,7 +101,8 @@ STRIP_TART = [
           "dishId": "boysenberry-tart",
           "price": 7.5,
           "tags": [
-            "contains-gluten"
+            "contains-gluten",
+            "contains-dairy"
           ]""",
      """          "name": "Boysenberry tart",
           "dishId": "boysenberry-tart",
@@ -650,9 +652,10 @@ PORK_V_VS_V_OPTION = [
     ("""          "tags": [
             "contains-sesame",
             "spicy-1",
-            "contains-pork"
+            "contains-pork",
+            "contains-soy"
           ],
-          "tagNotes": {"contains-sesame": "The menu says “sesame”.", "contains-pork": "The menu says “Pork”."}""",
+          "tagNotes": {"contains-sesame": "The menu says “sesame”.", "contains-pork": "The menu says “Pork”.", "contains-soy": "The menu says “Gochujang” — the dish is built on soy sauce or soybean paste."}""",
      """          "tags": [
             "v",
             "contains-sesame",
@@ -698,7 +701,8 @@ CASES = {
          ("""          "tags": [
             "contains-gluten",
             "contains-dairy",
-            "contains-sesame"
+            "contains-sesame",
+            "contains-egg"
           ],
           "tagNotes": {"contains-gluten": "The photo’s description says “bun” — a wheat bakery item.", "contains-dairy": "The photo’s description says “cheese”.", "contains-sesame": "The photo’s description says “sesame”."}
         },
@@ -758,7 +762,8 @@ CASES = {
         [("""          "desc": "With lettuce, carrots, onions, hummus, tabuli and sauce.",
           "price": 16.5,
           "tags": [
-            "contains-sesame"
+            "contains-sesame",
+            "contains-gluten"
           ]""",
           """          "desc": "With lettuce, carrots, onions, hummus, tabuli and sauce.",
           "price": 16.5,
@@ -2713,7 +2718,13 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="faves-tagger-") as tmp:
         work = Path(tmp) / "repo"
         work.mkdir(parents=True)
-        shutil.copytree(ROOT / "tools", work / "tools")
+        # No bytecode, copied or written. Python trusts a cached module whose source has
+        # the same SECOND and the same SIZE, so two breakers that shrink a file by the
+        # same number of bytes run one behind the other and the second tests the first's
+        # mutation. That happened on 2026-12-28: both were 13 bytes.
+        os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+        shutil.copytree(ROOT / "tools", work / "tools",
+                        ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(ROOT / "site" / "data", work / "site" / "data")
         # The repo-only default cues (ADR 0157): without them validate.py fails
         # the unmutated corpus on Spices Indian's three Full defaults, and the

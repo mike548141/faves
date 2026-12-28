@@ -54,6 +54,7 @@ Never writes outside a temporary copy.
 """
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -313,8 +314,9 @@ BREAKERS = {
     ),
     "b10 a sausage roll is an ordinary NZ sausage again": (
         [('sausages?(?!\\s?rolls?\\b)"', 'sausages?"')],
-        {"R4 a sausage roll alone is not a rusk sausage",
-         "R3 no sausage row is reported for a missing gluten tag"},
+        # R3 noticed this too until every sausage roll in the data carried its gluten
+        # tag (ADR 0181). R4's synthetic line is the one that proves the mechanism.
+        {"R4 a sausage roll alone is not a rusk sausage"},
     ),
     "b11 the sausage class is WIDENED to any slice": (
         [('r"\\b(" + _SAUSAGE_TOKEN + r"|snarlers?', 'r"\\b(" + _SAUSAGE_TOKEN + r"|slices?|snarlers?')],
@@ -349,7 +351,13 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "faves"
         (work / "site").mkdir(parents=True)
-        shutil.copytree(ROOT / "tools", work / "tools")
+        # No bytecode, copied or written. Python trusts a cached module whose source has
+        # the same SECOND and the same SIZE, so two breakers that shrink a file by the
+        # same number of bytes run one behind the other and the second tests the first's
+        # mutation. That happened on 2026-12-28: both were 13 bytes.
+        os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+        shutil.copytree(ROOT / "tools", work / "tools",
+                        ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(ROOT / "site" / "data", work / "site" / "data")
 
         for name, source in CASES.items():

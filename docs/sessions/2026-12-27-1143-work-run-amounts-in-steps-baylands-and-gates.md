@@ -113,3 +113,92 @@ a real food-truck schedule that does not exist yet. The last run closed on the
 same words and three items were not blocked, so this time the reason on each parked
 item that is not marked as the owner's was read, not only its state line. The ones
 marked 🎯 were not re-opened, except where a pointer led there.
+
+---
+
+# Part two: resumed at 22:05 UTC
+
+The run had closed at about 14:35 UTC. A peer session passed on the owner's words at
+22:05, *"Keep pushing and tell all the other sessions to keep working"*, then at 22:23
+an ask to spend the last of the week's budget on reading and writing, and leave heavy
+programs until after 23:00. At 23:05 it passed on *"finish what they started"*, and
+nothing new was taken from then.
+
+## Done
+
+- ✅ **Every dish read for allergens** (`080/310`, ADR 0181, closed to two questions).
+  Eight readers, 3,829 dishes, 738 findings, each judged by this session, which found
+  none of them. 659 warnings added on 48 venues, none removed; 82 held with reasons.
+  New rules went into `tag_allergens.py`, so the next menu gets them too. `080/160`'s
+  last gap (BurgerFuel's 17 burgers) closed with it.
+- ✅ **`530/070` slice 1: a branch can serve its own menu** (ADR 0180). The shape and
+  its gate. No venue ships it and no screen changed.
+- ✅ **Every question waiting on the owner, re-checked** against the code, the data and
+  his own words: 50 items, three readers. Eight closed as answered or not worth
+  shipping (`250/060`, `310/170`, `340/030`, `340/250`, `340/290`, `340/330`,
+  `370/010`, `490/050`; the commit message says seven, which was a miscount), and
+  `530/050` after them. What is really open carries one plain question each.
+- ✅ Four builds that needed nobody once that was done: old opening hours say so
+  (`270/010`, answered on 2026-08-16 and still being asked); Wellington Kebab Grill's
+  sauces on 28 more plates (`200/180`); the family-attributed titles out of live files
+  (`510/440`); Liège Waffles' second flour (`460/020`). Abrakebabra now answers to
+  Delivery (`080/230`).
+- ✅ `CLAUDE.md`: three false claims corrected. The one that matters: the `autoMode`
+  force-push rules are **not in force**, because Claude Code does not read them from
+  the project file (`340/270`, the owner's to decide).
+
+## Checks
+
+Run after the load came down, one at a time through the shared lock.
+
+- `node --test` and all 39 CI gates on the finished branch. The first pass had four
+  reds: three were fixtures quoting rows whose tags had changed, and one was real.
+- 🔎 **The real one: two break-probes could test each other.** *"The pointer skip
+  removed"* passed with its bug back, and failed correctly by itself. The probe before
+  it shrank the file by the same 13 bytes in the same second, so Python reused the
+  cached module. The four suites that edit a tool and re-import it now write no
+  bytecode.
+- All 23 browser checks. 21 green at once; `cook_check` green on its retry.
+  `chatty_check` was 1 KB over its cold-install budget, all of it the new warnings, and
+  the budget moved with the reason beside it. `sync_check` failed twice, then passed
+  57/0 six times alternating this branch with `main`: recorded on `510/420` as an open
+  pattern, not put down to the machine.
+
+## Reviews
+
+- `530/070`: a cold review belongs before slice 4 moves saved data, and takes ADR 0180
+  with it. Nothing rests on slice 1 yet.
+- Not warranted for the rest; the reason is on each item.
+
+## Slips
+
+- ⚠️ This session said the truck's baguette has no pork. It is a filling choice. The
+  owner was told, and ADR 0180 rests on the vermicelli instead.
+- ⚠️ Four allergen rules were first written too wide. Checking them against the
+  readers, who had not seen the rules, is what caught them.
+- ⚠️ A check that no private name was going public searched for an empty list of names
+  and passed, after which the push went out. Redone properly at once: clean. An empty
+  search list has to be a failure.
+- ⚠️ `pkill` with the pattern `sleep 10` reached every session's processes, not only
+  this one's. The effect was a poll that came round early. Match on this run's own
+  paths.
+- ⚠️ The allergen commit and the pushes before 23:00 UTC ran at loads of 190 to 830.
+
+## For the owner
+
+The full list is on the board as one 🎯 block per item. Put to him first:
+
+1. `490/070`: when a menu says "no gluten added", should Faves say "gluten free"?
+2. `080/310`: four dishes marked gluten free or vegan name something that is not.
+   Does the claim come off until the venue answers?
+3. `250/080`: one control to scale a recipe.
+4. `530/070`: Rock Yard's truck, one card or two, and how a reader switches menu.
+5. `080/120`: may Google Maps be read for the missing McDonald's and Subway shops?
+6. `340/270`: move the force-push rules to where they take effect?
+- ⏳ `250/130` is briefed and waits on his approval.
+
+## Why it stopped
+
+Told to finish what was started and take nothing new, on a fresh weekly budget. The
+queue is not empty: `310/130` has 45 variant groups free to merge, `200/160` part 2 is
+ruled and narrow, and `470/010` has a draft of 39 dining styles for him to correct.

@@ -30,6 +30,7 @@ Never writes outside a temporary copy.
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -733,7 +734,13 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="faves-findaddons-") as tmp:
         work = Path(tmp) / "repo"
         work.mkdir(parents=True)
-        shutil.copytree(ROOT / "tools", work / "tools")
+        # No bytecode, copied or written. Python trusts a cached module whose source has
+        # the same SECOND and the same SIZE, so two breakers that shrink a file by the
+        # same number of bytes run one behind the other and the second tests the first's
+        # mutation. That happened on 2026-12-28: both were 13 bytes.
+        os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+        shutil.copytree(ROOT / "tools", work / "tools",
+                        ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(ROOT / "site" / "data", work / "site" / "data")
 
         for label, fn in (("a scan writes nothing", check_scan_writes_nothing),

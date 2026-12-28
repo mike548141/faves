@@ -72,9 +72,12 @@ test("a US reader: only the listed measure substrings differ, in every step of t
   // inside "square serving dish (about…" so it is a tin, 8 x 8; 7 cm = 2.756 in is
   // 2¾ to the eighth; 0.5 cm = 0.197 in is 3/16. "1 cup of flour" is in the
   // corpus too and reads "1 cup" either way (an NZ cup is 1.057 US cups, which a
-  // cup measure can only write as 1), so it is not a change.
+  // cup measure can only write as 1), so it is not a change. The waffles' other
+  // 1¾ is 1.849 US cups, 1⅞ to the eighth, and the two still add up to the line
+  // (2¾ is 2.906, 2⅞).
   assert.deepEqual(changed, [
     'Gingerbread Cookies step 6: "4–5mm" → "3/16 inch"',
+    'Liège Waffles step 2: "1¾ cups" → "1⅞ cups"',
     'Orange Yoghurt Cake step 1: "a 20cm" → "an 8-inch"',
     'Tiramisu step 1: "20 x 20cm" → "8 x 8 inches"',
     'Chocolate Lava Cakes step 1: "7cm" → "2¾ inches"',

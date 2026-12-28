@@ -188,6 +188,9 @@ Object.assign(BUDGETS, {
   // (by subtraction, not traced) is the same run's edits to existing modules
   // (recipe.js, cook-ui.js, menu.js, addons-ui.js) and the five recipes'
   // `vessels` data. Measured 1251; budget measured + 5 KB, as before.
+  // coldGz 1270 -> 1276 on 2026-12-28 (work run 6440e5aa, measured 1271): 4.9 KB is
+  // the 659 allergen warnings of roadmap 080/310 (ADR 0181) and the sentence each
+  // shows, the rest is code for 530/070 and 270/010. No new file, so no new request.
   // coldReq 320 -> 321, coldGz 1263 -> 1270, updReq 137 -> 138 on 2026-12-27
   // (work run 6440e5aa, roadmap 250/030, ADR 0179; measured 321 / 1265 / 138):
   // one new shell module, step-amounts.js (5.1 KB gzipped), about 0.8 KB more
@@ -202,7 +205,7 @@ Object.assign(BUDGETS, {
   // one install request AND one home-page import (+4 cold, +2 update). Gzip-6:
   // 1.4 + 1.5 KB for the two files; the rest is the edits to eight sync and
   // shopping files. Budget measured + 5 KB, as before.
-  coldReq: 321, coldGz: 1270, // 268 req, 1,072 KB
+  coldReq: 321, coldGz: 1276, // 268 req, 1,072 KB
   // The UPDATE install (510/270, ADR 0150), measured 2026-10-01 on 510-270:
   // deploy B changes js/app.js and SHELL_VERSION, nothing else. On "no-cache":
   // 114 req, 107 of them 304, 225 KB raw, 66 KB gzip — sw.js, app.js, the

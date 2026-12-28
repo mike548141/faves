@@ -195,3 +195,19 @@
   before it, all passed 91/0, at one-minute loads of 7 to 31. So it is not the
   change. It is not shown to be load either: the aborts came at about 9 to 25,
   inside the range that passed.
+
+  🔎 **A pattern worth naming, 2026-12-28 NZ (work run `6440e5aa`), cause not found: a
+  page that never draws after a navigation.** One sweep of 23 checks met it three
+  times. `sync_check` waited 15 seconds for a menu after a reload, on browser B in its
+  first run and on browser A in its retry, so it reported a statement about the site.
+  `cook_check` waited as long for a recipe page, then passed its retry. Six more
+  `sync_check` runs, alternating that branch with `main`, all passed 57/0, at loads of
+  22 to 84.
+  - So it is not that branch's change. **It is not shown to be the machine**, and the
+    retry's own line ("load did not manufacture this one") may be right: the page is
+    served by the installed worker in each of these, and a load that never finishes
+    is a thing a person would see as a blank page.
+  - **What would settle it:** `untilPresent` saves nothing when it gives up. The
+    refused-click path already writes the page's state and a screenshot; the same on
+    this path, plus the worker's state and which requests are still open, would name
+    it the next time.

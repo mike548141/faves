@@ -28,6 +28,7 @@ only, no build step. Never writes outside a temporary copy.
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -142,7 +143,9 @@ STRIP_CREPES_ALLERGENS = [
           "id": "chocolate-or-nutella",
           "price": 4,
           "tags": [
-            "contains-nuts"
+            "contains-nuts",
+            "contains-dairy",
+            "contains-soy"
           ]''',
      '''          "name": "Chocolate or Nutella",
           "id": "chocolate-or-nutella",
@@ -608,7 +611,13 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="faves-addon-tagger-") as tmp:
         work = Path(tmp) / "repo"
         work.mkdir(parents=True)
-        shutil.copytree(ROOT / "tools", work / "tools")
+        # No bytecode, copied or written. Python trusts a cached module whose source has
+        # the same SECOND and the same SIZE, so two breakers that shrink a file by the
+        # same number of bytes run one behind the other and the second tests the first's
+        # mutation. That happened on 2026-12-28: both were 13 bytes.
+        os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+        shutil.copytree(ROOT / "tools", work / "tools",
+                        ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(ROOT / "site" / "data", work / "site" / "data")
 
         for name, fn in standing.items():
