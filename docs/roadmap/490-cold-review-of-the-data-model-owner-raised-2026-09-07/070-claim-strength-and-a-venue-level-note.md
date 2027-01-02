@@ -1,8 +1,12 @@
-- [ ] 🎯 **When a menu says "no gluten added", should Faves say "gluten free"?**
+- [x] **When a menu says "no gluten added", should Faves say "gluten free"?**
       `[M][schema][design]` — the two questions referred INTO Theme 38 (by ADR
       0097 and by `080/200`), answered with options in the review
       (`../../reviews/2026-09-07-1216-theme-38-cold-review.md` §5 strand 13, §7
       D5 and E4).
+
+  🛑 **Withdrawn 2027-01-02 (session `6440e5aa`).** The owner told sessions to stop
+  second-guessing menus for allergens and ingredients (his words: `080/310`,
+  `CLAUDE.md`). Nothing changes, and this is not asked again.
 
   **Re-checked 2026-12-27 (work run `6440e5aa`).** This item held two unrelated
   questions. The note for a whole venue now lives on
@@ -20,7 +24,7 @@
   it for add-ons and called it the owner's call. No record was found of it
   being put to him.
 
-  🎯 **For the owner: the same words get two answers. Which one?**
+  **Withdrawn: the same words get two answers. Which one?**
   1. **A label of its own, in the menu's words: "No gluten added".** The
      gluten-free filter still finds it, so nobody loses a dish and Faves stops
      saying more than the menu does. Medium: a tag, a chip, a filter rule and

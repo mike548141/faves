@@ -1460,6 +1460,13 @@ build-less static site. See `CONTRIBUTING.md` for the fuller version.
     he hands over one and not the other, not because a rule was drawn. This
     settles scope questions before they start; do not invent a `kind` or a
     taxonomy to answer one.
+  - 🛑 **Do not second-guess a menu for allergens or ingredients, and do not ask
+    about it.** Owner, 2027-01-02: *"You are wasting far too much time and energy
+    2nd guessing menus for allergens, ingredients etc. Stop it its a waste of my time
+    and money. It would be fine if they were real and valuable but you are regularly
+    asking the same questions repeatedly over weeks and months"*. Record what a menu
+    says, let `tag_allergens.py` tag a menu as it is read, and stop there: no more
+    readings of the whole corpus, no "is this label right?" questions.
   - **Refreshing a menu = append, never overwrite — but the append lands
     in the record, not the payload (ADR 0047).** A changed price replaces
     the dish's single entry in `site/data/` *and* appends the superseded

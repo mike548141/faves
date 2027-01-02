@@ -1,5 +1,13 @@
-- [ ] 🎯 **A second reading of every dish's allergens, by something that reads**
+- [x] **A second reading of every dish's allergens, by something that reads**
       `[M][data][safety]` — filed 2026-12-27 by work run `6440e5aa`.
+
+  🛑 **Closed by the owner, 2027-01-02 (session `6440e5aa`), in his words:** *"You
+  are wasting far too much time and energy 2nd guessing menus for allergens,
+  ingredients etc. Stop it its a waste of my time and money. It would be fine if they
+  were real and valuable but you are regularly asking the same questions repeatedly
+  over weeks and months"*. Said when asked about the diet labels below. So no label
+  changes, no question here is asked again, and the list of warnings that may be wrong
+  is not worked through. What shipped stays.
 
   ✅ **Read and applied 2026-12-27 (work run `6440e5aa`),
   [ADR 0181](../../decisions/0181-a-dish-takes-the-allergens-its-name-settles-and-no-guess-beyond.md);
@@ -15,7 +23,7 @@
   - review: not warranted. Every change adds a warning, each one's tip quotes the menu
     where a rule made it, and a wrong one is one edit to undo.
 
-  🎯 **For the owner, not put to him yet.**
+  **Withdrawn 2027-01-02, kept as history.**
   1. **Nine dishes whose words contradict their diet claim.** Four now warn beside the
      claim: *Gluten free kebab* (Wellington Kebab Grill) and *Falafel Iskender*
      (Abrakebabra), both with tabouli; the Victoria Tavern's vegan squash with labneh;

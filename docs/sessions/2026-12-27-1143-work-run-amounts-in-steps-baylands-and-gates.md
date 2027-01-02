@@ -202,3 +202,10 @@ The full list is on the board as one 🎯 block per item. Put to him first:
 Told to finish what was started and take nothing new, on a fresh weekly budget. The
 queue is not empty: `310/130` has 45 variant groups free to merge, `200/160` part 2 is
 ruled and narrow, and `470/010` has a draft of 39 dining styles for him to correct.
+
+## After the close, 2027-01-02
+
+- The owner was asked about diet labels on three dishes (item 2 above), and told
+  sessions to stop: his words are on `080/310` and in `CLAUDE.md`. Items 1 and 2 above
+  are withdrawn, `470/030` is closed with them, and no label changed.
+- Items 3 to 6 stand on the board, unasked.

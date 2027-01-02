@@ -21,7 +21,7 @@ line, so they overlap Open and Claimed.
 | ✅ [Owner rulings — 2026-07-23 (session Q&A, raw where quoted)](roadmap/050-owner-rulings-2026-07-23-session-q-a-raw-where/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Owner-reported — 2026-07-22](roadmap/060-owner-reported-2026-07-22/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 3 — UX & design pass](roadmap/070-theme-3-ux-design-pass/README.md) | 0 | 0 | 0 | 0 |
-| [Theme 4 — Content growth (ongoing, in parallel)](roadmap/080-theme-4-content-growth-ongoing-in-parallel/README.md) | 16 | 0 | 2 | 0 |
+| [Theme 4 — Content growth (ongoing, in parallel)](roadmap/080-theme-4-content-growth-ongoing-in-parallel/README.md) | 15 | 0 | 1 | 0 |
 | ✅ [Theme 4b — Meals vs dishes: pairings & "goes with"](roadmap/090-theme-4b-meals-vs-dishes-pairings-goes-with/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 4c — User contributions (request a place, report an update)](roadmap/100-theme-4c-user-contributions-request-a-place-re/README.md) | 0 | 0 | 0 | 0 |
 | [Theme 5 — Richer dish data](roadmap/110-theme-5-richer-dish-data/README.md) | 1 | 0 | 1 | 0 |
@@ -60,15 +60,15 @@ line, so they overlap Open and Claimed.
 | ✅ [Recommended sequence](roadmap/440-recommended-sequence/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 35 — the search box as a split-flap board (owner-raised 2026-08-16)](roadmap/450-theme-35-the-search-box-as-a-split-flap-board/README.md) | 0 | 0 | 0 | 0 |
 | [Theme 36 — cooking is not ordering (owner-raised 2026-08-16)](roadmap/460-theme-36-cooking-is-not-ordering-owner-raised/README.md) | 1 | 0 | 0 | 0 |
-| [Theme 37 — cook mode and the recipe page, as the owner reads them (owner-raised 2026-08-16)](roadmap/470-theme-37-cook-mode-and-the-recipe-page-as-the/README.md) | 3 | 0 | 0 | 1 |
+| [Theme 37 — cook mode and the recipe page, as the owner reads them (owner-raised 2026-08-16)](roadmap/470-theme-37-cook-mode-and-the-recipe-page-as-the/README.md) | 2 | 0 | 0 | 1 |
 | ✅ [What the owner wants moved next (asked and answered 2026-08-16) — ✅ BOTH DONE](roadmap/480-what-the-owner-wants-moved-next-asked-and-answ/README.md) | 0 | 0 | 0 | 0 |
-| [Theme 38 — a cold review of the data model AND the features, developed and planned (owner-raised 2026-09-07)](roadmap/490-cold-review-of-the-data-model-owner-raised-2026-09-07/README.md) | 4 | 0 | 4 | 0 |
+| [Theme 38 — a cold review of the data model AND the features, developed and planned (owner-raised 2026-09-07)](roadmap/490-cold-review-of-the-data-model-owner-raised-2026-09-07/README.md) | 3 | 0 | 3 | 0 |
 | [Intake harvest audit — owner-raised 2026-09-08](roadmap/500-intake-harvest-audit-owner-raised-2026-09-08/README.md) | 2 | 0 | 0 | 0 |
 | [Theme 39 — scaling: partitions, deltas and user data (owner-raised 2026-09-30)](roadmap/510-theme-39-scaling-partitions-deltas-and-user-data-owner-raised-2026-09-30/README.md) | 5 | 0 | 0 | 2 |
 | [Theme 40 — mobile venues: food trucks, roadside stalls and market days (owner-raised 2026-11-14)](roadmap/520-theme-40-mobile-venues-food-trucks-roadside-stalls-and-market-days-owner-raised-2026-11-14/README.md) | 3 | 0 | 0 | 0 |
 | [Theme 41 — provider, branch and menu, each with a time dimension (owner-raised 2026-11-15)](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/README.md) | 4 | 0 | 1 | 0 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 78 | 0 | 12 | 8 |
+| **All sections** | 75 | 0 | 10 | 8 |
 
 ## 🎯 TWO STRUCTURAL OWNER RULINGS — 2026-08-16 23:15 UTC
 
@@ -102,7 +102,6 @@ line, so they overlap Open and Claimed.
 - [ ] [🚩 The allergen corpus has holes the tagger cannot see](roadmap/080-theme-4-content-growth-ongoing-in-parallel/160-the-allergen-corpus-has-holes-the-tagger-cannot-see.md)
 - [ ] 🎯 [Which of the other 55 places deliver?](roadmap/080-theme-4-content-growth-ongoing-in-parallel/230-which-of-the-remaining-47-venues-deliver.md)
 - [ ] [A photo for every item, eventually — OWNER GOAL 2026-09-28, not a…](roadmap/080-theme-4-content-growth-ongoing-in-parallel/240-a-photo-for-every-item-owner-goal.md)
-- [ ] 🎯 [A second reading of every dish's allergens, by something that reads](roadmap/080-theme-4-content-growth-ongoing-in-parallel/310-a-second-reading-of-every-dish-s-allergens.md)
 
 ## Theme 5 — Richer dish data
 
@@ -223,7 +222,6 @@ line, so they overlap Open and Claimed.
 *[Narrative](roadmap/470-theme-37-cook-mode-and-the-recipe-page-as-the/README.md)*
 
 - ⏳ [WAITING ON THE OWNER — the build is done; what is left is his data…](roadmap/470-theme-37-cook-mode-and-the-recipe-page-as-the/010-37k-a-style-of-dining-filter.md)
-- [ ] [37n — the corpus disagrees with itself about allergens](roadmap/470-theme-37-cook-mode-and-the-recipe-page-as-the/030-37n-the-corpus-disagrees-with-itself-about-all.md)
 - [ ] [✅ Cook at Home should use the venue/branch structure, so two houses are…](roadmap/470-theme-37-cook-mode-and-the-recipe-page-as-the/050-cook-at-home-as-a-venue-with-branches-one-per-house.md)
 - [ ] [Wire allergen_disagreements.py --strict into the gates, now the last…](roadmap/470-theme-37-cook-mode-and-the-recipe-page-as-the/070-wire-allergen-disagreements-strict.md)
 
@@ -232,7 +230,6 @@ line, so they overlap Open and Claimed.
 *[Narrative](roadmap/490-cold-review-of-the-data-model-owner-raised-2026-09-07/README.md)*
 
 - [ ] 🎯 [prices and priceChannels ship to every phone and nothing renders them](roadmap/490-cold-review-of-the-data-model-owner-raised-2026-09-07/030-prices-and-pricechannels-ship-to-every-phone-and-nothing-renders-them.md)
-- [ ] 🎯 [When a menu says "no gluten added", should Faves say "gluten free"?](roadmap/490-cold-review-of-the-data-model-owner-raised-2026-09-07/070-claim-strength-and-a-venue-level-note.md)
 - [ ] 🎯 [Household stock, leftovers and "what can I make" are a…](roadmap/490-cold-review-of-the-data-model-owner-raised-2026-09-07/080-household-stock-and-leftovers-are-a-boundary-decision.md)
 - [ ] 🎯 [Where should a kitchen's statement about all its food go? (and tags…](roadmap/490-cold-review-of-the-data-model-owner-raised-2026-09-07/110-allergen-and-dietary-tags-at-venue-and-branch-level.md)
 

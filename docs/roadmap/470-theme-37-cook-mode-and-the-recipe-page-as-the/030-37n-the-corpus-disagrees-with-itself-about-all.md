@@ -1,4 +1,6 @@
-- [ ] **37n — the corpus disagrees with itself about allergens** `[M][data]`
+- [x] **37n — the corpus disagrees with itself about allergens** `[M][data]`
+      🛑 **Closed 2027-01-02 (session `6440e5aa`):** the owner told sessions to stop
+      second-guessing menus for allergens (his words: `080/310`, `CLAUDE.md`).
       **Re-checked 2026-12-27 (work run `6440e5aa`):** one row is left,
       Abrakebabra's *"Pizza Slice"*, and **it must not be put to the owner
       again**. His words (2026-11-24 10:13 UTC, session `f9ee6733`): *"You keep
