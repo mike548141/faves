@@ -18,3 +18,9 @@
       approval of the review tier.
       Intent record: [`120`](120-should-the-shopping-list-follow-you-across-devices.md)
       § *Review intent* (the bar's three answers, and what to attack).
+  - **Review bar:** owed · 2027-01-02 · by c569bb71 · at 1838c6c1
+    - Covers: the shopping list syncs
+    - Commitment: every person's shopping list on every device
+    - Worst failure: a list is lost on every device at once
+    - Why the floor misses it: it needs two devices on different builds, and the one-time
+      step runs on real data at first load

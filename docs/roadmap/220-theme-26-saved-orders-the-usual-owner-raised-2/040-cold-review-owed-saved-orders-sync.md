@@ -38,3 +38,6 @@
   ends; the schema bump's cost (a pre-26b build pauses on every snapshot
   this build writes and refuses its backup file); and whether `heartChange`
   and the sync panel's wording should name saved orders.
+  - **Review bar:** ordered · 2027-01-02 · by c569bb71 · at 1838c6c1
+    - Covers: saved orders sync
+    - Ordered by the principal: *"Both, next drain (Recommended)"*

@@ -37,3 +37,6 @@
   the lava cakes at 16 ramekins should mention oven crowding (the next step
   still says "an oven tray"); and the cook-mode and recipe-page paths agreeing
   through `showStep`.
+  - **Review bar:** ordered · 2027-01-02 · by c569bb71 · at 1838c6c1
+    - Covers: tin and dish suggestions
+    - Ordered by the principal: *"Both, next drain (Recommended)"*
