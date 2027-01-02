@@ -208,4 +208,12 @@ ruled and narrow, and `470/010` has a draft of 39 dining styles for him to corre
 - The owner was asked about diet labels on three dishes (item 2 above), and told
   sessions to stop: his words are on `080/310` and in `CLAUDE.md`. Items 1 and 2 above
   are withdrawn, `470/030` is closed with them, and no label changed.
-- Items 3 to 6 stand on the board, unasked.
+- Then asked one at a time, his picks from options: one control to scale a recipe,
+  **servings only**; Rock Yard, **one card**, and **picking the branch** changes the
+  menu; Google Maps for the missing shops, **yes, plus Noodle Canteen**. Each is on its
+  item, ready to build.
+- ⚠️ Slip: the force-push question was put to him as a live risk. He told the session
+  to check its facts. The rules would have done nothing in the mode this repo runs in,
+  the ordinary form is already refused, and it has never happened. Closed on
+  `340/270`. An ask has to start from whether the thing matters, not from whether a
+  setting is in the wrong file.

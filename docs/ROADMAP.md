@@ -38,7 +38,7 @@ line, so they overlap Open and Claimed.
 | [Theme 26 — Saved orders: the usual (owner-raised 2026-08-16)](roadmap/220-theme-26-saved-orders-the-usual-owner-raised-2/README.md) | 1 | 0 | 0 | 1 |
 | [Theme 15 — UI consistency, navigation & layout (owner-raised 2026-08-09)](roadmap/230-theme-15-ui-consistency-navigation-layout-owne/README.md) | 3 | 0 | 0 | 0 |
 | ✅ [Theme 16 — Staying current: PWA updates & a manual refresh (owner-raised 2026-08-09)](roadmap/240-theme-16-staying-current-pwa-updates-a-manual/README.md) | 0 | 0 | 0 | 0 |
-| [Theme 17 — Cook mode: recipes you can actually cook from (owner-raised 2026-08-09)](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/README.md) | 5 | 0 | 1 | 2 |
+| [Theme 17 — Cook mode: recipes you can actually cook from (owner-raised 2026-08-09)](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/README.md) | 5 | 0 | 0 | 2 |
 | [Theme 18 — Metric or imperial, the reader's choice (owner-raised 2026-08-09)](roadmap/260-theme-18-metric-or-imperial-the-reader-s-choic/README.md) | 1 | 0 | 0 | 0 |
 | [Theme 19 — from the 2026-08-15 Johnsonville intake](roadmap/270-theme-19-from-the-2026-08-15-johnsonville-inta/README.md) | 1 | 0 | 0 | 0 |
 | ✅ [Automating the FX refresh — ✅ shipped 2026-08-16](roadmap/280-automating-the-fx-refresh-shipped-2026-08-16/README.md) | 0 | 0 | 0 | 0 |
@@ -47,7 +47,7 @@ line, so they overlap Open and Claimed.
 | [Theme 28 — one dish or three? sizes, portions and conditional prices (owner-raised 2026-08-16)](roadmap/310-theme-28-one-dish-or-three-sizes-portions-and/README.md) | 4 | 0 | 1 | 0 |
 | ✅ [Theme 24 — cuisines the collection does not cover (owner-raised 2026-08-16)](roadmap/320-theme-24-cuisines-the-collection-does-not-cove/README.md) | 0 | 0 | 0 | 0 |
 | [Theme 21 — from the owner's Airbnb guidebook (2026-08-16)](roadmap/330-theme-21-from-the-owner-s-airbnb-guidebook-202/README.md) | 3 | 0 | 0 | 0 |
-| [Theme 20 — Places from anywhere (owner-raised 2026-08-16)](roadmap/340-theme-20-places-from-anywhere-owner-raised-202/README.md) | 2 | 0 | 0 | 1 |
+| [Theme 20 — Places from anywhere (owner-raised 2026-08-16)](roadmap/340-theme-20-places-from-anywhere-owner-raised-202/README.md) | 1 | 0 | 0 | 1 |
 | [Theme 22 — the personal layer, holistically (owner-raised 2026-08-16)](roadmap/350-theme-22-the-personal-layer-holistically-owner/README.md) | 3 | 0 | 0 | 0 |
 | ✅ [Theme 23 — what the app says, and where it says it (owner-raised 2026-08-16)](roadmap/360-theme-23-what-the-app-says-and-where-it-says-i/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Theme 30 — a venue has *menus*, plural (owner-raised 2026-08-16)](roadmap/370-theme-30-a-venue-has-menus-plural-owner-raised/README.md) | 0 | 0 | 0 | 0 |
@@ -66,9 +66,9 @@ line, so they overlap Open and Claimed.
 | [Intake harvest audit — owner-raised 2026-09-08](roadmap/500-intake-harvest-audit-owner-raised-2026-09-08/README.md) | 2 | 0 | 0 | 0 |
 | [Theme 39 — scaling: partitions, deltas and user data (owner-raised 2026-09-30)](roadmap/510-theme-39-scaling-partitions-deltas-and-user-data-owner-raised-2026-09-30/README.md) | 5 | 0 | 0 | 2 |
 | [Theme 40 — mobile venues: food trucks, roadside stalls and market days (owner-raised 2026-11-14)](roadmap/520-theme-40-mobile-venues-food-trucks-roadside-stalls-and-market-days-owner-raised-2026-11-14/README.md) | 3 | 0 | 0 | 0 |
-| [Theme 41 — provider, branch and menu, each with a time dimension (owner-raised 2026-11-15)](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/README.md) | 4 | 0 | 1 | 0 |
+| [Theme 41 — provider, branch and menu, each with a time dimension (owner-raised 2026-11-15)](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/README.md) | 4 | 0 | 0 | 0 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 75 | 0 | 10 | 8 |
+| **All sections** | 74 | 0 | 8 | 8 |
 
 ## 🎯 TWO STRUCTURAL OWNER RULINGS — 2026-08-16 23:15 UTC
 
@@ -152,7 +152,7 @@ line, so they overlap Open and Claimed.
 *[Narrative](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/README.md)*
 
 - [ ] [17f — substitute an ingredient, and carry the choice into the method](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/070-17f-substitute-an-ingredient.md)
-- [ ] 🎯 [17g — one control to scale a recipe, not two](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/080-17g-one-control-to-scale-a-recipe-not-two.md)
+- [ ] [17g — one control to scale a recipe, not two](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/080-17g-one-control-to-scale-a-recipe-not-two.md)
 - [ ] [17i — cooking times follow the scale, where it can be done safely](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/100-17i-cooking-times-follow-the-scale-where-it-is-safe.md)
 - [ ] ⏳ [Cold review owed: 17h's tin and dish suggestions (ADR 0175)](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/110-cold-review-owed-17h-tin-suggestions.md)
 - [ ] ⏳ [Cold review owed: the shopping list syncs (250/120, ADR 0178)](roadmap/250-theme-17-cook-mode-recipes-you-can-actually-co/130-cold-review-owed-shopping-list-sync.md)
@@ -192,7 +192,6 @@ line, so they overlap Open and Claimed.
 
 - [ ] 🛑 [cook_check wedges on its DEFAULT recipe, deterministically, and it is…](roadmap/340-theme-20-places-from-anywhere-owner-raised-202/120-cook-check-wedges-on-its-default-recipe.md)
 - ⏳ [The "Dining" filter has no te reo, and the gloss on it is knowingly…](roadmap/340-theme-20-places-from-anywhere-owner-raised-202/140-the-dining-label-has-no-te-reo.md)
-- [ ] [🚩 The machine-side half of the 2026-08-17 force-push ruling is not in…](roadmap/340-theme-20-places-from-anywhere-owner-raised-202/270-the-auto-mode-rules-do-not-reach-a-worktree.md)
 
 ## Theme 22 — the personal layer, holistically (owner-raised 2026-08-16)
 
@@ -265,4 +264,4 @@ line, so they overlap Open and Claimed.
 - [ ] [A branch has a kind: mobile, temporary or permanent](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/020-a-branch-has-a-kind-mobile-temporary-or-permanent.md)
 - [ ] [A menu is versioned like code](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/030-a-menu-is-versioned-like-code.md)
 - [ ] [Cook at Home is a provider; a recipe is a dish with a method](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/040-cook-at-home-is-a-provider-a-recipe-is-a-dish-with-a-method.md)
-- [ ] 🎯 [Stage 1: a branch can serve its own menu](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/070-stage-1-a-branch-can-serve-its-own-menu.md)
+- [ ] [Stage 1: a branch can serve its own menu](roadmap/530-theme-41-provider-branch-and-menu-each-with-a-time-dimension-owner-raised-2026-11-15/070-stage-1-a-branch-can-serve-its-own-menu.md)

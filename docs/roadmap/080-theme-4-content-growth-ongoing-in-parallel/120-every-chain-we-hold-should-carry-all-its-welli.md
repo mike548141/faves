@@ -143,7 +143,13 @@
   makes a Maps reading speak for opening hours only, *"Not phone, not
   address"*. So a yes also needs a new ADR.
 
-  🎯 **One question.** May Claude use Google Maps, in his signed-in Chrome and
+  ✅ **Answered 2027-01-02 (session `6440e5aa`): he picked "Yes, plus Noodle
+  Canteen"**, from options a session wrote. Google Maps, read-only, in his signed-in
+  Chrome, for the addresses and hours of the missing McDonald's, Subway and Noodle
+  Canteen shops. It widens ADR 0161 (hours only), so the build starts with a new
+  record, and `validate.py`'s method rule follows it. **Ready to build, `[M]`.**
+
+  **The question as put.** May Claude use Google Maps, in his signed-in Chrome and
   only reading, to find the McDonald's and Subway shops we are missing, and
   take their address and hours from there (the pin from OSM as usual)?
   - **Yes, both chains.** The nearest shop really is the nearest. Cost: a long

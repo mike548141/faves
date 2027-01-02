@@ -1,7 +1,14 @@
-- [ ] 🎯 **17g — one control to scale a recipe, not two** `[M][design][ux]` —
+- [ ] **17g — one control to scale a recipe, not two** `[M][design][ux]` —
       owner-raised 2026-12-03 (session `276ac42f`), from a screenshot of the
       Chocolate Lava Cakes recipe page (Serve [−] 8 [+] people above the
       ½× / 1× / 2× / 3× row). Unclaimed.
+
+  ✅ **Answered 2027-01-02 (session `6440e5aa`): he picked "Servings only"**, from
+  options a session wrote, over the recommended "Servings + Double". So the people
+  stepper stays, the row of × buttons goes, and there is no Halve or Double. He was
+  told that doubling a recipe for 8 takes eight taps. **Ready to build, `[S]`:** the
+  recipe page, `recipe_check`, and an ADR replacing that part of 0162. A personal
+  recipe with no serving count is the one case left to design: it has no stepper.
 
   **The ask (owner, 2026-12-03, spelling corrected, verbatim otherwise):**
   *"I don't like the clutter of having both the multiplier and the number of
@@ -50,7 +57,7 @@
     must take its assertions with it rather than leave them to fail or, worse,
     be deleted unread.
 
-  **🎯 For the owner: when you want more or less of a recipe, what should the page
+  **Answered above. When you want more or less of a recipe, what should the page
   show?** Written 2026-12-27 (work run `6440e5aa`) from the options he framed above.
   The screens are at 390 px, under the "Ingredients" heading. As shipped there are
   three rows: `Serve [−] 8 [+] people`, then "Written for 8 people. Pick 2 to

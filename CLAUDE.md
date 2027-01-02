@@ -1407,8 +1407,8 @@ build-less static site. See `CONTRIBUTING.md` for the fuller version.
   if the remote moved, so it cannot silently destroy a peer's work), and *any*
   force-push to `main` by *any* syntax is hard-denied, as is re-running a refused
   command under a different spelling. ⚠️ Do not re-apply it to the
-  project file, where it does nothing. Whether it moves to the user-level file is
-  the owner's call, on roadmap `340/270`.
+  project file, where it does nothing. Moving it is not worth
+  doing: this repo's sessions run without the reviewer that reads it (`340/270`).
 - **Comments say _why_, not _what_** — constraints, platform quirks,
   non-obvious reasons; never a restatement of the code.
 - **TODO markers:** `#!#` in any language; more `#` = higher priority

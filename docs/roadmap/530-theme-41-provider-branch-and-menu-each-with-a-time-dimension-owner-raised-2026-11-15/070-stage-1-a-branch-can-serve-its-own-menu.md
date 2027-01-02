@@ -1,4 +1,4 @@
-- [ ] 🎯 **Stage 1: a branch can serve its own menu**
+- [ ] **Stage 1: a branch can serve its own menu**
       `[L][schema][ux][data]` — filed 2026-12-27 by work run `6440e5aa`. The
       first build stage of
       [ADR 0169](../../decisions/0169-provider-branch-and-menu-are-three-independent-objects.md)
@@ -12,8 +12,7 @@
   orders need no change. `validate.py` refuses the shapes that would fail silently
   (13 cases in `test_validate.py`), an undated price takes its own menu's date, and
   `tests/menus.test.js` folds the real truck into the real restaurant to prove it
-  holds. No venue ships it and nothing on screen changed. **Slices 2 to 4 are open,
-  and 2 and 3 wait on the questions below.**
+  holds. No venue ships it and nothing on screen changed. **Slices 2 to 4 are open.**
 
   **What is already settled, and by whom.**
   - The model: the owner said go on 2026-11-16, and corrected it to three
@@ -33,7 +32,19 @@
   see, and a wrong first shape is expensive: hearts, orders and shared links all
   key on venue and dish.
 
-  🎯 **Two questions for him, recommendation first. Not put to him yet.**
+  ✅ **Question 1 answered 2027-01-02 (session `6440e5aa`): he picked "One card"**,
+  the recommended option, from options a session wrote. One Rock Yard card, which also
+  appears under Food truck and says the truck has its own menu.
+
+  ✅ **Question 2 answered the same day: he picked "Pick the branch"**, over the
+  recommended switch, from options a session wrote. Choosing the truck in the branch
+  card changes the menu below it, with no new control. He was told that on a phone the
+  prices then change out of sight, so the build should name the menu in its own
+  heading. Arriving from the Food truck filter opens the truck's menu.
+  **Slices 2 and 3 are unblocked.** One heart or two for the three dishes on both menus
+  was not put to him.
+
+  **The two questions as put to him, recommendation first.**
   1. **On the home list, is it one card or two?** (a) **One card, Rock Yard,
      that also answers to "Food truck"** and says the truck has its own menu:
      true to *"is a branch of"*, and what he described. (b) Two cards, as today,
